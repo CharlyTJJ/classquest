@@ -117,6 +117,17 @@ p { margin: 0; }
   transition: transform .15s var(--ease);
 }
 .icon-btn:active { transform: scale(.94); }
+/* resultados guardados en la tableta, pendientes de enviar */
+.pending-chip {
+  min-height: 48px; padding: 0 14px; border-radius: 999px; flex: none;
+  border: 2px solid #F5C16C; background: #FFF4D6; color: #7A4B00;
+  font: inherit; font-weight: 800; font-size: 17px; cursor: pointer;
+  box-shadow: 0 3px 0 #EBCB8B;
+}
+.pending-chip:disabled { opacity: .6; }
+.pb.save-wait { background: #FFF4D6; color: #7A4B00; border-radius: 16px; text-align: center; max-width: 520px; }
+.pb.save-ok { background: #DCFCE7; color: #166534; }
+.voice-note { background: #FFF4D6; color: #7A4B00; border: 2px solid #F5C16C; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 16px; line-height: 1.4; }
 .icon-btn svg { width: 24px; height: 24px; }
 .icon-btn.on { background: var(--brand); color: #fff; }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--surface); box-shadow: var(--shadow); border-radius: 999px; min-height: 48px; padding: 0 18px 0 12px; font-weight: 600; }
@@ -1663,11 +1674,40 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     });
   }
 
+  /* Reintentos: con 25 tabletas a la vez el servidor puede estar ocupado (BUSY) o la
+     wifi cortarse un momento. Solo se repiten acciones que no cambian nada al repetirse
+     (submitAttempt es idempotente: el mismo attemptId nunca se guarda dos veces).
+     Espera creciente + un poco de azar, para que las tabletas no vuelvan todas a la vez. */
+  var RETRY_ACTIONS = { config: 1, getHome: 1, getCourse: 1, openActivity: 1, submitAttempt: 1, getShop: 1, seenProfile: 1 };
+  var RETRY_CODES = { NETWORK: 1, SERVER: 1, BUSY: 1 };
+  function withRetry(fn, opts) {
+    var delays = opts.delays || CQ.Api.retryDelays;
+    var n = 0;
+    function go() {
+      return fn().catch(function (err) {
+        if (!err || !RETRY_CODES[err.code] || n >= delays.length) throw err;
+        // Sin wifi del todo no tiene sentido esperar: se guarda para luego (cola de envíos).
+        if (err.code === 'NETWORK' && navigator.onLine === false) throw err;
+        var wait = delays[n++] * (0.75 + Math.random() * 0.75);
+        if (opts.onRetry) { try { opts.onRetry(n, err); } catch (e) {} }
+        return CQ.Util.wait(wait).then(go);
+      });
+    }
+    return go();
+  }
+
   CQ.Api = {
     token: null,
-    student: function (action, payload) {
-      if (window.BOOT && window.BOOT.apiUrl) return callHttp(action, payload);
-      return call('api', [CQ.Api.token, action, payload || {}]);
+    retryDelays: [1500, 4000, 8000],
+    /** opts: { noRetry, onRetry(n, err) } */
+    student: function (action, payload, opts) {
+      opts = opts || {};
+      var once = function () {
+        if (window.BOOT && window.BOOT.apiUrl) return callHttp(action, payload);
+        return call('api', [CQ.Api.token, action, payload || {}]);
+      };
+      if (opts.noRetry || !RETRY_ACTIONS[action]) return once();
+      return withRetry(once, opts);
     },
     /**
      * Panel de profesor. mode 'admin' (propietario, cuenta de Google) → adminApi;
@@ -1682,21 +1722,61 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   };
 
   /* ── voz (lectura en voz alta; solo al pulsar) ────────────────────── */
+  function englishVoice(voices) {
+    return voices.filter(function (x) { return /^en(-|_)GB/i.test(x.lang); })[0] ||
+           voices.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
+  }
+  var speechWarned = false;
+  /** Avisa UNA vez por sesión (cada app decide cómo: CQ.Speech.onProblem = fn(kind)). */
+  function speechProblem(kind) {
+    if (speechWarned) return;
+    speechWarned = true;
+    if (typeof CQ.Speech.onProblem === 'function') { try { CQ.Speech.onProblem(kind); } catch (e) {} }
+  }
   CQ.Speech = {
     supported: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
+    onProblem: null,
     speak: function (text) {
-      if (!CQ.Speech.supported || !text) return;
+      if (!CQ.Speech.supported) { if (text) speechProblem('unsupported'); return; }
+      if (!text) return;
       try {
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(String(text).replace(/_{2,}/g, ' blank '));
         u.lang = 'en-GB';
         u.rate = 0.88;
         var voices = window.speechSynthesis.getVoices() || [];
-        var v = voices.filter(function (x) { return /^en(-|_)GB/i.test(x.lang); })[0] ||
-                voices.filter(function (x) { return /^en/i.test(x.lang); })[0];
+        var v = englishVoice(voices);
         if (v) u.voice = v;
+        // Hay voces, pero ninguna en inglés: leerá con acento español (o nada).
+        else if (voices.length) speechProblem('missing');
+        u.onerror = function (e) {
+          var why = e && e.error;
+          if (why && why !== 'interrupted' && why !== 'canceled') speechProblem('error');
+        };
         window.speechSynthesis.speak(u);
       } catch (e) {}
+    },
+    /**
+     * ¿Puede este dispositivo leer en inglés? → Promise de
+     * 'ok' | 'missing' (hay voces, ninguna inglesa) | 'unknown' (no da la lista) | 'unsupported'.
+     * La lista de voces llega tarde en muchos navegadores: se espera a voiceschanged (máx. 2,5 s).
+     */
+    check: function () {
+      if (!CQ.Speech.supported) return Promise.resolve('unsupported');
+      return new Promise(function (resolve) {
+        var done = false;
+        function look(final) {
+          if (done) return;
+          var vs = [];
+          try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+          if (vs.length) { done = true; resolve(englishVoice(vs) ? 'ok' : 'missing'); }
+          else if (final) { done = true; resolve('unknown'); }
+        }
+        look(false);
+        if (done) return;
+        try { window.speechSynthesis.addEventListener('voiceschanged', function () { look(false); }); } catch (e) {}
+        setTimeout(function () { look(true); }, 2500);
+      });
     }
   };
 
@@ -6506,6 +6586,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   var app = document.getElementById('app');
   var boardRoot = document.getElementById('board-root');
   var printArea = document.getElementById('print-area');
+  // Panel de Google (sin js_student): aviso si un "Listen" no puede sonar en inglés.
+  if (!CQ.Speech.onProblem) CQ.Speech.onProblem = function () { UI.toast('🔇 No English voice on this computer.'); };
 
   var ERR = {
     BAD_GROUP: 'Grupo no válido. Elige uno de la lista (2A, 2B, 3A…). Si no aparece, ejecuta setup.',
@@ -7322,6 +7404,23 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     return out;
   }
 
+  /**
+   * Aviso en la pizarra si este ordenador no puede leer en inglés (los botones "Listen"
+   * no sonarían, o lo harían con voz española). Se rellena solo cuando hay problema.
+   */
+  function voiceNotice() {
+    var box = h('div', { class: 'voice-note', hidden: true, role: 'status' });
+    CQ.Speech.check().then(function (st) {
+      if (st === 'ok' || st === 'unknown') return;
+      box.appendChild(h('b', {}, '🔇 No English voice on this computer. '));
+      box.appendChild(document.createTextNode(st === 'unsupported'
+        ? 'This browser can’t read aloud. Try Chrome or Edge.'
+        : 'The “Listen” buttons will use a Spanish voice. Add an English voice in the system language settings, then reload.'));
+      box.hidden = false;
+    });
+    return box;
+  }
+
   function renderBoardPicker(main) {
     main.appendChild(UI.loading());
     loadOverview().then(function (ov) {
@@ -7339,6 +7438,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         .then(function (d) { state.board.data = d; return ov; });
     }).then(function (ov) {
       U.clear(main);
+      main.appendChild(voiceNotice());
       var targets = boardTargets(ov);
       var current = (state.board.group || '') + '|' + state.board.courseId;
       var opt = function (t) { return h('option', { value: t.value, selected: t.value === current }, t.label); };
@@ -7971,6 +8071,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     ACCOUNT_DISABLED: 'Your account is paused. Please ask your teacher.',
     NETWORK: 'No connection. Please try again.',
     SERVER: 'Something went wrong. Please try again.',
+    BUSY: 'Lots of friends are playing right now. Please try again in a moment.',
     SESSION_EXPIRED: 'Time to log in again.',
     FORBIDDEN: 'You can’t do that.',
     NOT_FOUND: 'We can’t find this activity.',
@@ -8036,28 +8137,64 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       l.push({ studentId: studentId, payload: payload, at: Date.now() });
       Outbox.save(l);
     },
+    count: function (studentId) {
+      return Outbox.list().filter(function (e) { return e.studentId === studentId; }).length;
+    },
+    remove: function (attemptId) {
+      Outbox.save(Outbox.list().filter(function (x) { return x.payload.attemptId !== attemptId; }));
+    },
+    inFlight: {},   // envíos en curso desde la pantalla de resultados
+    busy: null,
+    /** Reenvía los resultados pendientes de este alumno. Nunca hay dos reenvíos a la vez. */
     flush: function (studentId) {
-      var mine = Outbox.list().filter(function (e) { return e.studentId === studentId; });
+      if (Outbox.busy) return Outbox.busy;
+      var mine = Outbox.list().filter(function (e) { return e.studentId === studentId && !Outbox.inFlight[e.payload.attemptId]; });
       if (!mine.length) return Promise.resolve(0);
       var savedCount = 0;
+      var stop = false;
       function drop(e) {
         Outbox.save(Outbox.list().filter(function (x) { return x.payload.attemptId !== e.payload.attemptId; }));
       }
-      return mine.reduce(function (p, e) {
+      Outbox.busy = mine.reduce(function (p, e) {
         return p.then(function () {
-          return CQ.Api.student('submitAttempt', e.payload).then(function (res) {
+          if (stop) return;
+          return CQ.Api.student('submitAttempt', e.payload, { noRetry: true }).then(function (res) {
             savedCount++;
             drop(e);
-            if (res && res.profile) setProfile(res.profile);
+            if (res && res.profile) state.profile = res.profile;
           }).catch(function (err) {
-            if (err && err.code !== 'NETWORK' && err.code !== 'SERVER' && err.code !== 'SESSION_EXPIRED') drop(e);
+            var keep = err && (err.code === 'NETWORK' || err.code === 'SERVER' || err.code === 'BUSY' || err.code === 'SESSION_EXPIRED');
+            if (keep) stop = true;   // sigue sin conexión: lo demás, en el próximo intento
+            else drop(e);           // rechazado de verdad (p. ej. actividad borrada): no insistir
           });
         });
       }, Promise.resolve()).then(function () {
-        if (savedCount) { state.courses = {}; UI.toast('We saved your answers from before!'); }
+        Outbox.busy = null;
+        if (savedCount) {
+          state.courses = {}; state.home = null;
+          if (!state.runner) UI.toast(savedCount === 1 ? 'We saved your answers from before!' : 'We saved ' + savedCount + ' results from before!');
+        }
+        setProfile();   // actualiza el aviso de "pendientes" de la barra
         return savedCount;
       });
+      return Outbox.busy;
     }
+  };
+
+  /** Reintento en segundo plano: al volver la wifi, al volver a la pestaña y cada minuto. */
+  function flushSoon() {
+    var sid = state.student && state.student.studentId;
+    if (!CQ.Api.token || teacherMode || !sid || !Outbox.count(sid)) return;
+    if (navigator.onLine === false) return;
+    Outbox.flush(sid);
+  }
+  window.addEventListener('online', flushSoon);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) flushSoon(); });
+  setInterval(flushSoon, 60000);
+
+  // Lectura en voz alta: si la tableta no tiene voz inglesa, que el alumno avise al profesor.
+  CQ.Speech.onProblem = function () {
+    UI.toast(teacherMode ? '🔇 No English voice on this computer.' : 'This tablet can’t read in English. Please tell your teacher.');
   };
 
   /* ───────────────────────── sesión e inactividad ───────────────────────── */
@@ -8164,15 +8301,43 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       p && p.superEarned ? h('span', { class: 'chip-super' }, superIcon(), String(p.superBalance)) : null,
       p && p.profileBadge ? UI.notif() : null) : null;
 
+    // Resultados guardados en la tableta que aún no han llegado al servidor.
+    var pending = state.student ? Outbox.count(state.student.studentId) : 0;
+    var pendingBtn = pending ? h('button', {
+      class: 'pending-chip',
+      aria: { label: pending + ' results waiting to be saved. Tap to try now.' },
+      title: 'Waiting to be saved',
+      onclick: function () {
+        pendingBtn.disabled = true;
+        Outbox.flush(state.student.studentId).then(function (n) {
+          if (!n) UI.toast('Still no connection. Your answers are safe on this tablet.');
+        });
+      }
+    }, '⏳ ' + pending) : null;
+
     return h('header', { class: 'topbar' },
       h('button', { class: 'brand', aria: { label: 'Home' }, onclick: function () { CQ.Nav.go({ name: 'home' }); } },
         h('span', { class: 'brand-mark', svg: CQ.Art.svg('mascot') }),
         h('span', { class: 'brand-name' }, BOOT.appName || 'ClassQuest')),
       h('div', { class: 'spacer' }),
+      pendingBtn,
       soundBtn,
       state.student ? shopBtn : null,
       chip,
-      h('button', { class: 'icon-btn', aria: { label: 'Log out' }, title: 'Log out', svg: CQ.Icons.logout, onclick: function () { endSession(''); } }));
+      h('button', { class: 'icon-btn', aria: { label: 'Log out' }, title: 'Log out', svg: CQ.Icons.logout, onclick: logoutClicked }));
+  }
+
+  /** Al salir con resultados sin enviar: se intenta enviarlos y, si no se puede, se avisa. */
+  function logoutClicked() {
+    var sid = state.student && state.student.studentId;
+    if (!sid || !Outbox.count(sid)) { endSession(''); return; }
+    Outbox.flush(sid).then(function () {
+      var left = Outbox.count(sid);
+      if (!left) { endSession(''); return; }
+      UI.confirm('Log out now?', left + (left === 1 ? ' result is' : ' results are') +
+        ' not saved yet. Log in again on this tablet later and we will send ' + (left === 1 ? 'it.' : 'them.'),
+        'Log out', 'Stay').then(function (yes) { if (yes) endSession(''); });
+    });
   }
 
   function page() {
@@ -8714,8 +8879,9 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
   function submit(r, opened, result, clientDurationSec) {
     U.clear(app);
-    app.appendChild(h('div', { class: 'loading' }, h('div', { style: { textAlign: 'center' } },
-      h('div', { class: 'spinner', style: { margin: '0 auto 16px' } }), h('p', { style: { fontSize: '22px', fontWeight: '600' } }, 'Saving your stars…'))));
+    var savingMsg = h('p', { style: { fontSize: '22px', fontWeight: '600' } }, 'Saving your stars…');
+    app.appendChild(h('div', { class: 'loading', aria: { live: 'polite' } }, h('div', { style: { textAlign: 'center' } },
+      h('div', { class: 'spinner', style: { margin: '0 auto 16px' } }), savingMsg)));
     var payload = {
       attemptId: opened.attemptId,
       activityId: opened.activity.activityId,
@@ -8723,17 +8889,39 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       clientDurationSec: clientDurationSec
     };
     var sid = state.student && state.student.studentId;
-    CQ.Api.student('submitAttempt', payload).then(function (res) {
+    // 1) Primero, a la tableta: aunque se cierre la pestaña o se vaya la wifi, no se pierde.
+    if (sid) Outbox.add(sid, payload);
+    Outbox.inFlight[payload.attemptId] = true;   // el reenvío en segundo plano no lo duplica
+    // 2) Si el servidor tarda (toda la clase a la vez), el niño ve ya sus estrellas
+    //    y el envío sigue por detrás. La nota oficial la pone siempre el servidor.
+    var early = false;
+    var timer = setTimeout(function () {
+      early = true;
+      renderResults(r, opened.activity, result, null, false, true);
+    }, 6000);
+    function done() { clearTimeout(timer); delete Outbox.inFlight[payload.attemptId]; }
+    CQ.Api.student('submitAttempt', payload, {
+      onRetry: function () { savingMsg.textContent = 'Still saving… the internet is slow. Please wait.'; }
+    }).then(function (res) {
+      done();
+      Outbox.remove(payload.attemptId);
       if (res.profile) state.profile = res.profile;
       patchProgress(r.courseId, opened.activity.activityId, res);
-      renderResults(r, opened.activity, result, res, true);
+      if (!early) { renderResults(r, opened.activity, result, res, true); return; }
+      setProfile();
+      var note = document.getElementById('save-note');
+      if (note) { note.className = 'pb save-ok'; note.textContent = '✅ Saved! Your stars are safe.'; }
     }).catch(function (err) {
-      if (err && (err.code === 'NETWORK' || err.code === 'SERVER' || err.code === 'SESSION_EXPIRED')) {
-        if (sid) Outbox.add(sid, payload);
+      done();
+      if (err && (err.code === 'NETWORK' || err.code === 'SERVER' || err.code === 'BUSY' || err.code === 'SESSION_EXPIRED')) {
         if (err.code === 'SESSION_EXPIRED') { endSession('Please log in again. Your answers are safe.'); return; }
-        renderResults(r, opened.activity, result, null, false);
+        if (!early) { renderResults(r, opened.activity, result, null, false); return; }
+        setProfile();
+        var note = document.getElementById('save-note');
+        if (note) note.textContent = '⏳ Your answers are safe on this tablet. We will send them when the internet is back.';
       } else {
-        showError(page(), err);
+        Outbox.remove(payload.attemptId);   // rechazado de verdad: no reintentar
+        if (!early) showError(page(), err);
       }
     });
   }
@@ -8759,7 +8947,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   /* ───────────────────────── RESULTS ───────────────────────── */
   var TITLES = ['Keep practising!', 'Good try!', 'Nice work!', 'Great job!', 'Super!', 'Amazing!'];
 
-  function renderResults(r, activity, local, res, saved) {
+  /** saving = true: el servidor aún no ha contestado (estrellas calculadas en la tableta). */
+  function renderResults(r, activity, local, res, saved, saving) {
     var main = page();
     var stars, correct, total;
     if (res) { stars = res.stars; correct = res.correct; total = res.total; }
@@ -8778,7 +8967,9 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       res && res.isPersonalBest ? h('span', { class: 'pb' }, '🏆 New personal best!') : null,
       res && res.firstTime ? h('span', { class: 'muted' }, 'First time done!') : null,
       res && !res.firstTime ? h('span', { class: 'muted' }, 'Attempt ' + res.attemptNumber) : null,
-      !saved ? h('p', { class: 'pb', style: { background: '#FDECEC', color: '#A4282C' } }, 'We could not save yet. We will try again later.') : null);
+      !saved ? h('p', { class: 'pb save-wait', id: 'save-note' }, saving
+        ? '⏳ Saving your stars… Lots of friends are saving too. You can keep playing.'
+        : '⏳ Your answers are safe on this tablet. We will send them when the internet is back.') : null);
 
     if (saved && state.profile && state.profile.shopBadge) {
       box.appendChild(h('button', { class: 'shop-hint', onclick: function () { CQ.Nav.go({ name: 'shop' }); } },
