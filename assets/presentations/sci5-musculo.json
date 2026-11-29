@@ -1,0 +1,98 @@
+{
+  "id": "sci5-musculo",
+  "title": "The musculoskeletal system",
+  "color": "#0EA5E9",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The musculoskeletal system",
+      "question": "How can you **move** your arm?",
+      "image": "img:s5-kids-sport.jpg",
+      "notes": "Ask students to bend and stretch their arm and feel the muscle on top (biceps)."
+    },
+    {
+      "type": "ask",
+      "question": "What would your body be like **without bones**?",
+      "image": "img:s5-skeleton.png",
+      "answer": "It would have no **shape**! **Bones** give shape to the body and **protect** the internal organs, like the brain and the heart.",
+      "notes": "Which bone protects the brain? (cranium) And the heart and lungs? (ribs)"
+    },
+    {
+      "type": "labels",
+      "title": "Some bones of the skeleton",
+      "image": "img:s5-skeleton.png",
+      "labels": [
+        { "text": "cranium", "x": 50, "y": 6 },
+        { "text": "clavicle", "x": 31, "y": 17 },
+        { "text": "ribs", "x": 67, "y": 25 },
+        { "text": "humerus", "x": 22, "y": 27 },
+        { "text": "pelvis", "x": 36, "y": 41 },
+        { "text": "femur", "x": 36, "y": 56 },
+        { "text": "patella", "x": 41, "y": 67 },
+        { "text": "tibia", "x": 41, "y": 81 }
+      ],
+      "notes": "Before each label appears, point and ask: do you know its name?"
+    },
+    {
+      "type": "compare",
+      "title": "The parts of the system",
+      "columns": [
+        { "title": "Muscles", "image": "img:s5-muscle-micro.jpg", "points": ["They **expand** and **contract**", "They control how the bones **move**"] },
+        { "title": "Tendons", "points": ["They **attach** muscles **to bones**"] },
+        { "title": "Ligaments", "points": ["They are in the joints", "They **connect bones** to each other"] },
+        { "title": "Joints", "image": "img:s5-knee-xray.jpg", "points": ["Where two or more bones **meet**", "Some move; others are **immovable**"] }
+      ],
+      "notes": "Tendons: muscle to bone. Ligaments: bone to bone. Students often mix them up."
+    },
+    {
+      "type": "labels",
+      "title": "Bones, muscles and tendons work together",
+      "image": "art:arm-diagram",
+      "labels": [
+        { "text": "bone", "x": 22, "y": 17 },
+        { "text": "muscle", "x": 37, "y": 33 },
+        { "text": "tendon", "x": 41, "y": 58 },
+        { "text": "joint", "x": 44, "y": 67 },
+        { "text": "ligament", "x": 48, "y": 74 }
+      ],
+      "notes": "This is the app's own arm diagram (the same as in 'Label the arm'). Bend your arm: the biceps contracts and the tendon pulls the bone."
+    },
+    {
+      "type": "process",
+      "title": "How does your arm bend?",
+      "steps": [
+        { "label": "Brain", "image": "img:s5-brain-diagram.png", "text": "sends an **order**" },
+        { "label": "Motor nerves", "image": "img:s5-neuron-micro.jpg", "text": "carry the order to the muscle" },
+        { "label": "Biceps", "image": "img:s5-muscle-micro.jpg", "text": "**contracts** (gets shorter)" },
+        { "label": "Tendon", "text": "pulls the **bone**" },
+        { "label": "Elbow joint", "image": "img:s5-kids-sport.jpg", "text": "the arm **bends**!" }
+      ],
+      "notes": "Connects with the nervous system: the response is carried out by the effector organs of the musculoskeletal system."
+    },
+    {
+      "type": "ask",
+      "question": "This is an **X-ray**. What joint is it? Which bones can you see?",
+      "image": "img:s5-knee-xray.jpg",
+      "answer": "The **knee**: the **femur** (top), the **patella** (front) and the **tibia** (bottom).",
+      "notes": "X-rays let doctors see bones. Ask: what happens when you bend your knee?"
+    },
+    {
+      "type": "check",
+      "question": "**Tendons** attach…",
+      "options": ["muscles to bones", "bones to bones", "skin to muscles"],
+      "answer": "muscles to bones",
+      "why": "**Tendons** attach muscles to bones. **Ligaments** connect bones to each other."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "bones", "image": "img:s5-skeleton.png" },
+        { "word": "muscles", "image": "img:s5-muscle-micro.jpg" },
+        { "word": "tendons", "image": "art:arm-diagram" },
+        { "word": "ligaments", "image": "img:s5-knee-xray.jpg" },
+        { "word": "joints", "image": "img:s5-knee-xray.jpg" }
+      ]
+    }
+  ]
+}

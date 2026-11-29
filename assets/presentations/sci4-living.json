@@ -1,0 +1,205 @@
+{
+  "id": "sci4-living",
+  "title": "How do living things interact?",
+  "color": "#F97316",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "How do living things interact?",
+      "question": "Who lives with who in an ecosystem?",
+      "image": "img:s4-wildebeest.jpg",
+      "notes": "Ask: What animals can you see? Where is this ecosystem? (a savannah)"
+    },
+    {
+      "type": "ask",
+      "question": "Look at these animals. Are they all the **same species**?",
+      "image": "img:s4-wildebeest.jpg",
+      "answer": "Yes! They are all **wildebeest**. A group of the same species living in an ecosystem is a **population**.",
+      "notes": "Ask how many animals they think there are. Hundreds!"
+    },
+    {
+      "type": "process",
+      "title": "Species, population and community",
+      "steps": [
+        {
+          "label": "Species",
+          "image": "img:s4-zebras.jpg",
+          "text": "Living things with similar characteristics."
+        },
+        {
+          "label": "Population",
+          "image": "img:s4-wildebeest.jpg",
+          "text": "A group of the same species living in an ecosystem."
+        },
+        {
+          "label": "Community",
+          "image": "img:s4-savannah.jpg",
+          "text": "Different populations living together: zebras, lions, wildebeest, trees…"
+        }
+      ],
+      "notes": "Book exercise 1: match the words to their meanings. Ask: what other populations can you imagine in the savannah?"
+    },
+    {
+      "type": "sort",
+      "title": "Individual, family or group?",
+      "groups": [
+        {
+          "title": "Individual",
+          "id": "g0"
+        },
+        {
+          "title": "Family",
+          "id": "g1"
+        },
+        {
+          "title": "Group",
+          "id": "g2"
+        }
+      ],
+      "cards": [
+        {
+          "text": "a wolf",
+          "image": "img:s4-wolf.jpg",
+          "group": "g0"
+        },
+        {
+          "text": "a hen and her chicks",
+          "image": "img:s4-hen.jpg",
+          "group": "g1"
+        },
+        {
+          "text": "a herd of wildebeest",
+          "image": "img:s4-wildebeest.jpg",
+          "group": "g2"
+        },
+        {
+          "text": "a deer family",
+          "image": "img:s4-deer.jpg",
+          "group": "g1"
+        },
+        {
+          "text": "a lion",
+          "image": "img:s4-lion.jpg",
+          "group": "g0"
+        },
+        {
+          "text": "a school of fish",
+          "image": "img:s4-coral-reef.png",
+          "group": "g2"
+        }
+      ],
+      "notes": "Book exercise 2. The class says the answer before each click. Are these relationships between the same species or different species? (same species)"
+    },
+    {
+      "type": "explain",
+      "title": "Predator and prey",
+      "image": "img:s4-frog.jpg",
+      "text": [
+        "Some populations **feed on** other animals.",
+        "A frog eats a fly. The frog is the **predator**.",
+        "The fly is the **prey**."
+      ]
+    },
+    {
+      "type": "ask",
+      "question": "Can you think of three other examples of **predators** and their **prey**?",
+      "image": "img:s4-lion.jpg",
+      "answer": "A lion and a zebra, a fox and a rabbit, a bear and a salmon, a wolf and a deer…",
+      "answerImage": "img:s4-bear-salmon.jpg",
+      "notes": "Book exercise 3. Use the wheel to choose students."
+    },
+    {
+      "type": "compare",
+      "title": "Symbiosis: two different living things together",
+      "columns": [
+        {
+          "title": "Mutualism",
+          "image": "img:s4-clownfish.jpg",
+          "points": [
+            "**Both** living things benefit"
+          ]
+        },
+        {
+          "title": "Commensalism",
+          "image": "img:s4-remora.jpg",
+          "points": [
+            "One benefits",
+            "The other is **not affected**"
+          ]
+        },
+        {
+          "title": "Parasitism",
+          "image": "img:s4-tick.jpg",
+          "points": [
+            "One benefits",
+            "The other is **harmed**"
+          ]
+        }
+      ],
+      "notes": "Remora + shark: the remora travels and eats leftovers; the shark doesn't care. Tick + dog: the tick drinks blood; the dog is harmed."
+    },
+    {
+      "type": "zoom",
+      "title": "The clownfish and the anemone",
+      "image": "img:s4-clownfish.jpg",
+      "spots": [
+        {
+          "x": 70,
+          "y": 55,
+          "title": "The clownfish",
+          "text": "It hides among the tentacles. The anemone **protects** it from predators."
+        },
+        {
+          "x": 20,
+          "y": 30,
+          "title": "The anemone",
+          "text": "The clownfish **cleans** it and brings it food."
+        }
+      ],
+      "notes": "Book exercise 4. Ask: which category is this? Both benefit → mutualism."
+    },
+    {
+      "type": "check",
+      "question": "A bee drinks nectar and carries pollen to other flowers. Both benefit. This is…",
+      "image": "img:s4-bee.jpg",
+      "options": [
+        "mutualism",
+        "commensalism",
+        "parasitism"
+      ],
+      "answer": "mutualism",
+      "why": "The bee gets food and the flower gets pollinated: both benefit."
+    },
+    {
+      "type": "recap",
+      "title": "Let's remember!",
+      "words": [
+        {
+          "word": "population",
+          "image": "img:s4-wildebeest.jpg"
+        },
+        {
+          "word": "community",
+          "image": "img:s4-savannah.jpg"
+        },
+        {
+          "word": "predator",
+          "image": "img:s4-lion.jpg"
+        },
+        {
+          "word": "prey",
+          "image": "img:s4-fly.jpg"
+        },
+        {
+          "word": "mutualism",
+          "image": "img:s4-clownfish.jpg"
+        },
+        {
+          "word": "parasitism",
+          "image": "img:s4-tick.jpg"
+        }
+      ],
+      "text": "Now let's practise!"
+    }
+  ]
+}

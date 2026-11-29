@@ -1,0 +1,34 @@
+{
+  "id": "sci1-senses",
+  "title": "THE FIVE SENSES",
+  "color": "#8B5CF6",
+  "slides": [
+    { "type": "cover", "title": "THE FIVE SENSES", "question": "WHAT DO THE SENSES TELL YOU?", "image": "img:s1-see.jpg",
+      "notes": "Our senses tell us what is around us." },
+    { "type": "ask", "question": "HOW MANY SENSES DO YOU HAVE? ✋", "image": "art:hand",
+      "answer": "**FIVE**! SIGHT, HEARING, SMELL, TASTE AND TOUCH.",
+      "notes": "Count on your fingers with the class: 1, 2, 3, 4, 5." },
+    { "type": "compare", "title": "I SEE, I HEAR, I SMELL", "columns": [
+      { "title": "EYES 👀", "image": "img:s1-eye.jpg", "points": [ "**SIGHT**", "I SEE WITH MY EYES." ] },
+      { "title": "EARS 👂", "image": "img:s1-ear.jpg", "points": [ "**HEARING**", "I HEAR WITH MY EARS." ] },
+      { "title": "NOSE 👃", "image": "art:nose", "points": [ "**SMELL**", "I SMELL WITH MY NOSE." ] } ],
+      "notes": "Point to your eyes, ears and nose. The class repeats." },
+    { "type": "compare", "title": "I TASTE, I TOUCH", "columns": [
+      { "title": "MOUTH 👅", "image": "art:mouth", "points": [ "**TASTE**", "I TASTE WITH MY MOUTH." ] },
+      { "title": "HAND ✋", "image": "img:s1-hand.jpg", "points": [ "**TOUCH**", "I TOUCH WITH MY HAND." ] } ] },
+    { "type": "ask", "question": "WHAT IS SHE DOING?", "image": "img:s1-smell.jpg",
+      "answer": "SHE **SMELLS** A FLOWER. 👃 SMELL!", "notes": "Ask: Which part of the body does she use? (Her nose.)" },
+    { "type": "ask", "question": "WHAT SENSE IS IT?", "image": "img:s1-see.jpg",
+      "answer": "**SIGHT**! SHE LOOKS WITH HER EYES. 👀" },
+    { "type": "sort", "title": "SIGHT, HEARING OR TASTE?", "groups": [ { "title": "SIGHT 👀" }, { "title": "HEARING 👂" }, { "title": "TASTE 👅" } ],
+      "cards": [ { "text": "A DOG SAYS WOOF! 🐶", "group": "HEARING 👂" }, { "text": "A RAINBOW 🌈", "group": "SIGHT 👀" },
+                 { "text": "AN ICE CREAM 🍦", "group": "TASTE 👅" }, { "text": "MUSIC 🎵", "group": "HEARING 👂" },
+                 { "text": "A BOOK 📖", "group": "SIGHT 👀" }, { "text": "AN APPLE 🍎", "group": "TASTE 👅" } ],
+      "notes": "The class says the sense before you click." },
+    { "type": "check", "question": "I HEAR WITH MY…", "image": "img:s1-ear.jpg", "options": [ "EYES", "EARS", "NOSE" ],
+      "answer": "EARS", "why": "MY **EARS** HEAR SOUNDS." },
+    { "type": "recap", "title": "MY FIVE SENSES", "words": [ { "word": "SIGHT", "image": "img:s1-eye.jpg" }, { "word": "HEARING", "image": "img:s1-ear.jpg" },
+      { "word": "SMELL", "image": "art:nose" }, { "word": "TASTE", "image": "art:mouth" }, { "word": "TOUCH", "image": "img:s1-hand.jpg" } ],
+      "text": "NOW LET’S PRACTISE!" }
+  ]
+}

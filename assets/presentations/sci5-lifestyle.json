@@ -1,0 +1,90 @@
+{
+  "id": "sci5-lifestyle",
+  "title": "A healthy lifestyle",
+  "color": "#14B8A6",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "A healthy lifestyle",
+      "question": "What can **you** do to stay healthy?",
+      "image": "img:s5-kids-sport.jpg",
+      "notes": "Ask each student to think of one healthy habit (book: write down five)."
+    },
+    {
+      "type": "compare",
+      "title": "What influences our health?",
+      "columns": [
+        { "title": "Personal characteristics", "points": ["Some illnesses are **hereditary**", "Example: **myopia**"] },
+        { "title": "Environment", "image": "img:s5-pollution.jpg", "points": ["**Air pollution**, shortages of **water** and food", "Violence, poverty"] },
+        { "title": "Lifestyle", "image": "img:s5-kids-sport.jpg", "points": ["**Healthy habits**", "Diet, exercise, **safety**"] },
+        { "title": "Healthcare", "image": "img:s5-doctor.jpg", "points": ["**Health centres** and hospitals", "**Vaccination** programmes"] }
+      ],
+      "notes": "Which of these can we change ourselves? (mainly lifestyle)"
+    },
+    {
+      "type": "sort",
+      "title": "Healthy or unhealthy?",
+      "groups": [
+        { "id": "healthy", "title": "Healthy 👍" },
+        { "id": "unhealthy", "title": "Unhealthy 👎" }
+      ],
+      "cards": [
+        { "text": "washing your hands before you eat", "image": "img:s5-handwash.jpg", "group": "healthy" },
+        { "text": "eating lots of sweets", "image": "art:sweets", "group": "unhealthy" },
+        { "text": "doing sport", "image": "img:s5-kids-sport.jpg", "group": "healthy" },
+        { "text": "playing video games all day", "image": "art:screen", "group": "unhealthy" },
+        { "text": "wearing a helmet on your bike", "image": "img:s5-helmet.jpg", "group": "healthy" },
+        { "text": "drinking a lot of water", "image": "img:s5-water.jpg", "group": "healthy" }
+      ],
+      "notes": "The class decides before each click."
+    },
+    {
+      "type": "explain",
+      "title": "A balanced diet",
+      "image": "img:s5-healthy-food.jpg",
+      "text": [
+        "Eat a lot of **vegetables**, **fruit** and **high-fibre** foods.",
+        "Drink a lot of **water**.",
+        "Reduce **fats**, **salt** and **sugars**. Avoid **toxic substances**: alcohol, tobacco and drugs."
+      ]
+    },
+    {
+      "type": "explain",
+      "title": "Hygiene and cleanliness",
+      "image": "img:s5-handwash.jpg",
+      "text": [
+        "Wash your **hands** before you eat.",
+        "Keep your **body**, **clothes** and **house** clean.",
+        "This stops **micro-organisms** from spreading."
+      ],
+      "notes": "Link to the previous lesson: infectious illnesses."
+    },
+    {
+      "type": "ask",
+      "question": "Why should you wear a **helmet** on your bike?",
+      "image": "img:s5-helmet.jpg",
+      "answer": "To **prevent accidents** and **injuries**. Also obey **road safety rules** and wear a **seatbelt** in the car.",
+      "notes": "Other ways to prevent accidents at school and at home?"
+    },
+    {
+      "type": "check",
+      "question": "Which is a **healthy** habit?",
+      "image": "img:s5-doctor.jpg",
+      "options": ["following the vaccination schedule", "eating a lot of salt", "never seeing your friends"],
+      "answer": "following the vaccination schedule",
+      "why": "**Vaccination** introduces a dead or very weak agent, so your body learns how to fight it."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "physical activity", "image": "img:s5-kids-sport.jpg" },
+        { "word": "balanced diet", "image": "img:s5-healthy-food.jpg" },
+        { "word": "hygiene", "image": "img:s5-handwash.jpg" },
+        { "word": "safety", "image": "img:s5-helmet.jpg" },
+        { "word": "medical check-ups", "image": "img:s5-doctor.jpg" },
+        { "word": "friends", "image": "img:s5-friends.jpg" }
+      ]
+    }
+  ]
+}

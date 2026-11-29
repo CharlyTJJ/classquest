@@ -1,0 +1,34 @@
+{
+  "id": "sci1-healthy",
+  "title": "TAKE CARE OF YOUR BODY",
+  "color": "#14B8A6",
+  "slides": [
+    { "type": "cover", "title": "TAKE CARE OF YOUR BODY", "question": "ARE YOU HEALTHY?", "image": "img:s1-exercise.jpg",
+      "notes": "Healthy habits help our body to be strong." },
+    { "type": "ask", "question": "WHAT DO YOU DO EVERY MORNING?", "image": "img:s1-brush-teeth.jpg",
+      "answer": "I **WASH MY HANDS**, I **BRUSH MY TEETH** AND I **COMB MY HAIR**.",
+      "notes": "Mime each action with the class." },
+    { "type": "compare", "title": "HEALTHY HABITS", "columns": [
+      { "title": "HYGIENE", "image": "img:s1-wash-hands.jpg", "points": [ "I WASH MY HANDS." ] },
+      { "title": "REST", "image": "img:s1-sleep.jpg", "points": [ "I GO TO BED EARLY." ] },
+      { "title": "EXERCISE", "image": "img:s1-exercise.jpg", "points": [ "I MOVE AND PLAY." ] },
+      { "title": "DIET", "image": "img:s1-vegetables.jpg", "points": [ "I EAT VEGETABLES." ] } ] },
+    { "type": "explain", "title": "HYGIENE", "image": "img:s1-wash-hands.jpg",
+      "text": [ "I WASH MY **HANDS** BEFORE I EAT.", "I BRUSH MY **TEETH**.", "I COMB MY **HAIR**." ] },
+    { "type": "sort", "title": "HEALTHY OR UNHEALTHY?", "groups": [ { "title": "HEALTHY 😊" }, { "title": "UNHEALTHY 😢" } ],
+      "cards": [ { "text": "EAT VEGETABLES", "image": "img:s1-vegetables.jpg", "group": "HEALTHY 😊" },
+                 { "text": "LOTS OF SWEETS", "image": "art:sweets", "group": "UNHEALTHY 😢" },
+                 { "text": "WASH MY HANDS", "image": "img:s1-wash-hands.jpg", "group": "HEALTHY 😊" },
+                 { "text": "SCREENS ALL DAY", "image": "art:screen", "group": "UNHEALTHY 😢" },
+                 { "text": "PLAY AND MOVE", "image": "img:s1-exercise.jpg", "group": "HEALTHY 😊" },
+                 { "text": "SLEEP WELL", "image": "img:s1-sleep.jpg", "group": "HEALTHY 😊" } ],
+      "notes": "Thumbs up = healthy, thumbs down = unhealthy. Then click." },
+    { "type": "ask", "question": "HOW MANY HOURS DO YOU SLEEP? 😴", "image": "img:s1-sleep.jpg",
+      "answer": "CHILDREN NEED ABOUT **10 HOURS** OF SLEEP." },
+    { "type": "check", "question": "IS IT HEALTHY?", "image": "art:sweets", "options": [ "HEALTHY", "UNHEALTHY" ],
+      "answer": "UNHEALTHY", "why": "LOTS OF SUGAR IS **UNHEALTHY**. EAT FRUIT TOO!" },
+    { "type": "recap", "title": "TAKE CARE OF YOUR BODY", "words": [ { "word": "HYGIENE", "image": "img:s1-wash-hands.jpg" },
+      { "word": "REST", "image": "img:s1-sleep.jpg" }, { "word": "EXERCISE", "image": "img:s1-exercise.jpg" },
+      { "word": "DIET", "image": "img:s1-vegetables.jpg" }, { "word": "EMOTIONS", "image": "art:emo-happy" } ], "text": "NOW LET’S PRACTISE!" }
+  ]
+}

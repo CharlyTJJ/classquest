@@ -1,0 +1,206 @@
+{
+  "id": "sci4-food",
+  "title": "Who eats who? Food chains",
+  "color": "#DC2626",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Who eats who?",
+      "question": "What does the bear eat? And what does the salmon eat?",
+      "image": "img:s4-bear-salmon.jpg",
+      "notes": "Let students guess. Introduce the idea that living things are related through food."
+    },
+    {
+      "type": "process",
+      "title": "A food chain",
+      "steps": [
+        {
+          "label": "lettuce",
+          "image": "img:s4-lettuce.jpg",
+          "text": "**Producer**: it makes its own food."
+        },
+        {
+          "label": "caterpillar",
+          "image": "img:s4-caterpillar.jpg",
+          "text": "**Primary consumer**: a herbivore."
+        },
+        {
+          "label": "hen",
+          "image": "img:s4-hen.jpg",
+          "text": "**Secondary consumer**: it eats the caterpillar."
+        },
+        {
+          "label": "fox",
+          "image": "img:s4-fox.jpg",
+          "text": "It eats the hen."
+        }
+      ],
+      "notes": "Book exercise 5: before each click, ask 'Who eats the …?'. The first link is usually a plant."
+    },
+    {
+      "type": "compare",
+      "title": "Producers and consumers",
+      "columns": [
+        {
+          "title": "Producers",
+          "image": "img:s4-lettuce.jpg",
+          "points": [
+            "Make their **own food**",
+            "Plants"
+          ]
+        },
+        {
+          "title": "Herbivores",
+          "image": "img:s4-rabbit.jpg",
+          "points": [
+            "Eat **plants**",
+            "Primary consumers"
+          ]
+        },
+        {
+          "title": "Carnivores",
+          "image": "img:s4-lion.jpg",
+          "points": [
+            "Eat **animals**"
+          ]
+        },
+        {
+          "title": "Omnivores",
+          "image": "img:s4-bear-salmon.jpg",
+          "points": [
+            "Eat plants **and** animals"
+          ]
+        }
+      ],
+      "notes": "Secondary consumers are carnivores and omnivores that eat primary consumers."
+    },
+    {
+      "type": "explain",
+      "title": "Decomposers",
+      "image": "img:s4-mushroom.jpg",
+      "text": [
+        "Decomposers eat the **remains** of other living things.",
+        "Mushrooms and earthworms are decomposers.",
+        "They return nutrients to the **soil**, so plants can grow again."
+      ],
+      "notes": "Show the earthworm photo too if students ask. Book exercise 7 d."
+    },
+    {
+      "type": "sort",
+      "title": "Herbivore, carnivore or omnivore?",
+      "groups": [
+        {
+          "title": "Herbivore 🌿",
+          "id": "g0"
+        },
+        {
+          "title": "Carnivore 🥩",
+          "id": "g1"
+        },
+        {
+          "title": "Omnivore 🍽️",
+          "id": "g2"
+        }
+      ],
+      "cards": [
+        {
+          "text": "rabbit",
+          "image": "img:s4-rabbit.jpg",
+          "group": "g0"
+        },
+        {
+          "text": "lion",
+          "image": "img:s4-lion.jpg",
+          "group": "g1"
+        },
+        {
+          "text": "bear",
+          "image": "img:s4-bear-salmon.jpg",
+          "group": "g2"
+        },
+        {
+          "text": "zebra",
+          "image": "img:s4-zebras.jpg",
+          "group": "g0"
+        },
+        {
+          "text": "wolf",
+          "image": "img:s4-wolf.jpg",
+          "group": "g1"
+        },
+        {
+          "text": "hen",
+          "image": "img:s4-hen.jpg",
+          "group": "g2"
+        }
+      ],
+      "notes": "The class says the answer before each click."
+    },
+    {
+      "type": "ask",
+      "question": "The **bear** is the final link of this food chain. What links come before?",
+      "image": "img:s4-bear-salmon.jpg",
+      "answer": "**water plants → insects → salmon → bear**",
+      "answerImage": "img:s4-salmon.jpg",
+      "notes": "Book exercise 6. Accept other good answers."
+    },
+    {
+      "type": "explain",
+      "title": "Are ecosystems balanced?",
+      "image": "img:s4-zebras.jpg",
+      "text": [
+        "An ecosystem is **balanced** when the populations of each living thing **stay the same**.",
+        "Every year there is a **similar number** of each link in the chain."
+      ]
+    },
+    {
+      "type": "ask",
+      "question": "Imagine it doesn't rain for a long time and the **plants die**. What happens to the ecosystem?",
+      "image": "img:s4-desert.jpg",
+      "answer": "The herbivores have no food, so there are **fewer** herbivores. Then the predators have less food too. The ecosystem is **not balanced**.",
+      "notes": "Book exercise 8: grasshopper → shrew → genet. Follow the chain link by link."
+    },
+    {
+      "type": "check",
+      "question": "In the chain lettuce → caterpillar → hen → fox, which one is the **producer**?",
+      "options": [
+        "the lettuce",
+        "the caterpillar",
+        "the fox"
+      ],
+      "answer": "the lettuce",
+      "why": "Producers make their own food. The first link is usually a plant."
+    },
+    {
+      "type": "recap",
+      "title": "Let's remember!",
+      "words": [
+        {
+          "word": "producer",
+          "image": "img:s4-lettuce.jpg"
+        },
+        {
+          "word": "herbivore",
+          "image": "img:s4-rabbit.jpg"
+        },
+        {
+          "word": "carnivore",
+          "image": "img:s4-lion.jpg"
+        },
+        {
+          "word": "omnivore",
+          "image": "img:s4-bear-salmon.jpg"
+        },
+        {
+          "word": "decomposer",
+          "image": "img:s4-mushroom.jpg"
+        },
+        {
+          "word": "food chain",
+          "image": "img:s4-caterpillar.jpg"
+        }
+      ],
+      "text": "Now let's practise!"
+    }
+  ]
+}

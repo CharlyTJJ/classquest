@@ -1,0 +1,97 @@
+{
+  "id": "sci5-cells",
+  "title": "From cells to systems",
+  "color": "#E05A4F",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "From cells to systems",
+      "question": "What are living things made of?",
+      "image": "img:s5-kids-group.jpg",
+      "notes": "Ask the class: plants, animals, people… what do they all have in common? Accept any idea before starting."
+    },
+    {
+      "type": "ask",
+      "question": "Are you made of **one cell**… or **millions** of cells?",
+      "image": "img:s5-paramecium.jpg",
+      "answer": "**Millions!** This is a **paramecium**: it has only **one cell**. It is **unicellular**. You, animals and plants have many cells: you are **multicellular**.",
+      "notes": "Show of hands: one cell or millions? Then click to reveal. The paramecium lives in ponds; its single cell does everything."
+    },
+    {
+      "type": "explain",
+      "title": "The cell: the smallest unit of life",
+      "image": "img:s5-epithelium-micro.jpg",
+      "text": [
+        "All living things are made of **cells**.",
+        "A cell is the **smallest unit of life**.",
+        "Every cell does the three **vital functions**: **nutrition**, **interaction** and **reproduction**."
+      ],
+      "notes": "These are real cells seen through a microscope. Reveal one sentence at a time."
+    },
+    {
+      "type": "compare",
+      "title": "Cells have different shapes",
+      "columns": [
+        { "title": "Muscle cells", "image": "img:s5-muscle-micro.jpg", "points": ["**Elongated**: long and thin", "They **expand** and **contract**", "Muscles can **move**"] },
+        { "title": "Epithelial cells", "image": "img:s5-epithelium-micro.jpg", "points": ["**Flat** cells", "They cover the **skin**", "They **protect** the body"] },
+        { "title": "Nerve cells", "image": "img:s5-neuron-micro.jpg", "points": ["**Star-shaped**, with long \"arms\"", "They make a **network**", "They send **information**"] }
+      ],
+      "notes": "Before revealing each column, ask: what shape is it? What do you think its job is? The shape depends on the job."
+    },
+    {
+      "type": "model3d",
+      "title": "Look inside a muscle cell",
+      "sim": "muscle-tissue",
+      "step": "cell",
+      "text": ["Turn the cell. Find the **nuclei** and the **stripes**.", "Why do you think it is so **long**?"],
+      "notes": "Tap the numbers on the model. A long cell can pull along all its length: that is how muscles move."
+    },
+    {
+      "type": "ask",
+      "question": "Which cell sends **messages** around the body?",
+      "image": "img:s5-neuron-micro.jpg",
+      "answer": "**Nerve cells!** Their long \"arms\" connect with other cells and send **information** all around the body.",
+      "notes": "Use the wheel to choose a student. Let them explain why (shape → job)."
+    },
+    {
+      "type": "process",
+      "title": "Levels of organisation",
+      "steps": [
+        { "label": "Cell", "image": "img:s5-muscle-micro.jpg", "text": "The **first level**" },
+        { "label": "Tissue", "image": "art:tissue-muscle", "text": "A set of **one type** of cells with the same job" },
+        { "label": "Organ", "image": "img:s5-stomach.jpg", "text": "**Tissues** working together: the **stomach**" },
+        { "label": "System", "image": "img:s5-digestive.jpg", "text": "**Organs** working together: the **digestive system**" },
+        { "label": "Organism", "image": "img:s5-body-organs.png", "text": "All the systems together: **you**!" }
+      ],
+      "notes": "Each click adds a level. Ask: what comes next? Bigger and more complex each time."
+    },
+    {
+      "type": "model3d",
+      "title": "Muscle cells make muscle tissue",
+      "sim": "muscle-tissue",
+      "step": "tissue",
+      "text": ["Many muscle cells of the **same type** are **side by side**.", "Press ▶: they **contract together**."],
+      "notes": "This is a tissue: one type of cell, one job. The stomach has muscle tissue too."
+    },
+    {
+      "type": "check",
+      "question": "A set of **tissues** that work together is…",
+      "image": "img:s5-stomach.jpg",
+      "options": ["an organ", "a cell", "a system"],
+      "answer": "an organ",
+      "why": "The **stomach** is an **organ**: it has different tissues that work together."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "cell", "image": "img:s5-epithelium-micro.jpg" },
+        { "word": "tissue", "image": "art:tissue-muscle" },
+        { "word": "organ", "image": "img:s5-stomach.jpg" },
+        { "word": "system", "image": "img:s5-digestive.jpg" },
+        { "word": "organism", "image": "img:s5-body-organs.png" }
+      ],
+      "text": "cell → tissue → organ → system → organism"
+    }
+  ]
+}

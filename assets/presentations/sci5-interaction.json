@@ -1,0 +1,84 @@
+{
+  "id": "sci5-interaction",
+  "title": "The interaction function",
+  "color": "#F59E0B",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The interaction function",
+      "question": "How does your body know what is happening around you?",
+      "image": "img:s5-goalkeeper.jpg",
+      "notes": "Point to the goalkeeper: how did he know where the ball was going?"
+    },
+    {
+      "type": "ask",
+      "question": "Why do we **sweat** after playing football? Why do we turn on the **light** in a dark room?",
+      "image": "img:s5-sweat.jpg",
+      "answer": "Our body **receives information** (a **stimulus**) and then it **responds**. This is the **interaction function**.",
+      "notes": "Let two or three students answer before revealing."
+    },
+    {
+      "type": "sort",
+      "title": "Outside or inside the body?",
+      "groups": [
+        { "id": "external", "title": "External stimuli 🌍" },
+        { "id": "internal", "title": "Internal stimuli ❤️" }
+      ],
+      "cards": [
+        { "text": "a loud noise", "group": "external" },
+        { "text": "cold weather", "image": "img:s5-snow-child.jpg", "group": "external" },
+        { "text": "a hot, sunny day", "group": "external" },
+        { "text": "an empty stomach", "group": "internal" },
+        { "text": "feeling thirsty", "image": "img:s5-water.jpg", "group": "internal" },
+        { "text": "feeling tired", "group": "internal" }
+      ],
+      "notes": "Before each click, the class says: outside or inside? External stimuli are captured by the sense organs; internal stimuli by receptor organs inside the body (e.g. the stomach)."
+    },
+    {
+      "type": "process",
+      "title": "Stimulus → response",
+      "steps": [
+        { "label": "1. Stimulus", "image": "img:s5-snow-child.jpg", "text": "Your skin feels the **cold**." },
+        { "label": "2. Processing", "image": "art:brain", "text": "The **brain** processes the information and makes an **order**." },
+        { "label": "3. Response", "image": "art:cold", "text": "You zip up your **coat**!" }
+      ],
+      "notes": "Ask for another example: hungry → brain → you eat."
+    },
+    {
+      "type": "compare",
+      "title": "Two types of response",
+      "columns": [
+        { "title": "Motor response", "image": "img:s5-goalkeeper.jpg", "points": ["The brain orders the **muscles** to move", "We **stretch** our arms to catch a ball"] },
+        { "title": "Glandular response", "image": "img:s5-sweat.jpg", "points": ["**Glands** produce a substance", "When our body overheats, sweat glands produce **sweat**"] }
+      ],
+      "notes": "Motor = movement. Glandular = a substance (sweat, saliva, tears)."
+    },
+    {
+      "type": "ask",
+      "question": "What does a **cobra** do when it feels in danger?",
+      "image": "img:s5-cobra.jpg",
+      "answer": "It spreads out its **hood** to scare predators away. That is its **response** to a **threatening** stimulus.",
+      "notes": "Animals also have the interaction function. Ask: is it a motor or glandular response? (motor)"
+    },
+    {
+      "type": "check",
+      "question": "Sweating is a ___ response.",
+      "image": "img:s5-sweat.jpg",
+      "options": ["glandular", "motor"],
+      "answer": "glandular",
+      "why": "**Sweat glands** produce a substance: sweat."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "stimulus", "image": "img:s5-snow-child.jpg" },
+        { "word": "brain", "image": "art:brain" },
+        { "word": "response", "image": "img:s5-goalkeeper.jpg" },
+        { "word": "motor", "image": "img:s5-goalkeeper.jpg" },
+        { "word": "glandular", "image": "img:s5-sweat.jpg" }
+      ],
+      "text": "stimulus → processing → response"
+    }
+  ]
+}

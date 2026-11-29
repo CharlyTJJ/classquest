@@ -1,0 +1,100 @@
+{
+  "id": "sci5-senses",
+  "title": "The sensory system",
+  "color": "#8B5CF6",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The sensory system",
+      "question": "How do you know an ice cream is **cold** and **sweet**?",
+      "image": "img:s5-ice-cream-kids.jpg",
+      "notes": "Collect ideas: you see it, touch it, taste it, smell it…"
+    },
+    {
+      "type": "ask",
+      "question": "We have **five senses**. Can you name them? Which **organ** do we use for each one?",
+      "image": "img:s5-eye.jpg",
+      "answer": "**Sight** (eyes) · **hearing** (ears) · **smell** (nose) · **taste** (tongue) · **touch** (skin)",
+      "notes": "Use the wheel: each student says one sense and its organ."
+    },
+    {
+      "type": "labels",
+      "title": "The sense of sight: the eye",
+      "image": "art:eye-diagram",
+      "labels": [
+        { "text": "pupil", "x": 24, "y": 50 },
+        { "text": "lens", "x": 33, "y": 37 },
+        { "text": "retina", "x": 77, "y": 30 },
+        { "text": "optic nerve", "x": 90, "y": 50 }
+      ],
+      "notes": "Light enters through the pupil, passes through the lens and reaches the retina. (No free unlabelled real diagram of the eye was found: this is the app's own diagram, the same one used in 'Label the eye'.)"
+    },
+    {
+      "type": "process",
+      "title": "How do we see?",
+      "steps": [
+        { "label": "Light", "image": "img:s5-eye.jpg", "text": "Light enters the **eye**" },
+        { "label": "Pupil", "text": "through the **pupil**" },
+        { "label": "Lens", "text": "and the **lens**" },
+        { "label": "Retina", "text": "It reaches the **retina**" },
+        { "label": "Optic nerve", "image": "img:s5-brain-diagram.png", "text": "The **optic nerve** sends the stimuli to the **brain**" }
+      ],
+      "notes": "Ask: which part sends the message to the brain?"
+    },
+    {
+      "type": "labels",
+      "title": "The sense of hearing: the ear",
+      "image": "img:s5-ear-diagram.png",
+      "labels": [
+        { "text": "outer ear", "x": 9, "y": 44 },
+        { "text": "ear canal", "x": 40, "y": 54 },
+        { "text": "eardrum", "x": 59, "y": 55 },
+        { "text": "small bones", "x": 62, "y": 42 },
+        { "text": "cochlea", "x": 80, "y": 47 },
+        { "text": "auditory nerve", "x": 92, "y": 36 }
+      ],
+      "notes": "Follow the sound: outer ear → ear canal → eardrum → small bones → cochlea → auditory nerve → brain."
+    },
+    {
+      "type": "explain",
+      "title": "Taste and smell",
+      "image": "img:s5-tongue.jpg",
+      "text": [
+        "**Taste buds** are small bumps on the **tongue**.",
+        "They recognise **sweet**, **sour**, **bitter** and **salty** flavours.",
+        "We also need our sense of **smell** (in the **nasal cavity**) to taste the full flavour of food!"
+      ],
+      "notes": "Ask: why does food taste different when you have a cold?"
+    },
+    {
+      "type": "zoom",
+      "title": "Senses at work",
+      "image": "img:s5-ice-cream-kids.jpg",
+      "spots": [
+        { "x": 47, "y": 15, "title": "Sight", "text": "His **eyes** see the colour and shape of the ice cream." },
+        { "x": 50, "y": 22, "title": "Taste", "text": "The **taste buds** on his tongue: it's **sweet**!" },
+        { "x": 55, "y": 35, "title": "Touch", "text": "**Touch receptors** in the **skin** of his hand feel that it is **cold**." }
+      ],
+      "notes": "Before opening each point, ask the class which sense it is. Then ask: which other senses is he using? (hearing, smell)"
+    },
+    {
+      "type": "check",
+      "question": "Which receptors detect the **temperature** of an ice cream?",
+      "image": "img:s5-ice-cream-kids.jpg",
+      "options": ["touch receptors in the skin", "taste buds on the tongue", "the retina"],
+      "answer": "touch receptors in the skin",
+      "why": "Touch receptors in the skin detect **temperature**, **pressure**, **pain** and **texture**."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "sight · eyes", "image": "img:s5-eye.jpg" },
+        { "word": "hearing · ears", "image": "img:s5-ear-diagram.png" },
+        { "word": "smell · nose", "image": "img:s5-nose.jpg" },
+        { "word": "taste · tongue", "image": "img:s5-tongue.jpg" },
+        { "word": "touch · skin", "image": "img:s5-ice-cream-kids.jpg" }
+      ]
+    }
+  ]
+}

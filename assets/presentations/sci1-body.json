@@ -1,0 +1,27 @@
+{
+  "id": "sci1-body",
+  "title": "MY BODY",
+  "color": "#F97316",
+  "slides": [
+    { "type": "cover", "title": "MY BODY", "question": "WHAT ARE YOUR BODY PARTS?", "image": "img:s1-jump.jpg",
+      "notes": "Ask the class to stand up. Today we learn: head, trunk, arms and legs." },
+    { "type": "ask", "question": "SIMON SAYS: TOUCH YOUR HEAD! 🙋", "image": "art:body-whole",
+      "answer": "THIS IS MY **HEAD**.", "answerImage": "art:body-head",
+      "notes": "Play Simon says: touch your head, wave your arms, stamp your legs, touch your tummy (trunk)." },
+    { "type": "labels", "title": "MY BODY PARTS", "image": "img:s1-jump.jpg",
+      "labels": [ { "text": "HEAD", "x": 51, "y": 33 }, { "text": "TRUNK", "x": 51, "y": 48 },
+                  { "text": "ARMS", "x": 64, "y": 44 }, { "text": "LEGS", "x": 52, "y": 68 } ],
+      "notes": "Click to show each label. Point to your own body part each time." },
+    { "type": "explain", "title": "HEAD, TRUNK, ARMS AND LEGS", "image": "art:body-whole",
+      "text": [ "MY **HEAD** IS ON TOP.", "MY **ARMS** ARE ON MY **TRUNK**.", "I WALK AND JUMP WITH MY **LEGS**." ] },
+    { "type": "sort", "title": "HEAD, ARMS OR LEGS?", "groups": [ { "title": "HEAD" }, { "title": "ARMS" }, { "title": "LEGS" } ],
+      "cards": [ { "text": "I KICK A BALL ⚽", "group": "LEGS" }, { "text": "I WAVE HELLO 👋", "group": "ARMS" },
+                 { "text": "I WEAR A HAT 🧢", "group": "HEAD" }, { "text": "I JUMP 🦘", "group": "LEGS" },
+                 { "text": "I CLAP 👏", "group": "ARMS" }, { "text": "I NOD: YES! 🙂", "group": "HEAD" } ],
+      "notes": "Read each card. The class says (and does!) the body part before you click." },
+    { "type": "check", "question": "WHAT ARE THEY?", "image": "art:body-legs", "options": [ "ARMS", "LEGS", "HEAD" ],
+      "answer": "LEGS", "why": "WE WALK, RUN AND JUMP WITH OUR **LEGS**." },
+    { "type": "recap", "title": "MY BODY", "words": [ { "word": "HEAD", "image": "art:body-head" }, { "word": "TRUNK", "image": "art:body-trunk" },
+      { "word": "ARMS", "image": "art:body-arms" }, { "word": "LEGS", "image": "art:body-legs" } ], "text": "NOW LET’S PRACTISE!" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "sci1-emotions",
+  "title": "HOW DO YOU FEEL?",
+  "color": "#EAB308",
+  "slides": [
+    { "type": "cover", "title": "EMOTIONS", "question": "HOW DO YOU FEEL TODAY?", "image": "img:s1-kids-happy.jpg",
+      "notes": "Ask some children: How do you feel today? Model the answer: I feel happy." },
+    { "type": "ask", "question": "LOOK AT MY FACE. HOW DO I FEEL?", "image": "art:emo-happy",
+      "answer": "I FEEL **HAPPY**! 😊", "notes": "Smile like the face. The class copies you." },
+    { "type": "compare", "title": "HAPPY, SAD, ANGRY", "columns": [
+      { "title": "HAPPY", "image": "art:emo-happy", "points": [ "I SMILE. 😊" ] },
+      { "title": "SAD", "image": "art:emo-sad", "points": [ "I CRY. 😢" ] },
+      { "title": "ANGRY", "image": "art:emo-angry", "points": [ "I FROWN. 😠" ] } ],
+      "notes": "Make each face with the class." },
+    { "type": "compare", "title": "SCARED, SURPRISED, DISGUSTED", "columns": [
+      { "title": "SCARED", "image": "art:emo-scared", "points": [ "OH NO! 😨" ] },
+      { "title": "SURPRISED", "image": "art:emo-surprised", "points": [ "WOW! 😲" ] },
+      { "title": "DISGUSTED", "image": "art:emo-disgusted", "points": [ "YUCK! 🤢" ] } ] },
+    { "type": "ask", "question": "SHOW ME A SCARED FACE!", "image": "art:emo-surprised",
+      "answer": "I’M **SCARED**! 😨", "answerImage": "art:emo-scared",
+      "notes": "Use the wheel: the child shows the face, the class guesses the emotion." },
+    { "type": "sort", "title": "HAPPY, SAD OR SCARED?", "groups": [ { "title": "HAPPY 😊" }, { "title": "SAD 😢" }, { "title": "SCARED 😨" } ],
+      "cards": [ { "text": "I PLAY WITH MY FRIENDS", "group": "HAPPY 😊" }, { "text": "MY ICE CREAM FALLS 🍦", "group": "SAD 😢" },
+                 { "text": "A BIG SPIDER! 🕷️", "group": "SCARED 😨" }, { "text": "IT’S MY BIRTHDAY 🎂", "group": "HAPPY 😊" },
+                 { "text": "I LOSE MY TOY", "group": "SAD 😢" }, { "text": "A STORM ⛈️", "group": "SCARED 😨" } ],
+      "notes": "There can be more than one good answer. Ask: How do YOU feel?" },
+    { "type": "check", "question": "I’M ___.", "image": "art:emo-disgusted", "options": [ "HAPPY", "DISGUSTED", "SURPRISED" ],
+      "answer": "DISGUSTED", "why": "YUCK! THIS FACE IS **DISGUSTED**." },
+    { "type": "recap", "title": "HOW DO YOU FEEL?", "words": [ { "word": "HAPPY", "image": "art:emo-happy" }, { "word": "SAD", "image": "art:emo-sad" },
+      { "word": "ANGRY", "image": "art:emo-angry" }, { "word": "SCARED", "image": "art:emo-scared" },
+      { "word": "SURPRISED", "image": "art:emo-surprised" }, { "word": "DISGUSTED", "image": "art:emo-disgusted" } ],
+      "text": "ALL FEELINGS ARE OK. TALK ABOUT THEM!" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "sci1-safety",
+  "title": "HOW DO YOU KEEP SAFE?",
+  "color": "#DC2626",
+  "slides": [
+    { "type": "cover", "title": "KEEP SAFE", "question": "HOW DO YOU KEEP SAFE?", "image": "img:s1-helmet.jpg",
+      "notes": "SAFE ✔ = it does not hurt you. DANGEROUS ✘ = it can hurt you." },
+    { "type": "ask", "question": "IS IT SAFE OR DANGEROUS?", "image": "art:socket",
+      "answer": "**DANGEROUS**! ✘ NEVER PUT YOUR FINGERS IN A SOCKET.", "answerImage": "art:cross" },
+    { "type": "ask", "question": "IS IT SAFE OR DANGEROUS?", "image": "art:iron",
+      "answer": "**DANGEROUS**! ✘ IT IS HOT. IT BURNS!", "answerImage": "art:cross" },
+    { "type": "compare", "title": "SAFE OR DANGEROUS?", "columns": [
+      { "title": "SAFE ✔", "image": "art:tick", "points": [ "A HELMET ON MY BIKE", "A SEATBELT IN THE CAR", "SUN CREAM AT THE BEACH" ] },
+      { "title": "DANGEROUS ✘", "image": "art:cross", "points": [ "FINGERS IN A SOCKET", "TOUCHING A HOT IRON" ] } ] },
+    { "type": "sort", "title": "TICK OR CROSS?", "groups": [ { "title": "SAFE ✔" }, { "title": "DANGEROUS ✘" } ],
+      "cards": [ { "text": "HELMET", "image": "img:s1-helmet.jpg", "group": "SAFE ✔" },
+                 { "text": "SOCKET", "image": "art:socket", "group": "DANGEROUS ✘" },
+                 { "text": "SUN CREAM", "image": "art:sunscreen", "group": "SAFE ✔" },
+                 { "text": "HOT IRON", "image": "art:iron", "group": "DANGEROUS ✘" },
+                 { "text": "SEATBELT", "image": "art:seatbelt", "group": "SAFE ✔" } ],
+      "notes": "The class shows ✔ (thumbs up) or ✘ (crossed arms) before you click." },
+    { "type": "check", "question": "WHAT DO YOU WEAR ON YOUR BIKE?", "options": [ "SUN CREAM", "A HELMET", "A SEATBELT" ],
+      "answer": "A HELMET", "why": "A **HELMET** PROTECTS YOUR HEAD." },
+    { "type": "recap", "title": "KEEP SAFE", "words": [ { "word": "HELMET", "image": "img:s1-helmet.jpg" }, { "word": "SEATBELT", "image": "art:seatbelt" },
+      { "word": "SUN CREAM", "image": "art:sunscreen" }, { "word": "SAFE", "image": "art:tick" }, { "word": "DANGEROUS", "image": "art:cross" } ],
+      "text": "NOW LET’S PRACTISE!" }
+  ]
+}

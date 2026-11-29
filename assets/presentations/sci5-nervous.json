@@ -1,0 +1,90 @@
+{
+  "id": "sci5-nervous",
+  "title": "The nervous system",
+  "color": "#EC4899",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "The nervous system",
+      "question": "What is the **control centre** of your body?",
+      "image": "img:s5-neuron-micro.jpg",
+      "notes": "These are real nerve cells. Ask: where do you think we can find millions of them?"
+    },
+    {
+      "type": "process",
+      "title": "How do messages travel?",
+      "steps": [
+        { "label": "Sense organs", "image": "img:s5-eye.jpg", "text": "respond to a **stimulus**" },
+        { "label": "Sensory nerves", "image": "img:s5-neuron-micro.jpg", "text": "carry the information" },
+        { "label": "Central nervous system", "image": "img:s5-brain-diagram.png", "text": "**interprets** it and **coordinates** a response" },
+        { "label": "Motor nerves", "text": "carry the **order**" },
+        { "label": "Muscles", "image": "img:s5-kids-sport.jpg", "text": "**move**!" }
+      ],
+      "notes": "The nervous system sends, receives and interprets information from all over the body."
+    },
+    {
+      "type": "labels",
+      "title": "The brain",
+      "image": "img:s5-brain-diagram.png",
+      "labels": [
+        { "text": "cerebrum", "x": 40, "y": 30 },
+        { "text": "cerebellum", "x": 74, "y": 77 },
+        { "text": "brain stem", "x": 60, "y": 90 }
+      ],
+      "notes": "The brain is inside the cranium. The brain and the spinal cord form the central nervous system."
+    },
+    {
+      "type": "compare",
+      "title": "What does each part do?",
+      "columns": [
+        { "title": "Cerebrum", "points": ["**Voluntary** responses", "**Thinking**, **memory** and **language**"] },
+        { "title": "Cerebellum", "points": ["**Balance**", "**Coordination**"] },
+        { "title": "Brain stem", "points": ["Controls the **organs**", "Example: our **heartbeat**"] },
+        { "title": "Spinal cord", "image": "art:brain-diagram", "points": ["**Fast** and **automatic** responses", "**Reflexes**"] }
+      ],
+      "notes": "Ask before revealing: which part helps you ride a bike without falling? (cerebellum)"
+    },
+    {
+      "type": "ask",
+      "question": "You touch something **very hot**. Do you think first… or does your hand move first?",
+      "answer": "Your hand moves **first**! It is a **reflex**: the **spinal cord** produces a **fast**, **automatic** and **involuntary** response.",
+      "notes": "Vote with hands before revealing."
+    },
+    {
+      "type": "sort",
+      "title": "Voluntary or involuntary?",
+      "groups": [
+        { "id": "voluntary", "title": "Voluntary (the brain decides)" },
+        { "id": "involuntary", "title": "Involuntary (reflex!)" }
+      ],
+      "cards": [
+        { "text": "kicking a ball", "image": "img:s5-kids-sport.jpg", "group": "voluntary" },
+        { "text": "writing your name", "group": "voluntary" },
+        { "text": "jumping back from a splash", "group": "involuntary" },
+        { "text": "blinking when something comes near your eye", "image": "img:s5-eye.jpg", "group": "involuntary" },
+        { "text": "raising your hand to answer", "group": "voluntary" },
+        { "text": "pulling your hand away from something hot", "group": "involuntary" }
+      ],
+      "notes": "Before each card: voluntary or involuntary? Voluntary movements come from the brain; reflexes from the spinal cord."
+    },
+    {
+      "type": "check",
+      "question": "Which responses are **faster**?",
+      "options": ["involuntary responses (reflexes)", "voluntary responses"],
+      "answer": "involuntary responses (reflexes)",
+      "why": "Reflexes are activated in the **spinal cord**: they are almost **instantaneous**."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "brain", "image": "img:s5-brain-diagram.png" },
+        { "word": "spinal cord", "image": "art:brain-diagram" },
+        { "word": "nerves", "image": "img:s5-neuron-micro.jpg" },
+        { "word": "voluntary", "image": "img:s5-kids-sport.jpg" },
+        { "word": "reflex", "image": "img:s5-eye.jpg" }
+      ],
+      "text": "sense organs → sensory nerves → brain / spinal cord → motor nerves → muscles"
+    }
+  ]
+}

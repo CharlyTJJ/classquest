@@ -1,0 +1,87 @@
+{
+  "id": "sci5-health",
+  "title": "Health and illness",
+  "color": "#16A34A",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Health and illness",
+      "question": "What does it mean to be **healthy**?",
+      "image": "img:s5-friends.jpg",
+      "notes": "Collect ideas: not being ill, feeling happy, having friends…"
+    },
+    {
+      "type": "ask",
+      "question": "Is health only about your **body**?",
+      "image": "img:s5-friends.jpg",
+      "answer": "No! **Health** is a state of complete **physical**, **mental** and **social** wellbeing.",
+      "notes": "Physical = body. Mental = mind and feelings. Social = friends and family."
+    },
+    {
+      "type": "compare",
+      "title": "Micro-organisms that cause illnesses",
+      "columns": [
+        { "title": "Viruses", "image": "img:s5-virus.jpg", "points": ["**Flu**, rubella", "Hepatitis, AIDS"] },
+        { "title": "Bacteria", "image": "img:s5-bacteria.jpg", "points": ["**Meningitis**", "**Tetanus**"] },
+        { "title": "Fungi", "image": "img:s5-fungi.jpg", "points": ["**Athlete's foot**", "Some dermatitis"] },
+        { "title": "Protozoa", "image": "img:s5-protozoa.jpg", "points": ["**Malaria**", "Toxoplasmosis"] }
+      ],
+      "notes": "These are real microscope images. Micro-organisms enter the body and attack cells or tissues: infectious illnesses."
+    },
+    {
+      "type": "ask",
+      "question": "Are **all** bacteria bad for us?",
+      "image": "img:s5-bacteria.jpg",
+      "answer": "No! Some bacteria are very harmful, but **friendly bacteria** help our body to work properly.",
+      "notes": "Example: bacteria in our intestine help us digest food."
+    },
+    {
+      "type": "sort",
+      "title": "Can it spread from one person to another?",
+      "groups": [
+        { "id": "infectious", "title": "Infectious 🦠" },
+        { "id": "noninfectious", "title": "Non-infectious" }
+      ],
+      "cards": [
+        { "text": "flu", "image": "img:s5-virus.jpg", "group": "infectious" },
+        { "text": "diabetes", "group": "noninfectious" },
+        { "text": "malaria", "image": "img:s5-protozoa.jpg", "group": "infectious" },
+        { "text": "a broken bone", "image": "img:s5-cast.jpg", "group": "noninfectious" },
+        { "text": "athlete's foot", "image": "img:s5-fungi.jpg", "group": "infectious" },
+        { "text": "depression", "group": "noninfectious" }
+      ],
+      "notes": "Before each card: can you catch it from another person?"
+    },
+    {
+      "type": "explain",
+      "title": "Non-infectious illnesses",
+      "image": "img:s5-cast.jpg",
+      "text": [
+        "**Organ systems**: diabetes (the pancreas). **Mental**: depression, anorexia.",
+        "**Social**: addictions to drugs, tobacco or alcohol.",
+        "**Accidents**: sprains, tendonitis and **bone fractures**."
+      ],
+      "notes": "They cannot be spread from one person to another."
+    },
+    {
+      "type": "check",
+      "question": "What causes **malaria**?",
+      "image": "img:s5-protozoa.jpg",
+      "options": ["protozoa", "bacteria", "an accident"],
+      "answer": "protozoa",
+      "why": "**Protozoa** cause malaria and toxoplasmosis."
+    },
+    {
+      "type": "recap",
+      "title": "Remember!",
+      "words": [
+        { "word": "virus", "image": "img:s5-virus.jpg" },
+        { "word": "bacteria", "image": "img:s5-bacteria.jpg" },
+        { "word": "fungi", "image": "img:s5-fungi.jpg" },
+        { "word": "protozoa", "image": "img:s5-protozoa.jpg" },
+        { "word": "injury", "image": "img:s5-cast.jpg" }
+      ],
+      "text": "infectious illnesses can spread · non-infectious illnesses cannot"
+    }
+  ]
+}
