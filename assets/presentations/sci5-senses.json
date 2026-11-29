@@ -24,8 +24,8 @@
       "labels": [
         { "text": "pupil", "x": 24, "y": 50 },
         { "text": "lens", "x": 33, "y": 37 },
-        { "text": "retina", "x": 77, "y": 30 },
-        { "text": "optic nerve", "x": 90, "y": 50 }
+        { "text": "retina", "x": 63, "y": 30, "side": "right" },
+        { "text": "optic nerve", "x": 90, "y": 50, "side": "left" }
       ],
       "notes": "Light enters through the pupil, passes through the lens and reaches the retina. (No free unlabelled real diagram of the eye was found: this is the app's own diagram, the same one used in 'Label the eye'.)"
     },
