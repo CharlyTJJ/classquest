@@ -719,6 +719,30 @@ button.tile:active { box-shadow: 0 2px 0 #D3D9EE; transform: translateY(3px); }
   font-weight: 700; font-size: 16px; box-shadow: 0 4px 0 #115E59; }
 .hw-item svg { width: 18px; height: 18px; }
 
+/* ── Practise my mistakes (naranja) ── */
+.mk-banner { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-bottom: 20px; padding: 16px 20px; min-height: 76px;
+  border: 3px solid #FDBA74; border-radius: var(--radius); background: linear-gradient(135deg, #FFF7ED, #FFEDD5); color: #7C2D12;
+  box-shadow: 0 4px 0 #FDBA74; cursor: pointer; animation: rise .35s var(--ease) both; font: inherit; }
+.mk-banner:active { transform: translateY(3px); box-shadow: 0 1px 0 #FDBA74; }
+.mk-banner b { display: block; font-size: 20px; color: #9A3412; }
+.mk-banner .grow span { font-weight: 600; }
+.mk-banner > span:last-child svg { width: 22px; height: 22px; }
+.mk-banner-icon { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #FB923C, #EA580C); color: #fff; display: grid; place-items: center; flex: none; }
+.mk-banner-icon svg { width: 28px; height: 28px; }
+.mk-count { min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px; background: #EA580C; color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center; }
+.hero-mistakes { background: linear-gradient(135deg, #FB923C, #C2410C); }
+.mk-banner .grow, .mk-row .grow { flex: 1; min-width: 0; }
+.mk-list { display: flex; flex-direction: column; gap: 12px; max-width: 820px; margin: 20px auto 0; }
+.mk-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; min-height: 72px; border: 0; border-radius: 20px;
+  background: var(--surface); box-shadow: var(--shadow); cursor: pointer; font: inherit; color: var(--ink); animation: rise .35s var(--ease) both; }
+.mk-row:hover { box-shadow: var(--shadow-lg); }
+.mk-row b { display: block; font-size: 18px; }
+.mk-row .muted { font-size: 14px; }
+.mk-row .btn { pointer-events: none; flex: none; }
+.mk-num { width: 48px; height: 48px; border-radius: 14px; background: #FFEDD5; color: #C2410C; font-weight: 800; font-size: 20px; display: grid; place-items: center; flex: none; }
+.mk-big { font-size: 64px; line-height: 1; animation: pop .5s var(--ease) both; }
+@media (max-width: 560px) { .mk-row .btn { display: none; } }
+
 /* ── Vídeos (rosa pastel) ── */
 .sec-videos { --c1: #FBCFE8; --c2: #F9A8D4; --tint: #FDF2F8; --ink-sec: #9D174D; }
 .sec-videos .sec-band, .hero.sec-videos { background: linear-gradient(135deg, #FCE7F3, #F9A8D4); color: #831843; }
@@ -1705,7 +1729,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
      wifi cortarse un momento. Solo se repiten acciones que no cambian nada al repetirse
      (submitAttempt es idempotente: el mismo attemptId nunca se guarda dos veces).
      Espera creciente + un poco de azar, para que las tabletas no vuelvan todas a la vez. */
-  var RETRY_ACTIONS = { config: 1, getHome: 1, getCourse: 1, openActivity: 1, submitAttempt: 1, getShop: 1, seenProfile: 1 };
+  var RETRY_ACTIONS = { config: 1, getHome: 1, getCourse: 1, getMistakes: 1, openActivity: 1, submitAttempt: 1, getShop: 1, seenProfile: 1 };
   var RETRY_CODES = { NETWORK: 1, SERVER: 1, BUSY: 1 };
   function withRetry(fn, opts) {
     var delays = opts.delays || CQ.Api.retryDelays;
@@ -3479,6 +3503,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     var cfg = activity.config || {};
     var feedback = cfg.feedback === 'end' ? 'end' : 'instant';
     var items = cfg.shuffleItems === false ? activity.items.slice() : CQ.Util.shuffle(activity.items);
+    // Repaso de fallos: solo se preguntan esas (activity.items puede traer más, p. ej. el tablero de Listen and point).
+    if (cfg.practice && cfg.practice.length) items = items.filter(function (it) { return cfg.practice.indexOf(it.itemId) >= 0; });
     var itemById = {};
     items.forEach(function (it) { itemById[it.itemId] = it; });
 
@@ -8132,6 +8158,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     NETWORK: 'No connection. Please try again.',
     SERVER: 'Something went wrong. Please try again.',
     BUSY: 'Lots of friends are playing right now. Please try again in a moment.',
+    NO_MISTAKES: 'No mistakes to fix here. Well done! 🎉',
     SESSION_EXPIRED: 'Time to log in again.',
     FORBIDDEN: 'You can’t do that.',
     NOT_FOUND: 'We can’t find this activity.',
@@ -8294,6 +8321,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       case 'section': return renderSection(r);
       case 'unit': return renderCourse(r);
       case 'play': return renderPlay(r);
+      case 'mistakes': return renderMistakes(r);
       case 'sim': return renderSim(r);
       case 'progress': return renderProgress(r);
       case 'shop': return renderShop(r);
@@ -8625,6 +8653,84 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       })));
   }
 
+  /* ───────────────────────── PRACTISE MY MISTAKES ───────────────────────── */
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+
+  function mistakesBanner(courseId, total) {
+    return h('button', { class: 'mk-banner', onclick: function () { CQ.Nav.go({ name: 'mistakes', courseId: courseId }); } },
+      h('span', { class: 'mk-banner-icon', svg: CQ.Icons.refresh }),
+      h('span', { class: 'grow' },
+        h('b', {}, 'Practise my mistakes'),
+        h('span', {}, plural(total, 'question') + ' to fix. You can’t lose stars!')),
+      h('span', { class: 'mk-count', aria: { hidden: 'true' } }, String(total)),
+      h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }));
+  }
+
+  /** Lista de actividades con fallos de un curso; cada una abre su repaso. */
+  function renderMistakes(r) {
+    var main = page();
+    main.appendChild(UI.loading());
+    Promise.all([loadCourse(r.courseId), CQ.Api.student('getMistakes', { courseId: r.courseId })]).then(function (x) {
+      var data = x[0], m = x[1];
+      var c = data.course;
+      U.clear(main);
+      main.appendChild(hero({
+        cls: 'hero-mistakes', art: 'mascot',
+        back: backButton('Back', { name: 'course', courseId: r.courseId }),
+        kicker: c.subjectName + ' · Year ' + c.year,
+        title: 'Practise my mistakes',
+        sub: m.total ? 'Fix them and become a champion! 💪' : 'No mistakes to fix. Well done! 🎉'
+      }));
+      if (!m.total) {
+        main.appendChild(h('div', { class: 'empty card' },
+          h('p', { style: { fontSize: '22px', marginBottom: '18px' } }, 'You fixed all your mistakes! 🏆'),
+          h('button', { class: 'btn btn-lg', onclick: function () { CQ.Nav.go({ name: 'course', courseId: r.courseId }); } }, 'Back to my class')));
+        return;
+      }
+      var unitOf = {};
+      data.units.forEach(function (u) { unitOf[u.unitId] = u; });
+      var list = h('div', { class: 'mk-list' });
+      m.activities.forEach(function (a, i) {
+        var u = unitOf[a.unitId];
+        list.appendChild(h('button', { class: 'mk-row', style: { animationDelay: (i * 50) + 'ms' },
+          onclick: function () { CQ.Nav.go({ name: 'play', courseId: r.courseId, unitId: a.unitId, section: a.section, activityId: a.activityId, mistakes: true }); } },
+          h('span', { class: 'mk-num' }, String(a.count)),
+          h('span', { class: 'grow' },
+            h('b', {}, a.title),
+            h('span', { class: 'muted' }, (u ? unitLabel(u) + ' · ' : '') + plural(a.count, 'question') + ' to fix')),
+          h('span', { class: 'btn btn-sm' }, 'Practise', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }))));
+      });
+      main.appendChild(list);
+    }).catch(function (err) { showError(main, err, function () { renderMistakes(r); }); });
+  }
+
+  /** Resultado de un repaso: cuántos fallos ha arreglado (no hay estrellas en juego). */
+  function renderPracticeResults(r, local, res, saved, saving) {
+    var main = page();
+    var fixed = res ? res.correct : local.local.correct;
+    var total = res ? res.total : local.local.total;
+    var all = total > 0 && fixed === total;
+    var leftHere = res && typeof res.leftHere === 'number' ? res.leftHere : null;
+    var leftInCourse = res && typeof res.leftInCourse === 'number' ? res.leftInCourse : null;
+    var box = h('section', { class: 'results card mk-results', aria: { live: 'polite' } },
+      h('div', { class: 'mk-big' }, all ? '🏆' : fixed ? '💪' : '🌱'),
+      h('h1', {}, all ? 'All fixed!' : fixed ? 'Great practice!' : 'Keep practising!'),
+      h('p', { class: 'score' }, 'You fixed ' + fixed + ' of ' + plural(total, 'mistake') + '.'),
+      leftInCourse === 0 ? h('span', { class: 'pb' }, '🎉 No more mistakes in this class!') : null,
+      leftInCourse > 0 ? h('span', { class: 'muted' }, plural(leftInCourse, 'question') + ' left to fix in this class.') : null,
+      !saved ? h('p', { class: 'pb save-wait', id: 'save-note' }, saving
+        ? '⏳ Saving… Lots of friends are saving too. You can keep playing.'
+        : '⏳ Your answers are safe on this tablet. We will send them when the internet is back.') : null);
+    box.appendChild(h('div', { class: 'row-actions', style: { marginTop: '14px' } },
+      leftHere !== 0 ? h('button', { class: 'btn btn-ghost btn-lg', onclick: function () { CQ.Nav.go(r, true); } }, 'Practise again') : null,
+      leftInCourse !== 0 ? h('button', { class: 'btn btn-lg', onclick: function () { CQ.Nav.go({ name: 'mistakes', courseId: r.courseId }, true); } },
+        'More mistakes', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } })) : null));
+    box.appendChild(h('button', { class: 'back-btn', style: { marginTop: '6px' }, onclick: function () { CQ.Nav.go({ name: 'course', courseId: r.courseId }); } },
+      h('span', { svg: CQ.Icons.back, style: { display: 'flex' } }), 'Back to my class'));
+    main.appendChild(box);
+    if (all && saved) { UI.announce('All fixed!'); setTimeout(function () { CQ.Effects.play('fx-stars'); }, 350); }
+  }
+
   /** Si la clase ha ganado super estrellas desde la última vez, se celebra al entrar. */
   function celebrateSuperStars(sid, p) {
     if (!p || !p.superEarned) return;
@@ -8676,6 +8782,13 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         });
       });
       if (pendingHw.length) main.appendChild(homeworkBanner(pendingHw));
+
+      // "Practise my mistakes": se pide aparte para no hacer más lenta la página del curso.
+      var mkSlot = h('div');
+      main.appendChild(mkSlot);
+      CQ.Api.student('getMistakes', { courseId: c.courseId }).then(function (m) {
+        if (m && m.total > 0 && mkSlot.isConnected) mkSlot.appendChild(mistakesBanner(c.courseId, m.total));
+      }).catch(function () {});
 
       data.units.forEach(function (u) {
         var gacts = graded(u.activities);
@@ -8911,6 +9024,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
   /** A dónde vuelve el alumno al salir de una actividad: a la sección desde la que entró. */
   function backOf(r) {
+    if (r.mistakes) return { name: 'mistakes', courseId: r.courseId };
     return r.section ? { name: 'section', courseId: r.courseId, unitId: r.unitId, section: r.section } : { name: 'course', courseId: r.courseId };
   }
 
@@ -8918,7 +9032,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   function renderPlay(r) {
     U.clear(app);
     app.appendChild(UI.loading());
-    CQ.Api.student('openActivity', { activityId: r.activityId }).then(function (data) {
+    CQ.Api.student('openActivity', { activityId: r.activityId, mistakes: !!r.mistakes }).then(function (data) {
       var startedAt = Date.now();
       state.runner = CQ.Engine.run({
         root: app,
@@ -8938,7 +9052,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
   function submit(r, opened, result, clientDurationSec) {
     U.clear(app);
-    var savingMsg = h('p', { style: { fontSize: '22px', fontWeight: '600' } }, 'Saving your stars…');
+    var practice = !!(opened.activity.config.practice && opened.activity.config.practice.length);
+    var savingMsg = h('p', { style: { fontSize: '22px', fontWeight: '600' } }, practice ? 'Saving…' : 'Saving your stars…');
     app.appendChild(h('div', { class: 'loading', aria: { live: 'polite' } }, h('div', { style: { textAlign: 'center' } },
       h('div', { class: 'spinner', style: { margin: '0 auto 16px' } }), savingMsg)));
     var payload = {
@@ -8947,6 +9062,11 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       responses: result.responses,
       clientDurationSec: clientDurationSec
     };
+    if (practice) payload.practice = true;
+    // Resultados: los del repaso son distintos (fallos arreglados, sin estrellas).
+    var show = practice
+      ? function (res, saved, saving) { renderPracticeResults(r, result, res, saved, saving); }
+      : function (res, saved, saving) { renderResults(r, opened.activity, result, res, saved, saving); };
     var sid = state.student && state.student.studentId;
     // 1) Primero, a la tableta: aunque se cierre la pestaña o se vaya la wifi, no se pierde.
     if (sid) Outbox.add(sid, payload);
@@ -8956,7 +9076,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     var early = false;
     var timer = setTimeout(function () {
       early = true;
-      renderResults(r, opened.activity, result, null, false, true);
+      show(null, false, true);
     }, 6000);
     function done() { clearTimeout(timer); delete Outbox.inFlight[payload.attemptId]; }
     CQ.Api.student('submitAttempt', payload, {
@@ -8965,16 +9085,16 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       done();
       Outbox.remove(payload.attemptId);
       if (res.profile) state.profile = res.profile;
-      patchProgress(r.courseId, opened.activity.activityId, res);
-      if (!early) { renderResults(r, opened.activity, result, res, true); return; }
+      if (!res.practice) patchProgress(r.courseId, opened.activity.activityId, res);
+      if (!early) { show(res, true); return; }
       setProfile();
       var note = document.getElementById('save-note');
-      if (note) { note.className = 'pb save-ok'; note.textContent = '✅ Saved! Your stars are safe.'; }
+      if (note) { note.className = 'pb save-ok'; note.textContent = practice ? '✅ Saved!' : '✅ Saved! Your stars are safe.'; }
     }).catch(function (err) {
       done();
       if (err && (err.code === 'NETWORK' || err.code === 'SERVER' || err.code === 'BUSY' || err.code === 'SESSION_EXPIRED')) {
         if (err.code === 'SESSION_EXPIRED') { endSession('Please log in again. Your answers are safe.'); return; }
-        if (!early) { renderResults(r, opened.activity, result, null, false); return; }
+        if (!early) { show(null, false); return; }
         setProfile();
         var note = document.getElementById('save-note');
         if (note) note.textContent = '⏳ Your answers are safe on this tablet. We will send them when the internet is back.';
