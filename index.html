@@ -63,6 +63,8 @@ button { cursor: pointer; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 700; }
 p { margin: 0; }
+/* El atributo hidden siempre oculta (las clases como .btn usan display:flex y lo anulaban). */
+[hidden] { display: none !important; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 4px solid #FFB020; outline-offset: 3px; border-radius: 10px; }
 
@@ -480,6 +482,8 @@ button.tile:active { box-shadow: 0 2px 0 #D3D9EE; transform: translateY(3px); }
 
 /* tarjetas de sección */
 .tile-section { padding: 0; gap: 0; min-height: 0; }
+/* En una fila, la franja de color crece para que las barras de progreso queden alineadas. */
+.tile-section > .sec-band { flex: 1 0 auto; }
 .sec-band { display: flex; align-items: center; gap: 14px; padding: 18px 20px; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); }
 .sec-band h3 { font-size: 26px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
 .sec-sub { font-size: 15px; font-weight: 600; opacity: .95; }
@@ -2067,8 +2071,10 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         if (!cs.length) list.appendChild(h('p', {}, 'No photos yet.'));
       }).catch(function () { CQ.Util.clear(list).appendChild(h('p', {}, 'We couldn’t load the credits.')); });
     },
-    kindBadge: function (kind) {
+    kindBadge: function (kind, template) {
       var label = { review: 'Review', game: 'Game', practice: 'Practice', challenge: 'Challenge', extra: 'Extra', homework: 'Homework', simulation: '3D Lab' }[kind] || kind;
+      // Las actividades de escuchar y aprender no son repaso: son la presentación del vocabulario.
+      if (kind === 'review' && /^(listen_learn|listen_point)$/.test(template || '')) label = 'Learn';
       return h('span', { class: 'badge badge-' + kind }, label);
     },
     loading: function () {
@@ -3327,7 +3333,9 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     var tpl = templates[activity.template];
     var root = CQ.Util.clear(opts.root);
     if (!tpl) {
-      root.appendChild(h('div', { class: 'empty' }, 'This activity is not available yet.'));
+      // Nunca una página sin salida: botón para volver.
+      root.appendChild(h('div', { class: 'empty' }, h('p', {}, 'This activity is not available yet.'),
+        opts.onExit ? h('button', { class: 'btn btn-lg', style: { marginTop: '16px' }, onclick: function () { opts.onExit(); } }, 'Go back') : null));
       return { destroy: function () {} };
     }
     var cfg = activity.config || {};
@@ -3594,6 +3602,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         var pr = CQ.Engine.promptWithBlank(item.prompt);
         var fb = h('div', { class: 'feedback', aria: { live: 'polite' } });
         var why = h('div', { class: 'why-box', hidden: true });
+        var next = h('button', { class: 'btn btn-lg', hidden: true, onclick: function () { i++; show(); } },
+          'Next', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }));
         var options = ctx.config.shuffleOptions === false ? item.options.slice() : ctx.shuffle(item.options);
         var longest = options.reduce(function (m, o) { return Math.max(m, o.length); }, 0);
         var grid = h('div', { class: 'options' + (longest > 18 ? ' one-col' : ''), role: 'group', aria: { label: 'Answers' } });
@@ -3614,9 +3624,13 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             lockAll();
             if (pr.blank) { pr.blank.textContent = opt; pr.blank.classList.add('filled'); }
             ctx.say(fb, ctx.praise(), 'good');
-            // Science: explicación breve de por qué (item.why); se deja más tiempo para leerla.
-            if (item.why) { why.hidden = false; why.textContent = item.why; }
-            timer = setTimeout(function () { i++; show(); }, item.why ? 3600 : 1300);
+            // Science: explicación breve de por qué (item.why); el alumno pasa con "Next" cuando la ha leído.
+            if (item.why) {
+              why.hidden = false; why.textContent = item.why;
+              next.hidden = false; next.focus({ preventScroll: true });
+            } else {
+              timer = setTimeout(function () { i++; show(); }, 1300);
+            }
           } else if (res.correct === false) {
             btn.classList.add('is-wrong');
             btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
@@ -3630,7 +3644,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         }
 
         ctx.el.appendChild(h('div', { class: 'stage-inner', style: { display: 'contents' } },
-          media, pr.el, grid, fb, why));
+          media, pr.el, grid, fb, why, next));
         if (buttons[0]) buttons[0].focus({ preventScroll: true });
       }
 
@@ -4987,7 +5001,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
           if (item.why) {
             why.hidden = false;
             CQ.Util.clear(why).appendChild(h('b', {}, res.correct ? 'Yes! ' : 'Remember: '));
-            why.appendChild(document.createTextNode(item.why));
+            // Algunas explicaciones ya empiezan por "Yes!"/"No!": se quita para no repetir ("Yes! Yes! …").
+            why.appendChild(document.createTextNode(String(item.why).replace(/^\s*(yes|no)\s*[!,.]?\s*/i, '')));
             next.hidden = false;
             next.focus({ preventScroll: true });
           } else {
@@ -5039,6 +5054,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         var why = h('div', { class: 'why-box', hidden: true });
         var checkBtn = h('button', { class: 'btn btn-lg', onclick: check, disabled: true }, h('span', { svg: CQ.Icons.check, style: { display: 'flex' } }), 'Check');
         var clearBtn = h('button', { class: 'btn btn-ghost', onclick: function () { placed = []; draw(); } }, 'Clear');
+        var nextBtn = h('button', { class: 'btn btn-lg', hidden: true, onclick: function () { i++; show(); } },
+          'Next', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }));
 
         function draw() {
           CQ.Util.clear(line); CQ.Util.clear(bank);
@@ -5065,8 +5082,14 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             Array.prototype.forEach.call(ctx.el.querySelectorAll('.steps-line button, .steps-bank button'), function (b) { b.disabled = true; });
             checkBtn.disabled = true; clearBtn.disabled = true;
             ctx.say(fb, ctx.praise(), 'good');
-            if (item.why) { why.hidden = false; why.textContent = item.why; }
-            timer = setTimeout(function () { i++; show(); }, item.why ? 3200 : 1600);
+            if (item.why) {
+              // Con explicación, el alumno pasa cuando la ha leído (en inglés, 3 s no bastaban).
+              why.hidden = false; why.textContent = item.why;
+              nextBtn.hidden = false; clearBtn.hidden = true; checkBtn.hidden = true;
+              nextBtn.focus({ preventScroll: true });
+            } else {
+              timer = setTimeout(function () { i++; show(); }, 1600);
+            }
           } else if (res.correct === false) {
             line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake');
             // Pista: se quedan los pasos que ya están bien colocados desde el principio
@@ -5087,9 +5110,9 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         if (item.prompt) ctx.el.appendChild(h('p', { class: 'prompt prompt-sm' }, item.prompt));
         ctx.el.appendChild(line);
         ctx.el.appendChild(bank);
-        ctx.el.appendChild(h('div', { class: 'row-actions' }, clearBtn, checkBtn));
         ctx.el.appendChild(fb);
         ctx.el.appendChild(why);
+        ctx.el.appendChild(h('div', { class: 'row-actions' }, clearBtn, checkBtn, nextBtn));
         draw();
       }
 
@@ -5394,6 +5417,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     function fail(msg) {
       CQ.Util.clear(canvasBox).appendChild(h('div', { class: 'sim-loading' }, h('p', {}, msg)));
       CQ.Util.clear(panelBody).appendChild(h('p', {}, 'Ask your teacher for help.'));
+      // Sin simulación no hay pasos: fuera los botones que no harían nada.
+      [backBtn, nextBtn, restartBtn, playBtn, viewBtn, fsBtn].forEach(function (b) { if (b) b.hidden = true; });
     }
     if (!def) { fail('This simulation is not available yet.'); return { destroy: destroy }; }
     if (!webglOk()) { fail('This device can’t show 3D models. Try another computer or tablet.'); return { destroy: destroy }; }
@@ -6172,7 +6197,21 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         return t;
       });
       return { builds: tags.length, el: h('div', { class: 'pr-labels' }, s.title ? rich(s.title, 'h2') : null, fig),
-        show: function (k) { tags.forEach(function (t, i) { t.classList.toggle('hide', i >= k); t.classList.toggle('new', i === k - 1); }); } };
+        show: function (k) {
+          tags.forEach(function (t, i) { t.classList.toggle('hide', i >= k); t.classList.toggle('new', i === k - 1); });
+          // Una etiqueta junto al borde se saldría de la diapositiva: se le da la vuelta al otro lado.
+          requestAnimationFrame(function () {
+            var box = fig.closest('.pr-slide') || fig.parentNode;
+            if (!box) return;
+            var B = box.getBoundingClientRect();
+            tags.forEach(function (t) {
+              var R = t.getBoundingClientRect();
+              if (!R.width) return;
+              if (R.right > B.right && t.classList.contains('to-right')) t.classList.replace('to-right', 'to-left');
+              else if (R.left < B.left && t.classList.contains('to-left')) t.classList.replace('to-left', 'to-right');
+            });
+          });
+        } };
     },
 
     compare: function (s) {
@@ -7454,7 +7493,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         (a.template.indexOf('listen') === 0 || a.kind === 'extra' ? plural(a.items.length, 'word') : plural(a.items.length, 'question')))),
       a.status !== 'published' ? h('span', { class: 'badge badge-draft' }, a.status) : null,
       a.kind === 'challenge' && a.level ? h('span', { class: 'level-chip small lv-' + a.level }, LEVEL_LABEL[a.level] || a.level) : null,
-      UI.kindBadge(a.kind),
+      UI.kindBadge(a.kind, a.template),
       h('button', { class: 'btn t-btn', onclick: function () { playOnBoard(a); } },
         h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }), 'Play'));
   }
@@ -8639,7 +8678,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       h('div', { class: 'top' },
         h('div', { class: 'tpl-icon', svg: a.kind === 'extra' ? CQ.Icons.gamepad : (a.section === 'homework' ? CQ.Icons.homework : (CQ.Icons.tpl[a.template] || CQ.Icons.tpl.multiple_choice)) }),
         a.section === 'challenge' ? h('span', { class: 'level-chip small lv-' + a.level }, LEVELS[a.level])
-          : (a.section === 'homework' ? (p && p.completed ? h('span', { class: 'hw-done' }, '✔ Done') : h('span', { class: 'hw-new' }, 'To do')) : UI.kindBadge(a.kind))),
+          : (a.section === 'homework' ? (p && p.completed ? h('span', { class: 'hw-done' }, '✔ Done') : h('span', { class: 'hw-new' }, 'To do')) : UI.kindBadge(a.kind, a.template))),
       h('h3', {}, a.title),
       h('div', { class: 'foot' },
         UI.stars(p ? p.bestStars : 0, MAX),
@@ -8757,7 +8796,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       if (unit) {
         var list = unit.activities.filter(function (a) { return !r.section || a.section === r.section; });
         var idx = list.map(function (a) { return a.activityId; }).indexOf(activity.activityId);
-        next = list.slice(idx + 1).filter(function (a) { return !a.locked; })[0] || null;
+        // Las simulaciones 3D se abren desde su propia tarjeta, no como "siguiente actividad".
+        next = list.slice(idx + 1).filter(function (a) { return !a.locked && a.kind !== 'simulation'; })[0] || null;
       }
     }
     box.appendChild(h('div', { class: 'row-actions', style: { marginTop: '14px' } },
@@ -8847,7 +8887,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
           list.forEach(function (a) {
             card.appendChild(h('div', { class: 'list-row' },
               h('span', { class: 'name' }, a.title),
-              a.section === 'challenge' ? h('span', { class: 'level-chip small lv-' + a.level }, LEVELS[a.level]) : UI.kindBadge(a.kind),
+              a.section === 'challenge' ? h('span', { class: 'level-chip small lv-' + a.level }, LEVELS[a.level]) : UI.kindBadge(a.kind, a.template),
               UI.stars(a.progress ? a.progress.bestStars : 0, MAX)));
           });
         });
