@@ -761,6 +761,15 @@ button.tile:active { box-shadow: 0 2px 0 #D3D9EE; transform: translateY(3px); }
 .video-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
   background: rgba(236, 72, 153, .92); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
 .video-play svg { width: 30px; height: 30px; margin-left: 4px; }
+/* Juego externo (Extra) a pantalla completa */
+.webgame-overlay { position: fixed; inset: 0; z-index: 1000; background: #0B1020; display: flex; flex-direction: column; animation: fade .2s both; }
+.webgame-head { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #1E1B4B; color: #fff; flex: none; }
+.webgame-head b { font-size: 18px; }
+.webgame-icon { width: 30px; height: 30px; display: flex; color: #FBBF24; }
+.webgame-icon svg { width: 100%; height: 100%; }
+.webgame-note { flex: 1; font-size: 14px; opacity: .75; }
+.webgame-close { color: #fff !important; border-color: rgba(255, 255, 255, .5) !important; background: transparent !important; min-height: 42px; }
+.webgame-frame { flex: 1; width: 100%; border: 0; background: #000; display: block; }
 .video-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(20, 10, 30, .85); display: grid; place-items: center; padding: 16px; }
 .video-box { width: min(1200px, 100%); background: #FDF2F8; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
 .video-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #831843; }
@@ -2541,6 +2550,36 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       (root || document.body).appendChild(ov);
       return { close: close };
     },
+    /**
+     * Juego externo de la sección Extra (páginas de GitHub Pages que hace el profesor), a pantalla
+     * completa con una barra para salir. Solo acepta https://….github.io/… (el servidor ya lo filtra).
+     * No da estrellas ni guarda nada en ClassQuest.
+     */
+    webGame: function (url, title, root, onClose) {
+      if (!/^https:\/\/[a-z0-9-]+\.github\.io\//.test(String(url || ''))) { CQ.UI.toast('This game is not available.'); return null; }
+      var frame = h('iframe', {
+        class: 'webgame-frame', title: title, src: url,
+        allow: 'autoplay; fullscreen; gamepad', allowfullscreen: 'true', referrerpolicy: 'no-referrer',
+        sandbox: 'allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals'
+      });
+      var ov = h('div', { class: 'webgame-overlay', role: 'dialog', aria: { label: title } },
+        h('div', { class: 'webgame-head' },
+          h('span', { class: 'webgame-icon', svg: CQ.Icons.gamepad }),
+          h('b', {}, title),
+          h('span', { class: 'webgame-note' }, 'Just for fun · no stars'),
+          h('button', { class: 'btn btn-ghost webgame-close', onclick: close }, h('span', { svg: CQ.Icons.close, style: { display: 'flex' } }), 'Close')),
+        frame);
+      function close() {
+        ov.remove();
+        document.removeEventListener('keydown', onKey);
+        if (onClose) onClose();
+      }
+      function onKey(e) { if (e.key === 'Escape' && document.activeElement !== frame) close(); }
+      document.addEventListener('keydown', onKey);
+      (root || document.body).appendChild(ov);
+      setTimeout(function () { try { frame.focus(); } catch (e) {} }, 300);
+      return { close: close };
+    },
     /** Ventana con los créditos de las fotos reales (Wikimedia Commons, licencias libres). */
     photoCredits: function () {
       var b = window.CQ_ASSET_BASE || (window.BOOT || {}).assetBase || 'assets/';
@@ -3600,6 +3639,65 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     'eco-review': W(SH + '<path d="M22 88c6-34 34-50 58-44-4 30-30 50-58 44z" fill="#4ADE80"/><path d="M26 86l46-38" stroke="#15803D" stroke-width="3"/>' +
       '<circle cx="74" cy="46" r="22" fill="#E0F2FE" fill-opacity=".55" stroke="#6366F1" stroke-width="7"/>' +
       '<path d="M90 62l18 18" stroke="#6366F1" stroke-width="10" stroke-linecap="round"/>')
+  });
+})();
+</script>
+
+  <!-- client/js_art_sci2 -->
+<script>
+/* js_art_sci2 — Iconos SVG de Science · Year 2 (My body works fine · World of energy) y de
+   English · Year 5 (In nature). Las actividades y presentaciones usan fotos reales (img:s2-…, img:e5-…). */
+(function () {
+  'use strict';
+  var CQ = window.CQ;
+  var W = CQ.Art.wrap;
+  var SH = '<ellipse cx="60" cy="110" rx="42" ry="5" fill="#23264A" opacity=".08"/>';
+  var INK = 'stroke="#23264A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+
+  CQ.Art.add({
+    /* Living things: una planta, un gato y un corazón (vida) */
+    's2-living': W(SH + '<rect x="18" y="74" width="26" height="24" rx="5" fill="#F97316" ' + INK + '/>' +
+      '<path d="M31 74V52" ' + INK + ' fill="none"/><path d="M31 60c-12 0-16-10-14-16 10 0 16 6 14 16zM31 54c10-2 14-12 10-18-10 2-14 10-10 18z" fill="#22C55E" ' + INK + '/>' +
+      '<ellipse cx="80" cy="86" rx="22" ry="14" fill="#FBBF24" ' + INK + '/><circle cx="96" cy="68" r="13" fill="#FBBF24" ' + INK + '/>' +
+      '<path d="M86 60l2-12 8 8M104 58l-2-12-8 8" fill="#FBBF24" ' + INK + '/><circle cx="92" cy="67" r="2" fill="#23264A"/><circle cx="100" cy="67" r="2" fill="#23264A"/>' +
+      '<path d="M58 30c-4-8-16-4-12 6l12 10 12-10c4-10-8-14-12-6z" fill="#EF4444" ' + INK + '/>'),
+    /* Body systems: silueta con pulmones y corazón */
+    's2-systems': W(SH + '<circle cx="60" cy="24" r="13" fill="#FCD9B8" ' + INK + '/>' +
+      '<path d="M38 104V58c0-12 10-20 22-20s22 8 22 20v46z" fill="#FCD9B8" ' + INK + '/>' +
+      '<path d="M50 52c-8 0-12 10-12 22 0 8 6 10 12 8zM70 52c8 0 12 10 12 22 0 8-6 10-12 8z" fill="#F472B6" ' + INK + '/>' +
+      '<path d="M60 44v14" ' + INK + ' fill="none"/><path d="M60 92c-6-4-10-8-8-13 2-4 6-3 8 0 2-3 6-4 8 0 2 5-2 9-8 13z" fill="#DC2626" ' + INK + '/>'),
+    /* Repaso de la unidad del cuerpo */
+    's2-review-body': W(SH + '<rect x="24" y="18" width="72" height="86" rx="10" fill="#fff" ' + INK + '/>' +
+      '<path d="M36 40l6 6 10-12M36 64l6 6 10-12M36 88l6 6 10-12" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M62 42h24M62 66h24M62 90h24" ' + INK + '/>'),
+    /* Unidad de la energía: un rayo */
+    's2-energy': W(SH + '<circle cx="60" cy="58" r="46" fill="#FEF3C7" ' + INK + '/>' +
+      '<path d="M66 16L36 64h22l-8 40 34-52H62z" fill="#FBBF24" ' + INK + '/>'),
+    /* Light: una bombilla encendida */
+    's2-light': W(SH + '<g stroke="#F59E0B" stroke-width="5" stroke-linecap="round"><path d="M60 8v10M24 22l7 7M96 22l-7 7M12 56h10M98 56h10"/></g>' +
+      '<path d="M60 26c-17 0-28 12-28 27 0 12 8 18 12 26v8h32v-8c4-8 12-14 12-26 0-15-11-27-28-27z" fill="#FDE047" ' + INK + '/>' +
+      '<rect x="44" y="88" width="32" height="10" rx="3" fill="#94A3B8" ' + INK + '/><rect x="48" y="98" width="24" height="8" rx="3" fill="#64748B" ' + INK + '/>' +
+      '<path d="M52 70c0-8 4-14 8-14s8 6 8 14" fill="none" stroke="#F59E0B" stroke-width="3"/>'),
+    /* Sound: un altavoz con ondas */
+    's2-sound': W(SH + '<path d="M16 46h18l24-20v68L34 74H16z" fill="#8B5CF6" ' + INK + '/>' +
+      '<g fill="none" stroke="#8B5CF6" stroke-width="6" stroke-linecap="round"><path d="M70 44c8 8 8 24 0 32"/><path d="M82 34c14 14 14 38 0 52"/><path d="M94 24c20 20 20 52 0 72"/></g>'),
+    /* Sources of energy: sol, molino y gota */
+    's2-sources': W(SH + '<circle cx="30" cy="30" r="14" fill="#FBBF24" ' + INK + '/>' +
+      '<path d="M78 104V50" stroke="#23264A" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="48" r="5" fill="#fff" ' + INK + '/>' +
+      '<path d="M78 48L74 14l8 2zM78 48l30 16-6 6zM78 48L50 70l-2-8z" fill="#E2E8F0" ' + INK + '/>' +
+      '<path d="M30 64c-8 12-12 18-12 24a12 12 0 0024 0c0-6-4-12-12-24z" fill="#38BDF8" ' + INK + '/>'),
+    /* Forces: un imán atrayendo un clip */
+    's2-forces': W(SH + '<path d="M22 30h20v34a18 18 0 0036 0V30h20v34a38 38 0 01-76 0z" fill="#EF4444" ' + INK + '/>' +
+      '<path d="M22 30h20v14H22zM78 30h20v14H78z" fill="#E2E8F0" ' + INK + '/>' +
+      '<g stroke="#F59E0B" stroke-width="4" stroke-linecap="round"><path d="M32 18v-8M88 18v-8M20 16l-6-6M100 16l6-6"/></g>'),
+    /* Repaso de la energía */
+    's2-review-energy': W(SH + '<rect x="24" y="18" width="72" height="86" rx="10" fill="#fff" ' + INK + '/>' +
+      '<path d="M64 28L44 60h14l-6 28 22-34H60z" fill="#FBBF24" ' + INK + '/>'),
+    /* English Y5 · In nature: montaña nevada, río y sol */
+    'nature': W(SH + '<circle cx="92" cy="26" r="12" fill="#FBBF24" ' + INK + '/>' +
+      '<path d="M8 100L46 30l20 34 12-18 34 54z" fill="#64748B" ' + INK + '/>' +
+      '<path d="M46 30l-10 18 8-2 6 6 6-8zM78 46l-6 10 6-2 4 4 3-5z" fill="#fff" ' + INK + '/>' +
+      '<path d="M30 104c10-10 30-6 40-14s26-6 34 0" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>')
   });
 })();
 </script>
@@ -6642,12 +6740,6 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     var b = window.CQ_ASSET_BASE || BOOT.assetBase || 'assets/';
     return /\/$/.test(b) ? b : b + '/';
   }
-  var credits = {};
-  function credit(key) {
-    if (credits[key]) return credits[key];
-    credits[key] = fetch(base() + 'img/' + key + '.credit.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    return credits[key];
-  }
 
   /** Texto con **negritas** (sin HTML del contenido). */
   function rich(text, tag) {
@@ -6659,20 +6751,16 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   }
   function plain(t) { return String(t || '').replace(/\*\*/g, ''); }
 
-  /** Imagen: foto real con crédito pequeño, o dibujo SVG. */
+  /**
+   * Imagen: foto real o dibujo SVG. Sin pie de foto (el profesor lo pidió: afea la diapositiva);
+   * los créditos de las fotos con licencia libre están en "📷 Photo credits" (Pizarra).
+   */
   function picture(src, cls) {
     var s = String(src || '');
     if (!s) return null;
     var fig = h('figure', { class: 'pr-pic ' + (cls || '') });
     if (/^img:[a-z0-9-]+\.(jpg|png)$/.test(s)) {
-      var key = s.slice(4).replace(/\.(jpg|png)$/, '');
-      var frame = h('span', { class: 'pr-frame' }, h('img', { src: base() + 'img/' + s.slice(4), alt: '', draggable: 'false' }));
-      fig.appendChild(frame);
-      var cap = h('figcaption', { class: 'pr-credit' });
-      fig.appendChild(cap);
-      credit(key).then(function (c) {
-        if (c) cap.textContent = '📷 ' + String(c.author || '').slice(0, 40) + ' · ' + c.license + ' · Wikimedia Commons';
-      });
+      fig.appendChild(h('span', { class: 'pr-frame' }, h('img', { src: base() + 'img/' + s.slice(4), alt: '', draggable: 'false' })));
     } else if (/^art:/.test(s)) {
       fig.appendChild(h('span', { class: 'pr-frame pr-art', svg: CQ.Art.svg(s) }));
     }
@@ -9149,6 +9237,14 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   }
 
   function boardRow(a) {
+    if (a.template === 'web_game') {
+      return h('div', { class: 'board-row' },
+        h('div', { class: 'tpl-icon kind-extra', svg: CQ.Icons.gamepad }),
+        h('div', { class: 'name' }, a.title, ' ', h('span', { class: 'muted', style: { fontWeight: 400 } }, '· online game')),
+        UI.kindBadge(a.kind, a.template),
+        h('button', { class: 'btn t-btn', onclick: function () { openWebGameOnBoard(a); } },
+          h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }), 'Play'));
+    }
     if (a.kind === 'simulation') {
       return h('div', { class: 'board-row' },
         h('div', { class: 'tpl-icon kind-lab', svg: CQ.Icons.cube }),
@@ -9188,6 +9284,14 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     try { if (boardRoot.requestFullscreen && !document.fullscreenElement) boardRoot.requestFullscreen().catch(function () {}); } catch (e) {}
     U.clear(boardRoot);
     state.sim = CQ.Sim.open({ root: boardRoot, simId: a.config.simId, mode: 'board', onExit: closeBoard });
+  }
+
+  /** Juego externo (Extra) en la pizarra, a pantalla completa. */
+  function openWebGameOnBoard(a) {
+    boardRoot.className = 'board-mode';
+    try { if (boardRoot.requestFullscreen && !document.fullscreenElement) boardRoot.requestFullscreen().catch(function () {}); } catch (e) {}
+    U.clear(boardRoot);
+    UI.webGame((a.config || {}).url, a.title, boardRoot, closeBoard);
   }
 
   /** Vídeo en la pizarra, a pantalla completa. */
@@ -9684,7 +9788,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     return { cls: base + ' sec-' + id, style: {} };
   }
   /** Las simulaciones 3D no tienen nota: no cuentan para estrellas ni "hechas". */
-  function graded(acts) { return acts.filter(function (a) { return a.kind !== 'simulation'; }); }
+  /** Las simulaciones 3D y los juegos externos (Extra) no tienen nota: no cuentan para el progreso. */
+  function graded(acts) { return acts.filter(function (a) { return a.kind !== 'simulation' && a.template !== 'web_game'; }); }
   var LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
   var LEVEL_HINT = { easy: 'A good start', medium: 'Getting harder', hard: 'For experts!' };
   var LEVEL_ORDER = ['easy', 'medium', 'hard'];
@@ -10296,9 +10401,10 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     }).catch(function (err) { showError(main, err, function () { renderCourse(r); }); });
   }
 
-  function sectionCard(courseId, u, sec, acts, i) {
+  function sectionCard(courseId, u, sec, all, i) {
     var S = secInfo(u, sec);
     var A = secAttrs(S, sec, 'tile tile-section with-badge');
+    var acts = graded(all);   // los juegos externos (Extra) no cuentan
     var done = doneCount(acts);
     var todo = sec === 'homework' ? acts.length - done : 0;
     return h('button', {
@@ -10429,7 +10535,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         cls: A.cls, art: u.icon,
         back: backButton(data.course.subjectName, { name: 'course', courseId: r.courseId }),
         kicker: unitLabel(u), title: S.label,
-        sub: doneCount(acts) + ' of ' + acts.length + ' activities done'
+        sub: doneCount(graded(acts)) + ' of ' + graded(acts).length + ' activities done'
       });
       Object.keys(A.style).forEach(function (k) { hr.style.setProperty(k, A.style[k]); });
       if (S.custom) {
@@ -10492,6 +10598,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       aria: { label: a.title + '. ' + label + (p ? '. ' + p.bestStars + ' of 5 stars' : '') },
       onclick: function () {
         if (a.locked) { UI.toast(MSG.LOCKED_ACTIVITY); return; }
+        // Juego externo (Extra): se abre encima, a pantalla completa; no da estrellas.
+        if (a.template === 'web_game') { UI.webGame(a.url, a.title); return; }
         CQ.Nav.go({ name: 'play', courseId: r.courseId, unitId: a.unitId, section: a.section, activityId: a.activityId });
       }
     },
@@ -10501,7 +10609,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
           : (a.section === 'homework' ? (p && p.completed ? h('span', { class: 'hw-done' }, '✔ Done') : h('span', { class: 'hw-new' }, 'To do')) : UI.kindBadge(a.kind, a.template))),
       h('h3', {}, a.title),
       h('div', { class: 'foot' },
-        UI.stars(p ? p.bestStars : 0, MAX),
+        a.template === 'web_game' ? h('span', { class: 'muted' }, '🌐 Online game') : UI.stars(p ? p.bestStars : 0, MAX),
         h('span', { class: 'play' }, h('span', { svg: a.locked ? CQ.Icons.lock : CQ.Icons.play, style: { display: 'flex' } }), label)));
   }
 
@@ -10650,7 +10758,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         var list = unit.activities.filter(function (a) { return !r.section || a.section === r.section; });
         var idx = list.map(function (a) { return a.activityId; }).indexOf(activity.activityId);
         // Las simulaciones 3D se abren desde su propia tarjeta, no como "siguiente actividad".
-        next = list.slice(idx + 1).filter(function (a) { return !a.locked && a.kind !== 'simulation'; })[0] || null;
+        next = list.slice(idx + 1).filter(function (a) { return !a.locked && a.kind !== 'simulation' && a.template !== 'web_game'; })[0] || null;
       }
     }
     box.appendChild(h('div', { class: 'row-actions', style: { marginTop: '14px' } },
