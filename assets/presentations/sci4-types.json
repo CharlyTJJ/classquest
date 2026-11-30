@@ -18,6 +18,76 @@
       "notes": "Let two or three students answer before revealing. Point to the deer, the grass, the trees and the sky."
     },
     {
+      "type": "compare",
+      "title": "An ecosystem has two kinds of factors",
+      "columns": [
+        {
+          "title": "Biotic factors 🐾",
+          "image": "img:s4-fox.jpg",
+          "points": [
+            "The **living things**",
+            "Animals, plants, fungi and bacteria"
+          ]
+        },
+        {
+          "title": "Abiotic factors ☀️",
+          "image": "img:s4-rocks.jpg",
+          "points": [
+            "The **non-living things**",
+            "Light, water, air, temperature, soil and rocks"
+          ]
+        }
+      ],
+      "notes": "Bio = life. A-biotic = without life. Ask: is the Sun alive? Is a mushroom alive? Living things need the abiotic factors to live."
+    },
+    {
+      "type": "sort",
+      "title": "Biotic or abiotic? Let's sort them!",
+      "groups": [
+        {
+          "title": "Biotic 🐾 (living)",
+          "id": "bio"
+        },
+        {
+          "title": "Abiotic ☀️ (non-living)",
+          "id": "abio"
+        }
+      ],
+      "cards": [
+        {
+          "text": "frog",
+          "image": "img:s4-frog.jpg",
+          "group": "bio"
+        },
+        {
+          "text": "sunlight",
+          "image": "img:s4-sunlight.jpg",
+          "group": "abio"
+        },
+        {
+          "text": "mushroom",
+          "image": "img:s4-mushroom.jpg",
+          "group": "bio"
+        },
+        {
+          "text": "water",
+          "image": "img:s4-water-drop.jpg",
+          "group": "abio"
+        },
+        {
+          "text": "soil",
+          "image": "img:s4-soil.jpg",
+          "group": "abio"
+        },
+        {
+          "text": "bee",
+          "image": "img:s4-bee.jpg",
+          "group": "bio"
+        }
+      ],
+      "notes": "Before each click, the class says biotic or abiotic and why. Then ask: what abiotic factors do plants need? (light, water, soil, air)"
+    },
+    {
       "type": "sort",
       "title": "Think together! Divide these ecosystems into two groups.",
       "groups": [
@@ -201,6 +271,14 @@
       "type": "recap",
       "title": "Let's remember!",
       "words": [
+        {
+          "word": "biotic",
+          "image": "img:s4-fox.jpg"
+        },
+        {
+          "word": "abiotic",
+          "image": "img:s4-sunlight.jpg"
+        },
         {
           "word": "terrestrial",
           "image": "img:s4-savannah.jpg"

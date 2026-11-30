@@ -1,0 +1,50 @@
+{
+  "id": "sci2-light",
+  "title": "What is light?",
+  "color": "#F59E0B",
+  "slides": [
+    { "type": "cover", "title": "What is light?", "question": "What helps us **see** in the dark?", "image": "img:s2-bulb.jpg",
+      "notes": "Turn off the classroom lights for a moment. Ask: can you see the colours now?" },
+    { "type": "explain", "title": "Light is energy", "image": "img:s2-sunbeams.jpg",
+      "text": ["Light is a form of **energy**.", "We need light to **see**.", "We **cannot** see colours in the dark."],
+      "notes": "Book exercise 1: We cannot see colour in the dark." },
+    { "type": "compare", "title": "Sources of light",
+      "columns": [
+        { "title": "Natural 🌞", "image": "img:s4-sunlight.jpg", "points": ["From **nature**", "the Sun, fireflies, lightning"] },
+        { "title": "Artificial 💡", "image": "img:s2-bulb.jpg", "points": ["**People** make them", "lightbulbs, flashlights, candles"] }
+      ],
+      "notes": "Ask: is fire natural or artificial? (Both! Lightning can start a fire; people can make a fire.)" },
+    { "type": "sort", "title": "Natural or artificial?",
+      "groups": [{ "id": "nat", "title": "Natural 🌞" }, { "id": "art", "title": "Artificial 💡" }],
+      "cards": [
+        { "text": "the Sun", "image": "img:s4-sunlight.jpg", "group": "nat" }, { "text": "flashlight", "image": "img:s2-flashlight.jpg", "group": "art" },
+        { "text": "firefly", "image": "img:s2-firefly.jpg", "group": "nat" }, { "text": "candle", "image": "img:s2-candle.jpg", "group": "art" },
+        { "text": "lightning", "image": "img:s2-lightning.jpg", "group": "nat" }, { "text": "lightbulb", "image": "img:s2-bulb.jpg", "group": "art" }
+      ],
+      "notes": "Book exercise 3: look, read and tick the right word." },
+    { "type": "ask", "question": "Does light travel in a **curved** line or a **straight** line?", "image": "img:s2-sunbeams.jpg",
+      "answer": "Light travels in a **straight** line.", "notes": "Shine a torch on the wall. Then put a book in front: the light can't go around it!" },
+    { "type": "compare", "title": "How much light goes through?",
+      "columns": [
+        { "title": "Transparent", "image": "img:s2-glass.jpg", "points": ["**All** the light", "passes through"] },
+        { "title": "Translucent", "image": "img:s2-sunglasses.jpg", "points": ["**Some** light", "passes through"] },
+        { "title": "Opaque", "image": "img:s2-books.jpg", "points": ["**No** light", "passes through"] }
+      ],
+      "notes": "Try it with a torch: a plastic cup, tissue paper and a book." },
+    { "type": "sort", "title": "Transparent, translucent or opaque?",
+      "groups": [{ "id": "tp", "title": "Transparent" }, { "id": "tl", "title": "Translucent" }, { "id": "op", "title": "Opaque" }],
+      "cards": [
+        { "text": "bottle", "image": "img:s2-bottle.jpg", "group": "tp" }, { "text": "mug", "image": "img:s2-mug.jpg", "group": "op" },
+        { "text": "sunglasses", "image": "img:s2-sunglasses.jpg", "group": "tl" }, { "text": "frosted glass", "image": "img:s2-frosted-glass.jpg", "group": "tl" },
+        { "text": "glass of water", "image": "img:s2-glass.jpg", "group": "tp" }, { "text": "cardboard box", "image": "img:s2-cardboard-box.jpg", "group": "op" }
+      ],
+      "notes": "Book exercise 6: look and number the pictures." },
+    { "type": "check", "question": "A flashlight is a…", "image": "img:s2-flashlight.jpg", "options": ["artificial source of light", "natural source of light"],
+      "answer": "artificial source of light", "why": "People make flashlights." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "natural", "image": "img:s4-sunlight.jpg" }, { "word": "artificial", "image": "img:s2-bulb.jpg" },
+        { "word": "transparent", "image": "img:s2-glass.jpg" }, { "word": "translucent", "image": "img:s2-sunglasses.jpg" },
+        { "word": "opaque", "image": "img:s2-books.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

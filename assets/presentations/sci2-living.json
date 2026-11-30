@@ -1,0 +1,41 @@
+{
+  "id": "sci2-living",
+  "title": "Is it a living thing?",
+  "color": "#16A34A",
+  "slides": [
+    { "type": "cover", "title": "Is it a living thing?", "question": "How do we know if something is **alive**?", "image": "img:s2-kitten.jpg",
+      "notes": "Ask: Is the kitten alive? Is our table alive? How do you know?" },
+    { "type": "sort", "title": "Living or non-living? Let's sort them!",
+      "groups": [{ "id": "living", "title": "Living things 🌱" }, { "id": "non", "title": "Non-living things 🪨" }],
+      "cards": [
+        { "text": "kitten", "image": "img:s2-kitten.jpg", "group": "living" },
+        { "text": "fridge", "image": "img:s2-fridge.jpg", "group": "non" },
+        { "text": "children", "image": "img:s2-children-play.jpg", "group": "living" },
+        { "text": "books", "image": "img:s2-books.jpg", "group": "non" },
+        { "text": "tree", "image": "img:s2-apples.jpg", "group": "living" },
+        { "text": "rocks", "image": "img:s4-rocks.jpg", "group": "non" }
+      ],
+      "notes": "Before each click, the class says living or non-living. Ask: does a fridge eat? Does it grow?" },
+    { "type": "explain", "title": "Living things have vital functions", "image": "img:s2-cat-kittens.jpg",
+      "text": ["Living things **eat**, **grow** and **move**.", "They have three **vital functions**:", "**nutrition**, **interaction** and **reproduction**."],
+      "notes": "Point to the cat and the kittens. Say each word and the class repeats." },
+    { "type": "compare", "title": "The three vital functions",
+      "columns": [
+        { "title": "Nutrition", "image": "img:s2-cat-eating.jpg", "points": ["We **eat** and **breathe**", "to get **energy**"] },
+        { "title": "Interaction", "image": "img:s2-children-play.jpg", "points": ["We **play**, talk", "and feel things"] },
+        { "title": "Reproduction", "image": "img:s2-cat-kittens.jpg", "points": ["Living things make", "**new** living things"] }
+      ],
+      "notes": "Mime each function: eat (nutrition), wave to a friend (interaction), rock a baby (reproduction)." },
+    { "type": "ask", "question": "The children are playing together. Which **vital function** is it?", "image": "img:s2-children-play.jpg",
+      "answer": "**Interaction!** When we play with friends, we interact.", "notes": "Let two or three students answer before revealing." },
+    { "type": "ask", "question": "The hen has chicks. Which **vital function** is it?", "image": "img:s4-hen.jpg",
+      "answer": "**Reproduction!** The hen makes new living things.", "notes": "Ask: Can a fridge make baby fridges? Why not?" },
+    { "type": "check", "question": "When we eat healthy food, we look after our…", "image": "img:s1-vegetables.jpg",
+      "options": ["nutrition", "interaction", "reproduction"], "answer": "nutrition", "why": "Food gives our body **energy**: that is **nutrition**." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "living thing", "image": "img:s2-kitten.jpg" }, { "word": "non-living thing", "image": "img:s2-fridge.jpg" },
+        { "word": "nutrition", "image": "img:s2-cat-eating.jpg" }, { "word": "interaction", "image": "img:s2-children-play.jpg" },
+        { "word": "reproduction", "image": "img:s2-cat-kittens.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

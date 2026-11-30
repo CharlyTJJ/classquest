@@ -1,0 +1,40 @@
+{
+  "id": "sci2-sources",
+  "title": "Where does energy come from?",
+  "color": "#0EA5E9",
+  "slides": [
+    { "type": "cover", "title": "Where does energy come from?", "question": "How do we get **electricity** for our lights?", "image": "img:s2-wind-turbines.jpg",
+      "notes": "Point to the lights and the board. Ask: where does the energy come from?" },
+    { "type": "compare", "title": "Renewable energy ♻️",
+      "columns": [
+        { "title": "Solar", "image": "img:s2-solar-panels.jpg", "points": ["from the **Sun**"] },
+        { "title": "Wind", "image": "img:s2-wind-turbines.jpg", "points": ["from the **wind**"] },
+        { "title": "Hydroelectric", "image": "img:s2-dam.jpg", "points": ["from **water**"] }
+      ],
+      "notes": "Renewable = it never runs out. The Sun shines every day, the wind blows again…" },
+    { "type": "compare", "title": "Non-renewable energy ⛽",
+      "columns": [
+        { "title": "Coal", "image": "img:s2-coal.jpg", "points": ["from **under the ground**"] },
+        { "title": "Oil (fuel)", "image": "img:s2-oil-pump.jpg", "points": ["for **cars** and planes"] },
+        { "title": "Gas", "image": "img:s2-gas-stove.jpg", "points": ["for **cooking**"] }
+      ],
+      "notes": "Non-renewable = one day it runs out. We must not waste energy!" },
+    { "type": "ask", "question": "What do we call energy from **water**?", "image": "img:s2-dam.jpg",
+      "answer": "**Hydroelectric** energy. The water moves and makes electricity.", "notes": "Book exercise 2: hydroelectric or fuel?" },
+    { "type": "sort", "title": "Renewable or non-renewable?",
+      "groups": [{ "id": "r", "title": "Renewable ♻️" }, { "id": "n", "title": "Non-renewable ⛽" }],
+      "cards": [{ "text": "solar", "image": "img:s2-solar-panels.jpg", "group": "r" }, { "text": "coal", "image": "img:s2-coal.jpg", "group": "n" },
+        { "text": "wind", "image": "img:s2-wind-turbines.jpg", "group": "r" }, { "text": "oil", "image": "img:s2-oil-pump.jpg", "group": "n" },
+        { "text": "water", "image": "img:s2-dam.jpg", "group": "r" }, { "text": "gas", "image": "img:s2-gas-stove.jpg", "group": "n" }],
+      "notes": "Book review exercise 1: renewable or non-renewable?" },
+    { "type": "ask", "question": "How can **we** save energy at school?", "image": "img:s2-bulb.jpg",
+      "answer": "Turn off the **lights**, close the **doors** and windows, walk or **cycle** to school!", "notes": "Make a class list of energy-saving ideas." },
+    { "type": "check", "question": "Which one is a renewable source of energy?", "image": "img:s2-solar-panels.jpg",
+      "options": ["the Sun", "coal", "oil"], "answer": "the Sun", "why": "The **Sun** will never run out." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "solar", "image": "img:s2-solar-panels.jpg" }, { "word": "wind", "image": "img:s2-wind-turbines.jpg" },
+        { "word": "hydroelectric", "image": "img:s2-dam.jpg" }, { "word": "coal", "image": "img:s2-coal.jpg" },
+        { "word": "fuel", "image": "img:s2-oil-pump.jpg" }, { "word": "gas", "image": "img:s2-gas-stove.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

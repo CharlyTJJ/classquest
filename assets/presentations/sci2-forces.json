@@ -1,0 +1,50 @@
+{
+  "id": "sci2-forces",
+  "title": "What are forces?",
+  "color": "#EF4444",
+  "slides": [
+    { "type": "cover", "title": "What are forces?", "question": "How can we make things **move**?", "image": "img:s2-kick-ball.jpg",
+      "notes": "Push a chair, pull a door, drop a pencil. Ask: what made them move?" },
+    { "type": "explain", "title": "A force is a push or a pull", "image": "img:s2-tug-of-war.jpg",
+      "text": ["A **force** is a **push** or a **pull**.", "Forces make things **move**.", "Forces can also **stop** things."],
+      "notes": "Push your hands together, then pull them apart." },
+    { "type": "compare", "title": "Two kinds of forces",
+      "columns": [
+        { "title": "Contact ✋", "image": "img:s2-shopping-cart.jpg", "points": ["it **touches** the object", "push, pull, kick"] },
+        { "title": "Non-contact 🧲", "image": "img:s2-magnet.jpg", "points": ["it **doesn't touch** the object", "gravity, magnetism"] }
+      ],
+      "notes": "Book: A force that moves an object by touching it is called a contact force." },
+    { "type": "compare", "title": "Non-contact forces",
+      "columns": [
+        { "title": "Gravity 🍎", "image": "img:s2-apples.jpg", "points": ["pulls things **down**", "to the ground"] },
+        { "title": "Magnetism 🧲", "image": "img:s2-fridge-magnets.jpg", "points": ["a magnet **pulls**", "metal things"] }
+      ],
+      "notes": "Drop a feather and a pencil. Gravity pulls both down! Then try a magnet with a paper clip." },
+    { "type": "sort", "title": "Contact or non-contact?",
+      "groups": [{ "id": "c", "title": "Contact ✋" }, { "id": "n", "title": "Non-contact 🧲" }],
+      "cards": [{ "text": "kick a ball", "image": "img:s2-kick-ball.jpg", "group": "c" }, { "text": "an apple falls", "image": "img:s2-apples.jpg", "group": "n" },
+        { "text": "push a cart", "image": "img:s2-shopping-cart.jpg", "group": "c" }, { "text": "fridge magnets", "image": "img:s2-fridge-magnets.jpg", "group": "n" },
+        { "text": "flick a marble", "image": "img:s2-marbles.jpg", "group": "c" }, { "text": "a feather falls", "image": "img:s2-feather.jpg", "group": "n" }],
+      "notes": "Book exercise 4: write C or N in the circles." },
+    { "type": "compare", "title": "What can a force do?",
+      "columns": [
+        { "title": "Speed up", "image": "img:s2-swing.jpg", "points": ["it goes **faster**"] },
+        { "title": "Change direction", "image": "img:s2-tennis.jpg", "points": ["it goes **another way**"] },
+        { "title": "Stop", "image": "img:s5-goalkeeper.jpg", "points": ["it **stops** moving"] }
+      ],
+      "notes": "Book exercise 3: S___ up, Change d___, St___." },
+    { "type": "compare", "title": "Strong and stable",
+      "columns": [
+        { "title": "Strong 💪", "image": "img:s2-pylon.jpg", "points": ["it doesn't **break**", "metal, stone"] },
+        { "title": "Stable 🏛️", "image": "img:s2-town-hall.jpg", "points": ["it doesn't **fall over**", "a wide, strong base"] }
+      ],
+      "notes": "Build a tower with books: is it more stable with a wide base or a narrow base?" },
+    { "type": "check", "question": "A magnet pulls a paper clip. It is a…", "image": "img:s2-magnet.jpg",
+      "options": ["non-contact force", "contact force"], "answer": "non-contact force", "why": "The magnet pulls the clip **without touching** it." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "push", "image": "img:s2-shopping-cart.jpg" }, { "word": "pull", "image": "img:s2-tug-of-war.jpg" },
+        { "word": "gravity", "image": "img:s2-apples.jpg" }, { "word": "magnetism", "image": "img:s2-magnet.jpg" },
+        { "word": "contact", "image": "img:s2-kick-ball.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

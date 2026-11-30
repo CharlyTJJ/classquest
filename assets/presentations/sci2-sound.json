@@ -1,0 +1,46 @@
+{
+  "id": "sci2-sound",
+  "title": "Can we see sound?",
+  "color": "#8B5CF6",
+  "slides": [
+    { "type": "cover", "title": "Can we see sound?", "question": "How does sound get to our **ears**?", "image": "img:s2-drum.jpg",
+      "notes": "Clap, then whisper, then tap the table. Ask: can you see the sound?" },
+    { "type": "explain", "title": "Sound is energy", "image": "img:s2-guitar-strings.jpg",
+      "text": ["Sound is a form of **energy**.", "Things **vibrate** and make **sound waves**.", "Sound waves travel in **all directions**."],
+      "notes": "Put a hand on your throat and say ‘aaaa’: you can feel the vibration." },
+    { "type": "ask", "question": "Can sound travel through **air**, **water** and **solid** objects?", "image": "img:s2-megaphone.jpg",
+      "answer": "**Yes!** Sound travels through air, water and solid things like walls and tables.",
+      "notes": "Put your ear on the table. A friend taps the other end. Can you hear it?" },
+    { "type": "compare", "title": "Volume: loud or soft?",
+      "columns": [
+        { "title": "Loud sound 🔊", "image": "img:s2-megaphone.jpg", "points": ["a **loud** sound", "a megaphone, a drum"] },
+        { "title": "Soft sound 🔈", "image": "img:s2-whisper.jpg", "points": ["a **soft** sound", "a whisper"] }
+      ],
+      "notes": "Say ‘hello’ loudly and softly. The class copies." },
+    { "type": "compare", "title": "Pitch: high or low?",
+      "columns": [
+        { "title": "High pitch 🐦", "image": "img:s2-bird-singing.jpg", "points": ["a **high** sound", "a bird singing"] },
+        { "title": "Low pitch 🦁", "image": "img:s2-lion-roar.jpg", "points": ["a **low** sound", "a lion roaring"] }
+      ],
+      "notes": "Sing a high note and a low note. Volume is loud/soft. Pitch is high/low." },
+    { "type": "sort", "title": "High pitch or low pitch?",
+      "groups": [{ "id": "hi", "title": "High pitch 🐦" }, { "id": "lo", "title": "Low pitch 🦁" }],
+      "cards": [{ "text": "bird", "image": "img:s2-bird-singing.jpg", "group": "hi" }, { "text": "lion", "image": "img:s2-lion-roar.jpg", "group": "lo" },
+        { "text": "whistle", "group": "hi" }, { "text": "big drum", "image": "img:s2-drum.jpg", "group": "lo" },
+        { "text": "mouse", "group": "hi" }, { "text": "thunder", "image": "img:s2-lightning.jpg", "group": "lo" }],
+      "notes": "Make each sound with your voice before you sort it." },
+    { "type": "compare", "title": "Animals that use sound to find food",
+      "columns": [
+        { "title": "Dolphins", "image": "img:s2-dolphin.jpg", "points": ["send **sound waves**", "in the water"] },
+        { "title": "Bats", "image": "img:s2-bat.jpg", "points": ["send **sound waves**", "in the dark"] }
+      ],
+      "notes": "The sound bounces back (echo) and tells them where the food is. Book: unscramble the sentences." },
+    { "type": "check", "question": "Bats find food with…", "image": "img:s2-bat.jpg", "options": ["sound waves", "colour waves", "light"],
+      "answer": "sound waves", "why": "Bats send **sound waves** and listen to the echo." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "sound waves", "image": "img:s2-drum.jpg" }, { "word": "loud", "image": "img:s2-megaphone.jpg" },
+        { "word": "soft", "image": "img:s2-whisper.jpg" }, { "word": "high pitch", "image": "img:s2-bird-singing.jpg" },
+        { "word": "low pitch", "image": "img:s2-lion-roar.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

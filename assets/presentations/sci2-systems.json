@@ -1,0 +1,41 @@
+{
+  "id": "sci2-systems",
+  "title": "How does my body work?",
+  "color": "#DC2626",
+  "slides": [
+    { "type": "cover", "title": "How does my body work?", "question": "How do living things get the **energy** to live?", "image": "img:s2-breathe.jpg",
+      "notes": "Ask: What do you need to run and play? Food, air, water…" },
+    { "type": "explain", "title": "Our body has systems", "image": "img:s2-respiratory.jpg",
+      "text": ["A **system** is a team of **organs**.", "The organs work **together**.", "They give our body **energy**."],
+      "notes": "Compare with a football team: each player has a job." },
+    { "type": "compare", "title": "Four body systems",
+      "columns": [
+        { "title": "Respiratory", "image": "img:s2-respiratory.jpg", "points": ["We **breathe**", "nose, trachea, lungs"] },
+        { "title": "Digestive", "image": "img:s2-digestive.jpg", "points": ["We **eat**", "mouth, stomach, intestines"] }
+      ],
+      "notes": "Breathe in together and put your hands on your chest. Then touch your tummy: the stomach is here." },
+    { "type": "compare", "title": "Two more body systems",
+      "columns": [
+        { "title": "Circulatory", "image": "img:s2-circulatory.jpg", "points": ["The **heart** pumps blood", "all around the body"] },
+        { "title": "Excretory", "image": "img:s2-excretory.jpg", "points": ["The **kidneys** clean the blood", "we make urine"] }
+      ],
+      "notes": "Feel your heartbeat on your wrist or neck. Ask: why do we go to the toilet?" },
+    { "type": "sort", "title": "Respiratory or digestive?",
+      "groups": [{ "id": "resp", "title": "Respiratory 🫁" }, { "id": "dig", "title": "Digestive 🍎" }],
+      "cards": [
+        { "text": "lungs", "group": "resp" }, { "text": "stomach", "group": "dig" }, { "text": "nose", "group": "resp" },
+        { "text": "intestines", "group": "dig" }, { "text": "trachea", "group": "resp" }, { "text": "mouth", "group": "dig" }
+      ],
+      "notes": "Book exercise 2: colour the organs of the respiratory system (trachea, nose, lungs)." },
+    { "type": "ask", "question": "Which system do the **intestines** belong to?", "image": "img:s2-digestive.jpg",
+      "answer": "The **digestive** system.", "notes": "Book exercise: The ___ system. Students write digestive." },
+    { "type": "ask", "question": "What does the **heart** do?", "image": "img:s2-circulatory.jpg",
+      "answer": "It **pumps blood** all around the body. It belongs to the **circulatory** system.", "notes": "Jump 10 times, then feel your heart. It is faster!" },
+    { "type": "check", "question": "We breathe with our…", "image": "img:s2-respiratory.jpg", "options": ["lungs", "stomach", "kidneys"], "answer": "lungs",
+      "why": "The **lungs** are part of the **respiratory** system." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "respiratory", "image": "img:s2-respiratory.jpg" }, { "word": "digestive", "image": "img:s2-digestive.jpg" },
+        { "word": "circulatory", "image": "img:s2-circulatory.jpg" }, { "word": "excretory", "image": "img:s2-excretory.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}
