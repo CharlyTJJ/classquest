@@ -1427,6 +1427,123 @@ button.tile:active { box-shadow: 0 2px 0 #D3D9EE; transform: translateY(3px); }
 .credit-row div { display: flex; flex-direction: column; min-width: 0; }
 .credit-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .credit-row span { color: #64748B; }
+
+/* ==========================================================================
+   v4 — ASPECTO (dic 2026): más vida y profundidad. Solo cambia cómo se ve:
+   fondo con puntitos, entrada decorada, cabeceras y tarjetas con relieve,
+   reproductor más claro y resultados con brillo.
+   ========================================================================== */
+
+/* Fondo: puntitos suaves solo hacia los bordes (el centro, donde se lee, queda limpio) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(108, 75, 239, .16) 1.6px, transparent 1.9px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, transparent 42%, #000 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, transparent 42%, #000 100%);
+}
+.t-body::before { display: none; }
+
+/* Barra superior: marca con más presencia y una línea de color debajo */
+.brand-mark { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #8B6CFF, #5B3FD9); box-shadow: 0 3px 0 #4B2FC4; }
+.brand-mark svg { width: 32px; height: 32px; }
+.brand-name { font-weight: 800; letter-spacing: -.01em; background: linear-gradient(90deg, #5B3FD9, #C026D3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #8B5CF6, #EC4899 35%, #F59E0B 65%, #14B8A6); opacity: .75; }
+/* Móvil: un poco menos de hueco para que la barra quepa en una línea (los botones siguen de 48 px) */
+@media (max-width: 420px) { .topbar { gap: 6px; padding-left: 10px; padding-right: 10px; } .topbar .brand { padding: 2px; } }
+
+/* ── Entrada (bienvenida y login): adornos flotando y tarjeta con «gorro» de color ── */
+.login-wrap { position: relative; overflow: hidden; isolation: isolate; }
+.bg-deco { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dc { position: absolute; display: block; animation: dcFloat 7s ease-in-out infinite; }
+.dc svg { width: 100%; height: 100%; display: block; }
+.dc-s1 { width: 64px; height: 64px; left: 9%; top: 14%; color: #FFC53D; --r: -12deg; }
+.dc-s2 { width: 40px; height: 40px; right: 12%; top: 20%; color: #FF6F91; --r: 14deg; animation-delay: -2s; }
+.dc-s3 { width: 52px; height: 52px; right: 8%; bottom: 14%; color: #19B39B; --r: -8deg; animation-delay: -4s; }
+.dc-s4 { width: 30px; height: 30px; left: 16%; bottom: 20%; color: #8B5CF6; --r: 20deg; animation-delay: -1s; }
+.dc-r1 { width: 140px; height: 140px; left: -40px; bottom: -40px; border-radius: 50%; border: 18px solid rgba(139, 92, 246, .14); animation-duration: 11s; }
+.dc-r2 { width: 90px; height: 90px; right: 22%; top: -30px; border-radius: 50%; border: 14px solid rgba(20, 184, 166, .16); animation-duration: 9s; animation-delay: -3s; }
+.dc-b1 { width: 22px; height: 22px; left: 26%; top: 9%; border-radius: 50%; background: rgba(245, 158, 11, .45); }
+.dc-b2 { width: 16px; height: 16px; right: 28%; bottom: 10%; border-radius: 50%; background: rgba(236, 72, 153, .4); animation-delay: -5s; }
+.dc-b3 { width: 26px; height: 26px; left: 6%; top: 52%; border-radius: 50%; background: rgba(56, 189, 248, .35); animation-delay: -3s; }
+@keyframes dcFloat { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) * -1)); } }
+@media (max-width: 640px) { .dc-s2, .dc-s4, .dc-b1, .dc-b3 { display: none; } .dc-s1 { left: 4%; top: 4%; width: 44px; height: 44px; } .dc-s3 { right: 4%; bottom: 4%; } }
+
+.login-card { overflow: hidden; border: 2px solid var(--card-line); box-shadow: 0 8px 0 #D3D9EE, 0 24px 50px rgba(35, 38, 74, .14); }
+.login-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 104px; pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, .25) 1.6px, transparent 1.9px) 0 0 / 16px 16px, linear-gradient(135deg, #8B6CFF, #5B3FD9 60%, #C026D3); }
+.login-card > * { position: relative; }
+.login-card > .login-back { position: absolute; background: rgba(255, 255, 255, .92); }
+.login-card .hero-img { margin-top: 8px; border-radius: 50%; box-shadow: 0 0 0 7px #fff, 0 12px 26px rgba(76, 52, 200, .32); }
+.welcome-btn { box-shadow: 0 6px 0 var(--wb-edge, rgba(0, 0, 0, .18)), 0 12px 22px rgba(35, 38, 74, .12); padding: 18px 12px 16px; }
+.welcome-btn:active { box-shadow: 0 2px 0 var(--wb-edge, rgba(0, 0, 0, .18)); }
+.welcome-btn.student { --wb-edge: #4329B8; }
+.welcome-btn.teacher { --wb-edge: #0B5E58; }
+.welcome-emoji { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; margin-bottom: 6px;
+  background: rgba(255, 255, 255, .22); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .08); }
+
+/* ── Cabeceras de color: burbujas y puntitos de fondo ── */
+.hero { margin-bottom: 22px; isolation: isolate; }
+.hero::before, .hero::after { content: ''; position: absolute; pointer-events: none; z-index: 0; }
+.hero::before { inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .3) 1.6px, transparent 1.9px); background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 45%, #000 70%, transparent 92%); mask-image: linear-gradient(100deg, transparent 45%, #000 70%, transparent 92%); }
+.hero::after { inset: 0; background: radial-gradient(circle at 88% -10%, rgba(255, 255, 255, .18) 0 120px, transparent 121px),
+  radial-gradient(circle at -2% 120%, rgba(255, 255, 255, .12) 0 90px, transparent 91px); }
+.hero > :not(.hero-art) { position: relative; z-index: 1; }
+.hero-art { z-index: 0; }
+
+/* ── Tarjetas de clase (portada): número grande de fondo y foco detrás del dibujo ── */
+.tile-course { border: 0; padding: 26px; isolation: isolate; box-shadow: 0 6px 0 rgba(35, 38, 74, .2), 0 16px 30px rgba(35, 38, 74, .14); }
+button.tile-course:hover { box-shadow: 0 9px 0 rgba(35, 38, 74, .2), 0 22px 38px rgba(35, 38, 74, .18); }
+button.tile-course:active { box-shadow: 0 2px 0 rgba(35, 38, 74, .2); }
+.tile-course::before { content: ''; position: absolute; width: 190px; height: 190px; right: -46px; top: -64px; border-radius: 50%; background: rgba(255, 255, 255, .13); pointer-events: none; z-index: 0; }
+.tile-course::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .28); }
+.tile-course .year-big { position: absolute; left: 44%; bottom: -54px; font-size: 200px; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+  color: #fff; opacity: .1; pointer-events: none; z-index: 0; }
+.tile-course > .subject, .tile-course > .year { position: relative; z-index: 1; }
+.tile-course .tile-art { z-index: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18)); transition: transform .3s var(--ease); }
+button.tile-course:hover .tile-art { transform: rotate(-6deg) scale(1.06); }
+
+/* ── Tarjetas de actividad: franja de color limpia (antes salía una curva rara) ── */
+.tile-act { border-top: 2px solid var(--card-line); padding-top: 24px; }
+.tile-act::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px; pointer-events: none; background: linear-gradient(90deg, var(--c1, #8B5CF6), var(--c2, #6D28D9)); }
+.tile-act .tpl-icon { position: relative; box-shadow: 0 3px 0 rgba(0, 0, 0, .14); }
+button.tile-act:hover .tpl-icon { transform: rotate(-6deg); }
+.tile-act .tpl-icon { transition: transform .25s var(--ease); }
+/* hecha: marca verde en el icono · 5 estrellas: tarjeta dorada */
+.tile-act.is-done .tpl-icon::after { content: '\2713'; position: absolute; right: -7px; bottom: -7px; width: 26px; height: 26px; border-radius: 50%;
+  background: #16A34A; color: #fff; border: 3px solid #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.tile-act.is-perfect { background: linear-gradient(180deg, #FFFBEB, #fff 65%); border-color: #F6DC8C; box-shadow: 0 5px 0 #EBCB6E, 0 14px 28px rgba(35, 38, 74, .08); }
+.tile-act.is-perfect .stars svg { filter: drop-shadow(0 1px 0 #D08A06); }
+
+/* ── Reproductor de actividades ── */
+.player { background: transparent; }
+.player-top .bar { height: 18px; background: #fff; border: 2px solid var(--card-line); box-shadow: inset 0 2px 0 rgba(35, 38, 74, .05); }
+.player-top .bar > i { background: linear-gradient(90deg, #22C55E, #10B981); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12), inset 0 3px 0 rgba(255, 255, 255, .35); }
+.instructions { width: calc(100% - 2 * clamp(12px, 3vw, 28px)); max-width: 980px; margin: 6px auto 0; border: 2px solid var(--card-line);
+  border-radius: 20px; box-shadow: 0 4px 0 #D3D9EE; padding: 10px 18px 10px 10px; }
+.instructions .icon-btn { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 3px 0 #4B2FC4; }
+.board-mode .instructions { max-width: 1300px; }
+.media .art { border: 3px solid #fff; box-shadow: 0 6px 0 #D3D9EE, 0 18px 40px rgba(108, 75, 239, .14); }
+.opt { border-color: var(--card-line); box-shadow: 0 5px 0 #D3D9EE; transition: transform .12s var(--ease), border-color .2s, background .2s, box-shadow .12s; }
+.opt:hover:not(:disabled) { border-color: #A995FF; transform: translateY(-2px); box-shadow: 0 7px 0 #CBC2F5; }
+.opt:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #D3D9EE; }
+.opt.is-correct { animation: optGood .4s var(--ease); }
+@keyframes optGood { 0% { transform: scale(1); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* ── Resultados: brillo detrás de las estrellas y confeti quieto ── */
+.results.card { position: relative; overflow: hidden; isolation: isolate; padding-top: 36px;
+  background: radial-gradient(120% 55% at 50% 0%, #FFF1C2 0, #FFF8E1 40%, #fff 66%); }
+.results.card::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; background:
+  radial-gradient(circle at 10% 12%, #FFC53D 0 5px, transparent 6px), radial-gradient(circle at 90% 9%, #FF6F91 0 6px, transparent 7px),
+  radial-gradient(circle at 82% 30%, #19B39B 0 4px, transparent 5px), radial-gradient(circle at 19% 33%, #8B5CF6 0 4px, transparent 5px),
+  radial-gradient(circle at 5% 55%, #38BDF8 0 4px, transparent 5px), radial-gradient(circle at 95% 58%, #FFC53D 0 4px, transparent 5px),
+  radial-gradient(circle at 30% 6%, #38BDF8 0 3px, transparent 4px), radial-gradient(circle at 70% 5%, #8B5CF6 0 3px, transparent 4px); }
+.results .stars.lg .star-on svg { filter: drop-shadow(0 4px 0 #E59400) drop-shadow(0 0 14px rgba(255, 190, 40, .55)); }
+.results .score { background: #F4F2FF; color: #4329B8; font-weight: 700; padding: 6px 20px; border-radius: 999px; }
+
+@media print { .bg-deco, body::before, .topbar::after, .hero::before, .hero::after { display: none !important; } }
 </style>
 
   <!-- client/styles_teacher -->
@@ -1972,6 +2089,108 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 }
 </style>
 
+  <!-- client/styles_games -->
+<style>
+/* ==========================================================================
+   styles_games — Minijuegos: Meteor rain, Space cargo (Extra) y Mystery picture (pizarra)
+   ========================================================================== */
+.mr-wrap, .sc-wrap, .mys-wrap { width: min(980px, 100%); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mr-top { width: 100%; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 48px; }
+.mr-top .hm-round { margin-right: auto; }
+.mr-word { font-size: 26px; color: var(--brand, #6C4BEF); }
+.mr-listen { gap: 8px; }
+
+/* ── Meteor rain ── */
+.mr-field { position: relative; width: 100%; height: min(58vh, 520px); border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.9) 0 1.5px, transparent 2px) 0 0 / 90px 90px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.55) 0 1px, transparent 1.6px) 0 0 / 60px 60px,
+    linear-gradient(180deg, #1E1B4B 0%, #312E81 60%, #4C1D95 100%);
+  box-shadow: 0 6px 0 #1E1B4B, 0 18px 36px rgba(30, 27, 75, .3); }
+.mr-big { height: clamp(300px, calc(100vh - 330px), 680px); }
+.mr-sky { position: absolute; left: 0; right: 0; top: 0; bottom: 60px; }
+.mr-ground { position: absolute; left: -10%; right: -10%; bottom: -64px; height: 130px; border-radius: 50% 50% 0 0;
+  background: radial-gradient(circle at 30% 30%, rgba(0,0,0,.12) 0 14px, transparent 15px) 0 0 / 120px 60px, linear-gradient(180deg, #34D399, #047857);
+  box-shadow: 0 -6px 24px rgba(52, 211, 153, .55); }
+.mr-field.hit .mr-ground { animation: mrHit .6s; }
+@keyframes mrHit { 0%, 100% { filter: none; transform: none; } 20% { filter: hue-rotate(-140deg) saturate(1.6); transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } }
+.mr-meteor { position: absolute; top: -110px; width: 100px; height: 100px; margin-left: -50px; padding: 0; border: 4px solid #FDBA74; border-radius: 50%;
+  background: #fff; cursor: pointer; animation-name: mrFall; animation-timing-function: linear; animation-fill-mode: both;
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, .28), 0 0 24px rgba(251, 146, 60, .75); }
+.mr-meteor::before { content: ''; position: absolute; left: 50%; bottom: 92%; width: 54px; height: 110px; transform: translateX(-50%); z-index: -1;
+  border-radius: 50% 50% 40% 40%; background: linear-gradient(0deg, rgba(251, 146, 60, .95), rgba(250, 204, 21, .5) 55%, rgba(250, 204, 21, 0)); filter: blur(3px); }
+.mr-big .mr-meteor { width: 136px; height: 136px; margin-left: -68px; top: -150px; }
+.mr-rock { position: absolute; inset: 9%; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; pointer-events: none; }
+.mr-rock svg, .mr-rock img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes mrFall { from { transform: translateY(0); } to { transform: translateY(var(--fall, 420px)); } }
+.mr-sky.paused .mr-meteor { animation-play-state: paused; }
+.mr-meteor.burnt { opacity: 0; pointer-events: none; transition: opacity .4s; }
+.mr-meteor.boom { border-color: #22C55E; box-shadow: 0 0 0 8px rgba(34, 197, 94, .35), 0 0 40px rgba(34, 197, 94, .9); }
+.mr-meteor.boom .mr-rock { animation: mrBoom .7s; }
+@keyframes mrBoom { 40% { transform: scale(1.25); } }
+.mr-meteor.was { border-color: #FACC15; box-shadow: 0 0 0 8px rgba(250, 204, 21, .45), 0 0 40px rgba(250, 204, 21, .95); }
+
+/* ── Space cargo ── */
+.sc-lane { position: relative; width: 100%; height: 200px; border-radius: 22px; overflow: hidden;
+  background: linear-gradient(180deg, #EEF2FF, #E0E7FF); border: 2px solid var(--card-line, #E4E7F2); }
+.sc-lane::after { content: ''; position: absolute; left: 0; right: 0; bottom: 14px; height: 30px; border-top: 4px solid #94A3B8;
+  background: repeating-linear-gradient(90deg, #475569 0 26px, #334155 26px 52px); animation: scBelt 1.2s linear infinite; }
+@keyframes scBelt { to { background-position: 52px 0; } }
+.sc-crate { position: absolute; left: 0; bottom: 48px; z-index: 1; width: 150px; min-height: 120px; padding: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 18px; line-height: 1.2;
+  background: #F59E0B linear-gradient(135deg, rgba(255,255,255,.28), rgba(0,0,0,.08)); border: 4px solid #B45309; border-radius: 14px; color: #3B2205;
+  box-shadow: 0 5px 0 #92400E; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  animation-name: scMove; animation-timing-function: linear; animation-fill-mode: both; }
+.sc-crate b { background: #fff; border-radius: 8px; padding: 2px 8px; }
+.sc-pic { width: 64px; height: 64px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sc-pic svg, .sc-pic img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes scMove { from { transform: translateX(-100%); } to { transform: translateX(var(--run, 700px)); } }
+.sc-crate.loaded { animation-play-state: paused; opacity: 0; transform: scale(.6); transition: opacity .5s; }
+.sc-rockets { width: 100%; display: flex; justify-content: center; gap: clamp(10px, 3vw, 34px); flex-wrap: wrap; margin-top: 6px; }
+.sc-rocket { --rc: #7C5CFC; position: relative; flex: 1 1 0; min-width: 150px; max-width: 250px; display: flex; flex-direction: column; align-items: center;
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+.sc-nose { width: 64%; height: 40px; background: var(--rc); border-radius: 50% 50% 6px 6px / 100% 100% 6px 6px; }
+.sc-body { position: relative; width: 100%; min-height: 96px; padding: 12px 10px 30px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 19px; line-height: 1.25; background: #fff; border: 4px solid var(--rc); border-radius: 16px;
+  box-shadow: 0 5px 0 rgba(35, 38, 74, .18); transition: transform .15s, box-shadow .15s; }
+.sc-count { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); min-width: 30px; padding: 0 8px; border-radius: 999px;
+  background: var(--rc); color: #fff; font-weight: 800; font-size: 15px; }
+.sc-fins { width: 84%; height: 16px; margin-top: -4px; background: var(--rc); border-radius: 0 0 14px 14px; opacity: .85; }
+.sc-rocket:hover .sc-body, .sc-rocket.hot .sc-body { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(35, 38, 74, .18), 0 0 0 5px rgba(124, 92, 252, .25); }
+.sc-rocket.launch { animation: scLaunch .6s; }
+@keyframes scLaunch { 30% { transform: translateY(-14px) scale(1.04); } }
+.sc-rocket.hint .sc-body { animation: scHint 1s ease-in-out infinite; }
+@keyframes scHint { 50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, .75); } }
+.sc-big .sc-lane { height: 230px; }
+.sc-big .sc-crate { width: 190px; font-size: 22px; }
+.sc-big .sc-body { font-size: 24px; min-height: 120px; }
+
+/* ── Mystery picture (pizarra) ── */
+.mys-top { width: min(760px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mys-worth { font-weight: 800; color: #92400E; background: #FEF3C7; border: 2px solid #FCD34D; border-radius: 999px; padding: 6px 16px; font-size: 22px; }
+.mys-frame { position: relative; width: min(760px, 100%, calc((100vh - 400px) * 4 / 3)); min-width: min(360px, 100%); aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden;
+  background: #fff; border: 5px solid #fff; box-shadow: 0 6px 0 #D3D9EE, 0 18px 40px rgba(35, 38, 74, .18); }
+.mys-pic { position: absolute; inset: 4%; display: flex; align-items: center; justify-content: center; }
+.mys-pic svg, .mys-pic img { width: 100%; height: 100%; object-fit: contain; }
+.mys-cover { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+.mys-tile { margin: 0; padding: 0; border: 0; border-radius: 0; cursor: pointer; font: 800 clamp(22px, 3.2vw, 40px) Lexend, sans-serif; color: rgba(255, 255, 255, .6);
+  background: linear-gradient(135deg, #8B6CFF, #5B3FD9); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22); transition: opacity .35s, transform .35s; }
+.mys-tile:nth-child(8n+1), .mys-tile:nth-child(8n+3), .mys-tile:nth-child(8n+6), .mys-tile:nth-child(8n+8) { background: linear-gradient(135deg, #7C5CFC, #4B2FC4); }
+.mys-tile:hover { filter: brightness(1.12); }
+.mys-tile.gone { opacity: 0; transform: scale(.5) rotate(10deg); pointer-events: none; }
+.mys-word { position: absolute; left: 50%; bottom: 14px; z-index: 2; max-width: 92%; padding: 4px 28px; border-radius: 999px;
+  font-size: clamp(30px, 4.6vw, 56px); font-weight: 800; color: #fff; background: var(--brand, #6C4BEF); text-align: center; white-space: nowrap;
+  box-shadow: 0 5px 0 #4329B8, 0 12px 26px rgba(35, 38, 74, .3); pointer-events: none;
+  opacity: 0; transform: translateX(-50%) scale(.8); transition: opacity .35s, transform .35s; }
+.mys-word.on { opacity: 1; transform: translateX(-50%); }
+.mys-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.mys-team { color: #fff; border-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-lane::after { animation: none; }
+  .mys-tile, .mys-word { transition: none; }
+}
+</style>
+
 </head>
 <body>
   <div id="app"></div>
@@ -2010,6 +2229,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       case 'label_image':
       case 'fill_text':
       case 'true_false':
+      case 'meteor_rain':
+      case 'space_cargo':
         return r === norm(item.answer);
       case 'order_steps':
         // Pasos separados por " > " (p. ej. "cell > tissue > organ > system")
@@ -4176,6 +4397,15 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         return { correct: correct, first: rec.tries === 1 };
       },
 
+      /** Pizarra: cuántos equipos hay (0 = sin equipos). */
+      teams: nTeams,
+      /** Pizarra: da n puntos al equipo t sin pasar el turno (Mystery picture: acierta quien antes lo diga). */
+      award: function (t, n) {
+        if (t < 0 || t >= nTeams) return;
+        teamScores[t] += n || 1;
+        renderTeams();
+      },
+
       /** Pasa el turno al siguiente equipo sin puntuar (fallos en Memory, rondas perdidas…). */
       nextTurn: function () {
         if (!nTeams) return;
@@ -5841,6 +6071,368 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
       show();
       return { destroy: function () { clearTimeout(timer); } };
+    }
+  });
+})();
+</script>
+
+  <!-- Minijuegos: Meteor rain y Space cargo (Extra); Mystery picture solo en la pizarra -->
+  <!-- client/tpl_meteor_rain -->
+<script>
+/* Plantilla: meteor_rain (Extra · "Meteor rain")
+   Caen meteoritos con dibujos del tema y se oye una palabra: hay que tocar su meteorito
+   antes de que llegue al planeta. Si se toca otro, ese se deshace y se puede volver a
+   probar mientras el bueno sigue cayendo. Si llega al suelo cuenta como fallo y se enseña
+   cuál era. Alumno: config.rounds palabras (8). Pizarra: cae más despacio y hay "Finish".
+   Sin voz en el dispositivo, la palabra se ve escrita. */
+(function () {
+  'use strict';
+  var CQ = window.CQ;
+
+  CQ.Engine.register('meteor_rain', {
+    mount: function (ctx) {
+      var h = ctx.h;
+      var board = ctx.mode === 'board';
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var bank = ctx.items.slice();
+      var rounds = Math.min(ctx.config.rounds || 8, bank.length);
+      var order = ctx.shuffle(bank).slice(0, rounds);
+      var fall = (board ? 13 : 9) * (reduce ? 1.4 : 1);   // segundos hasta el suelo
+      var r = 0, live = false, tried = false, target = null, targetEl = null, timers = [];
+
+      function word(it) { return it.word || it.answer || ''; }
+      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+      function speak() {
+        if (target && CQ.Speech.supported) CQ.Speech.speak(target.say || word(target));
+      }
+
+      var roundLbl = h('span', { class: 'hm-round' });
+      var heard = h('b', { class: 'mr-word' });
+      var listenBtn = CQ.Speech.supported ? h('button', { class: 'btn mr-listen', onclick: speak },
+        h('span', { svg: CQ.Icons.listen, style: { display: 'flex' } }), 'Listen again') : null;
+      var finishBtn = board ? h('button', { class: 'btn btn-good btn-sm', onclick: end }, 'Finish') : null;
+      var sky = h('div', { class: 'mr-sky' });
+      var field = h('div', { class: 'mr-field' + (board ? ' mr-big' : '') }, sky, h('div', { class: 'mr-ground' }));
+      var fb = h('div', { class: 'feedback', aria: { live: 'polite' } });
+      ctx.el.appendChild(h('div', { class: 'mr-wrap' },
+        h('div', { class: 'mr-top' }, roundLbl, heard, listenBtn, finishBtn), field, fb));
+
+      function clearAll() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        CQ.Util.clear(sky);
+        sky.classList.remove('paused');
+      }
+
+      function startRound() {
+        clearAll();
+        if (r >= rounds) { end(); return; }
+        target = order[r];
+        tried = false;
+        live = true;
+        ctx.setProgress(r, rounds);
+        roundLbl.textContent = 'Word ' + (r + 1) + ' of ' + rounds;
+        heard.textContent = CQ.Speech.supported ? '' : word(target);
+        ctx.say(fb, '', '');
+        // 3 meteoritos más con otras palabras (sin repetir palabra ni dibujo)
+        var set = [target];
+        ctx.shuffle(bank).forEach(function (b) {
+          if (set.length >= 4) return;
+          if (set.some(function (s) { return Grading.norm(word(s)) === Grading.norm(word(b)) || s.media === b.media; })) return;
+          set.push(b);
+        });
+        set = ctx.shuffle(set);
+        var drop = (sky.clientHeight || 420) + 8;
+        set.forEach(function (it, k) {
+          var m = h('button', { class: 'mr-meteor', aria: { label: word(it) },
+            style: { left: ((k + 0.5) / set.length * 100) + '%', '--fall': drop + 'px',
+              animationDuration: (fall * (0.88 + Math.random() * 0.24)).toFixed(2) + 's',
+              animationDelay: (Math.random() * 1.4).toFixed(2) + 's' } },
+            h('span', { class: 'mr-rock', svg: CQ.Art.thumb(it.media) }));
+          m.addEventListener('click', function () { hit(it, m); });
+          if (it === target) {
+            targetEl = m;
+            m.addEventListener('animationend', function (e) { if (e.target === m) landed(); });
+          }
+          sky.appendChild(m);
+        });
+        later(speak, 300);
+      }
+
+      function hit(it, m) {
+        if (!live || m.classList.contains('burnt')) return;
+        if (it === target) {
+          ctx.attempt(target.itemId, word(target), { silent: true });
+          live = false;
+          sky.classList.add('paused');
+          m.classList.add('boom');
+          heard.textContent = word(target);
+          ctx.say(fb, ctx.praise(), 'good');
+          later(function () { r++; startRound(); }, 1200);
+        } else {
+          ctx.attempt(target.itemId, word(it), { silent: true });
+          tried = true;
+          m.classList.add('burnt');
+          ctx.say(fb, ctx.retry(), 'bad');
+        }
+      }
+
+      /** El meteorito bueno llega al planeta: fallo (si nadie lo había intentado) y se enseña cuál era. */
+      function landed() {
+        if (!live) return;
+        live = false;
+        if (!tried) ctx.attempt(target.itemId, '', { silent: true });
+        sky.classList.add('paused');
+        field.classList.remove('hit'); void field.offsetWidth; field.classList.add('hit');
+        if (targetEl) targetEl.classList.add('was');
+        heard.textContent = word(target);
+        ctx.say(fb, 'Oops! It was “' + word(target) + '”.', 'bad');
+        speak();
+        later(function () { r++; startRound(); }, 2300);
+      }
+
+      function end() {
+        live = false;
+        clearAll();
+        ctx.complete();
+      }
+
+      startRound();
+      return { destroy: function () { live = false; clearAll(); } };
+    }
+  });
+})();
+</script>
+
+  <!-- client/tpl_space_cargo -->
+<script>
+/* Plantilla: space_cargo (Extra · "Space cargo")
+   Las tarjetas de un "drag & sort" llegan una a una en una caja por una cinta. Hay que
+   mandarla a su cohete (una caja de config.categories) tocando el cohete o arrastrando
+   la caja, antes de que se caiga al final de la cinta. Si se equivoca, puede volver a
+   probar mientras siga en la cinta. Si se cae cuenta como fallo y se enseña su cohete.
+   Alumno: config.rounds cajas (10). Pizarra: la cinta va más despacio y hay "Finish". */
+(function () {
+  'use strict';
+  var CQ = window.CQ;
+  var COLORS = ['#7C5CFC', '#F97316', '#0EA5E9', '#16A34A'];
+
+  CQ.Engine.register('space_cargo', {
+    mount: function (ctx) {
+      var h = ctx.h;
+      var board = ctx.mode === 'board';
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var cats = (ctx.config.categories || []).slice(0, 4);
+      var rounds = Math.min(ctx.config.rounds || 10, ctx.items.length);
+      var order = ctx.shuffle(ctx.items).slice(0, rounds);
+      var travel = (board ? 15 : 11) * (reduce ? 1.4 : 1);   // segundos por la cinta
+      var r = 0, live = false, tried = false, cur = null, crate = null, undrag = null, timers = [];
+
+      function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+      function same(a, b) { return Grading.norm(a) === Grading.norm(b); }
+
+      var roundLbl = h('span', { class: 'hm-round' });
+      var finishBtn = board ? h('button', { class: 'btn btn-good btn-sm', onclick: end }, 'Finish') : null;
+      var lane = h('div', { class: 'sc-lane' });
+      var rockets = h('div', { class: 'sc-rockets', role: 'group', aria: { label: 'Rockets' } });
+      var fb = h('div', { class: 'feedback', aria: { live: 'polite' } });
+      var pads = cats.map(function (c, k) {
+        var count = h('span', { class: 'sc-count' }, '0');
+        var el = h('button', { class: 'sc-rocket', style: { '--rc': COLORS[k % COLORS.length] } },
+          h('span', { class: 'sc-nose' }), h('span', { class: 'sc-body' }, h('b', {}, c.label), count),
+          h('span', { class: 'sc-fins' }));
+        var p = { cat: c, el: el, count: count, n: 0 };
+        el.addEventListener('click', function () { send(p); });
+        rockets.appendChild(el);
+        return p;
+      });
+      ctx.el.appendChild(h('div', { class: 'sc-wrap' + (board ? ' sc-big' : '') },
+        h('div', { class: 'mr-top' }, roundLbl, finishBtn), lane, rockets, fb));
+
+      function clearCrate() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        if (undrag) { undrag(); undrag = null; }
+        CQ.Util.clear(lane);
+        crate = null;
+      }
+
+      function next() {
+        clearCrate();
+        if (r >= rounds) { end(); return; }
+        cur = order[r];
+        tried = false;
+        live = true;
+        ctx.setProgress(r, rounds);
+        roundLbl.textContent = 'Box ' + (r + 1) + ' of ' + rounds;
+        ctx.say(fb, '', '');
+        crate = h('div', { class: 'sc-crate', style: { '--run': ((lane.clientWidth || 600) + 20) + 'px', animationDuration: travel + 's' } },
+          cur.media ? h('span', { class: 'sc-pic', svg: CQ.Art.thumb(cur.media) }) : null,
+          cur.prompt ? h('b', {}, cur.prompt) : null);
+        crate.addEventListener('animationend', function (e) { if (e.target === crate) dropped(); });
+        undrag = CQ.Engine.draggable(crate, {
+          onHover: function (x, y) { pads.forEach(function (p) { p.el.classList.toggle('hot', live && over(p, x, y)); }); },
+          onDrop: function (x, y) { var p = pads.filter(function (p) { return over(p, x, y); })[0]; if (p) send(p); }
+        });
+        lane.appendChild(crate);
+      }
+
+      function over(p, x, y) {
+        var b = p.el.getBoundingClientRect();
+        return x > b.left - 10 && x < b.right + 10 && y > b.top - 10 && y < b.bottom + 10;
+      }
+
+      function send(p) {
+        if (!live) return;
+        var res = ctx.attempt(cur.itemId, p.cat.id);
+        if (res.correct === false) {
+          tried = true;
+          p.el.classList.remove('shake'); void p.el.offsetWidth; p.el.classList.add('shake');
+          ctx.say(fb, ctx.retry(), 'bad');
+          return;
+        }
+        live = false;
+        crate.classList.add('loaded');
+        p.n++;
+        p.count.textContent = String(p.n);
+        p.el.classList.remove('launch'); void p.el.offsetWidth; p.el.classList.add('launch');
+        if (res.correct) ctx.say(fb, ctx.praise(), 'good');
+        later(function () { r++; next(); }, 950);
+      }
+
+      /** La caja llega al final de la cinta: fallo (si nadie lo había intentado) y se enseña su cohete. */
+      function dropped() {
+        if (!live) return;
+        live = false;
+        if (!tried) ctx.attempt(cur.itemId, '');
+        var right = pads.filter(function (p) { return same(p.cat.id, cur.answer); })[0];
+        if (right) right.el.classList.add('hint');
+        ctx.say(fb, 'Oops! It goes in “' + (right ? right.cat.label : '?') + '”.', 'bad');
+        later(function () {
+          if (right) right.el.classList.remove('hint');
+          r++; next();
+        }, 2300);
+      }
+
+      function end() {
+        live = false;
+        clearCrate();
+        ctx.complete();
+      }
+
+      next();
+      return { destroy: function () { live = false; clearCrate(); } };
+    }
+  });
+})();
+</script>
+
+  <!-- client/tpl_mystery_picture -->
+<script>
+/* Plantilla: mystery_picture (solo Pizarra · "Mystery picture")
+   Una imagen del tema tapada con 12 cuadros. El profesor quita cuadros (tocándolos o con
+   "Open a square"), la clase adivina la palabra y el profesor toca el equipo que acierta:
+   cuantos menos cuadros abiertos, más puntos (3, 2 o 1). "Show the answer" la enseña sin
+   puntos. Juego de clase: no se guarda nota. La abre js_teacher con las palabras con dibujo
+   de toda la unidad (no es una fila de Activities). */
+(function () {
+  'use strict';
+  var CQ = window.CQ;
+  var N = 12;
+
+  function worth(open) { return open <= 3 ? 3 : (open <= 7 ? 2 : 1); }
+
+  CQ.Engine.register('mystery_picture', {
+    mount: function (ctx) {
+      var h = ctx.h;
+      var rounds = Math.min(ctx.config.rounds || 8, ctx.items.length);
+      var r = 0, open = 0, done = false, tiles = [];
+
+      var roundLbl = h('span', { class: 'hm-round' });
+      var value = h('span', { class: 'mys-worth', hidden: !ctx.teams });
+      var pic = h('div', { class: 'mys-pic' });
+      var cover = h('div', { class: 'mys-cover' });
+      var answer = h('div', { class: 'mys-word', aria: { live: 'polite' } });
+      var actions = h('div', { class: 'mys-actions' });
+      ctx.el.appendChild(h('div', { class: 'mys-wrap' },
+        h('div', { class: 'mys-top' }, roundLbl, value),
+        h('div', { class: 'mys-frame' }, pic, cover, answer), actions));
+
+      function word(it) { return it.word || it.answer || ''; }
+
+      function show() {
+        if (r >= rounds) { ctx.complete(); return; }
+        var it = ctx.items[r];
+        open = 0;
+        done = false;
+        ctx.setProgress(r, rounds);
+        roundLbl.textContent = 'Picture ' + (r + 1) + ' of ' + rounds;
+        pic.innerHTML = CQ.Art.thumb(it.media);
+        CQ.Util.clear(cover);
+        tiles = [];
+        for (var k = 0; k < N; k++) {
+          var t = h('button', { class: 'mys-tile', aria: { label: 'Open square ' + (k + 1) } }, String(k + 1));
+          t.addEventListener('click', openTile.bind(null, t));
+          tiles.push(t);
+          cover.appendChild(t);
+        }
+        answer.textContent = '';
+        answer.classList.remove('on');
+        drawValue();
+        drawActions();
+      }
+
+      function openTile(t) {
+        if (done || t.classList.contains('gone')) return;
+        t.classList.add('gone');
+        open++;
+        CQ.Sfx.play('tap');
+        drawValue();
+        if (open >= N) reveal(-1);
+      }
+
+      function openRandom() {
+        var left = tiles.filter(function (t) { return !t.classList.contains('gone'); });
+        if (left.length) openTile(left[Math.floor(Math.random() * left.length)]);
+      }
+
+      function drawValue() {
+        var n = worth(open);
+        value.hidden = !ctx.teams || done;
+        value.textContent = (done ? '' : 'Worth ' + n + (n === 1 ? ' point ' : ' points ')) + (done ? '' : '★★★'.slice(0, n));
+      }
+
+      /** team = equipo que lo ha adivinado (−1 = nadie: solo se enseña). */
+      function reveal(team) {
+        if (done) return;
+        var it = ctx.items[r];
+        if (team >= 0) { ctx.award(team, worth(open)); CQ.Sfx.play('correct'); }
+        done = true;
+        tiles.forEach(function (t) { t.classList.add('gone'); });
+        answer.textContent = word(it);
+        answer.classList.add('on');
+        if (CQ.Speech.supported) CQ.Speech.speak(it.say || word(it));
+        drawValue();
+        drawActions();
+      }
+
+      function drawActions() {
+        CQ.Util.clear(actions);
+        if (done) {
+          actions.appendChild(h('button', { class: 'btn btn-lg', onclick: function () { r++; show(); } },
+            r + 1 < rounds ? 'Next picture' : 'See the results', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } })));
+          return;
+        }
+        actions.appendChild(h('button', { class: 'btn btn-ghost btn-lg', onclick: openRandom }, 'Open a square'));
+        for (var t = 0; t < ctx.teams; t++) {
+          actions.appendChild(h('button', { class: 'btn btn-lg mys-team', style: { background: CQ.Engine.TEAM_COLORS[t] },
+            onclick: reveal.bind(null, t) }, '✔ Team ' + (t + 1)));
+        }
+        actions.appendChild(h('button', { class: 'btn btn-ghost btn-lg', onclick: reveal.bind(null, -1) }, 'Show the answer'));
+      }
+
+      show();
+      return { destroy: function () {} };
     }
   });
 })();
@@ -9528,7 +10120,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             var rows = pres.map(function (p) { return presRow(p, u, s); })
               .concat(mods.map(boardRow))
               .concat(acts.length && (pres.length || mods.length) ? [h('div', { class: 'bsec-divider' }, h('span', {}, 'Activities'))] : [])
-              .concat(acts.map(boardRow));
+              .concat(rowsWithMystery(u, acts));
             var count = [pres.length ? plural(pres.length, 'presentation') : '', acts.length ? plural(acts.length, 'activity', 'activities') : '']
               .filter(Boolean).join(' · ');
             body.appendChild(secBlock(u.unitId, s.id, { title: s.title, sub: s.sub, iconSvg: CQ.Art.svg(s.icon), color: s.color || '#0E9F87', blockId: 'bsec-' + u.unitId + '-' + s.id },
@@ -9546,7 +10138,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             if (!acts.length) return;
             var K = KIND_STYLE[kind];
             body.appendChild(secBlock(u.unitId, 'k-' + kind, { title: KIND_HEAD[kind], sub: K.sub, iconSvg: K.icon, color: K.color, icon: true },
-              acts.map(boardRow), plural(acts.length, 'activity', 'activities')));
+              rowsWithMystery(u, acts), plural(acts.length, 'activity', 'activities')));
           });
         }
         var chevron = h('span', { class: 'chev', svg: CQ.Icons.back });
@@ -9640,6 +10232,46 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }), 'Play'));
   }
 
+  /* ── Mystery picture (solo pizarra): adivinar una imagen tapada con las palabras con dibujo de la unidad ── */
+  var PIC_TEMPLATES = ['listen_learn', 'listen_point', 'match_pairs', 'memory', 'whats_missing', 'hangman', 'meteor_rain'];
+  function mysteryBank(u) {
+    var seen = {}, out = [];
+    u.activities.forEach(function (a) {
+      if (PIC_TEMPLATES.indexOf(a.template) < 0) return;
+      (a.items || []).forEach(function (it) {
+        var w = String(it.word || it.answer || ''), m = String(it.media || '');
+        if (!w || w.length > 22 || !/^(art|img):/.test(m) || m.indexOf('+') >= 0) return;
+        var k = 'w:' + Grading.norm(w);
+        if (seen[k] || seen[m]) return;
+        seen[k] = seen[m] = true;
+        out.push({ itemId: 'MYS-' + out.length, media: m, answer: w, say: it.say || w });
+      });
+    });
+    return out;
+  }
+  function mysteryRow(u) {
+    var bank = mysteryBank(u);
+    if (bank.length < 4) return null;
+    var act = { activityId: 'MYS-' + u.unitId, courseId: state.board.courseId, unitId: u.unitId, title: 'Mystery picture',
+      kind: 'extra', template: 'mystery_picture', items: bank, config: { rounds: 8, sampled: true },
+      instructions: 'Guess the picture! The fewer squares you see, the more points you win.' };
+    return h('div', { class: 'board-row' },
+      h('div', { class: 'tpl-icon kind-extra', svg: CQ.Icons.gamepad }),
+      h('div', { class: 'name' }, 'Mystery picture', ' ', h('span', { class: 'muted', style: { fontWeight: 400 } }, '· whole-class game · ' + plural(bank.length, 'picture'))),
+      UI.kindBadge('extra', 'mystery_picture'),
+      h('button', { class: 'btn t-btn', onclick: function () { playOnBoard(act); } },
+        h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }), 'Play'));
+  }
+  /** Filas de un bloque de la pizarra; en el que tiene los minijuegos de la unidad (Memory) va también Mystery picture. */
+  function rowsWithMystery(u, acts) {
+    var rows = acts.map(boardRow);
+    if (acts.some(function (a) { return a.template === 'memory'; })) {
+      var m = mysteryRow(u);
+      if (m) rows.push(m);
+    }
+    return rows;
+  }
+
   function playOnBoard(activity) {
     boardRoot.className = 'board-mode';
     try { if (boardRoot.requestFullscreen && !document.fullscreenElement) boardRoot.requestFullscreen().catch(function () {}); } catch (e) {}
@@ -9701,7 +10333,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     boardRoot.appendChild(h('div', { class: 'board-results' },
       h('div', { style: { width: '160px' }, svg: CQ.Art.svg('mascot') }),
       h('h1', {}, title),
-      h('p', { style: { fontSize: '28px' } }, res.local.correct + ' of ' + res.local.total + ' right first time'),
+      res.local.total ? h('p', { style: { fontSize: '28px' } }, res.local.correct + ' of ' + res.local.total + ' right first time') : null,
       scores.length ? h('div', { class: 'teams' }, scores.map(function (s, i) {
         return h('div', { class: 'team' + (winners.indexOf(i) >= 0 ? ' turn' : '') },
           h('span', {}, 'Team ' + (i + 1)), h('span', { class: 'pts', style: { background: CQ.Engine.TEAM_COLORS[i] } }, String(s)));
@@ -10438,10 +11070,19 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     });
   }
 
+  /** Adornos de las pantallas de entrada: estrellas y burbujas que flotan detrás de la tarjeta. */
+  function decor() {
+    var d = h('div', { class: 'bg-deco', aria: { hidden: 'true' } });
+    ['s1', 's2', 's3', 's4', 'r1', 'r2', 'b1', 'b2', 'b3'].forEach(function (k) {
+      d.appendChild(h('span', k.charAt(0) === 's' ? { class: 'dc dc-' + k, svg: CQ.Icons.star } : { class: 'dc dc-' + k }));
+    });
+    return d;
+  }
+
   /* ───────────────────────── WELCOME: Student login / Teacher login ───────────────────────── */
   function renderWelcome() {
     U.clear(app);
-    app.appendChild(h('div', { class: 'login-wrap' },
+    app.appendChild(h('div', { class: 'login-wrap' }, decor(),
       h('div', { class: 'login-card welcome-card' },
         h('div', { class: 'hero-img', svg: CQ.Art.svg('mascot') }),
         h('h1', {}, 'Welcome to ' + (BOOT.appName || 'ClassQuest') + '!'),
@@ -10510,7 +11151,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         pw.focus();
       });
     });
-    app.appendChild(h('div', { class: 'login-wrap' }, form));
+    app.appendChild(h('div', { class: 'login-wrap' }, decor(), form));
     code.focus();
   }
 
@@ -10560,7 +11201,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       });
     });
 
-    app.appendChild(h('div', { class: 'login-wrap' }, form));
+    app.appendChild(h('div', { class: 'login-wrap' }, decor(), form));
     code.focus();
   }
 
@@ -10592,6 +11233,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
           style: { background: 'linear-gradient(135deg, ' + c.color + ', ' + shade(c.color, -50) + ')', animationDelay: (i * 60) + 'ms' },
           onclick: function () { CQ.Nav.go({ name: 'course', courseId: c.courseId }); }
         },
+          h('span', { class: 'year-big', aria: { hidden: 'true' } }, String(c.year)),
           h('div', { class: 'tile-art', svg: CQ.Art.svg(c.icon) }),
           h('span', { class: 'subject' }, c.subjectName),
           h('span', { class: 'year' }, 'Year ' + c.year),
@@ -10968,7 +11610,8 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   function activityTile(r, a, i, u) {
     var p = a.progress;
     var label = a.locked ? 'Locked' : (p ? 'Play again' : 'Play');
-    var A = secAttrs(u ? secInfo(u, a.section) : null, a.section, 'tile tile-act' + (a.locked ? ' locked' : ''));
+    var A = secAttrs(u ? secInfo(u, a.section) : null, a.section, 'tile tile-act' + (a.locked ? ' locked' : '') +
+      (p && p.completed ? ' is-done' : '') + (p && p.bestStars >= MAX ? ' is-perfect' : ''));
     return h('button', {
       class: A.cls,
       style: Object.assign({ animationDelay: ((i || 0) * 50) + 'ms' }, A.style),
