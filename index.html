@@ -1545,7 +1545,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   <!-- client/styles_tools -->
 <style>
 /* ==========================================================================
-   Tools (profesor): Assembly, Brain break, Team maker y Noise meter.
+   Tools (profesor): Assembly, Brain break, Team maker, Noise meter y Timer.
    ========================================================================== */
 .tools-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .tool-tile { display: flex; align-items: center; gap: 16px; padding: 18px; border: 0; border-radius: 22px; text-align: left; color: #fff; cursor: pointer;
@@ -1895,9 +1895,80 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .nm-pop-x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 16px; cursor: pointer; color: #64748B; }
 @keyframes nmShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 @keyframes nmGlow { from { opacity: .65; } to { opacity: 1; } }
-@media print { #cq-noise-mini, #cq-noise-glow, #cq-noise-pop { display: none !important; } }
+/* ───────────── TIMER ───────────── */
+.tmr-board { background: #0F172A; }
+.tmr-page { position: relative; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 2.2vh; padding: 3vh 4vw 2.5vh;
+  font-family: 'Lexend', sans-serif; color: #fff; background: radial-gradient(circle at 50% 35%, #1E293B, #0F172A 70%); transition: background .4s; }
+.tmr-page.up { animation: tmrFlash 1s ease-in-out 6; }
+.tmr-tabs { display: flex; gap: 6px; background: rgba(255, 255, 255, .08); padding: 6px; border-radius: 999px; }
+.tmr-tab { border: 0; background: none; color: #CBD5E1; font: inherit; font-weight: 700; font-size: 20px; padding: 10px 26px; border-radius: 999px; cursor: pointer; }
+.tmr-tab.on { background: #fff; color: #0F172A; }
+.tmr-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4vw; width: 100%; min-height: 0; }
+.tmr-dial { position: relative; width: min(50vh, 80vw); aspect-ratio: 1; flex: none; }
+.tmr-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tmr-arc { transition: stroke-dashoffset .12s linear, stroke .4s; }
+.tmr-digits { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: min(12vh, 19vw);
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em; text-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
+.m-watch .tmr-digits { font-size: min(9.5vh, 15vw); }
+.tmr-word { position: absolute; left: 0; right: 0; bottom: 21%; text-align: center; font-weight: 700; font-size: min(3.4vh, 5vw); color: #94A3B8; }
+.z-soon .tmr-digits { color: #FCD34D; }
+.z-last .tmr-digits, .up .tmr-digits { color: #FCA5A5; }
+.z-last.run .tmr-digits { animation: tmrPulse 1s ease-in-out infinite; }
+.up .tmr-word { color: #fff; font-size: min(4.4vh, 6vw); }
+.up .tmr-dial { animation: nmShake .5s ease-in-out 8; }
+.tmr-laps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 56vh; overflow: auto; min-width: 200px; }
+.tmr-laps li { display: flex; justify-content: space-between; gap: 18px; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 8px 16px; font-size: 20px; }
+.tmr-laps li:first-child { background: rgba(56, 189, 248, .25); }
+.tmr-laps b { font-variant-numeric: tabular-nums; }
+.tmr-ctls { display: flex; align-items: center; gap: 14px; }
+.tmr-main { border: 0; border-radius: 999px; background: #22C55E; color: #fff; font: inherit; font-size: 30px; font-weight: 800; padding: 16px 48px; min-width: 260px;
+  box-shadow: 0 6px 0 #15803D; cursor: pointer; }
+.run .tmr-main { background: #F59E0B; box-shadow: 0 6px 0 #B45309; }
+.tmr-main:active { transform: translateY(3px); }
+.tmr-ctl { border: 3px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .08); color: #fff; font: inherit; font-size: 20px; font-weight: 700; border-radius: 999px; padding: 12px 24px; cursor: pointer; }
+.tmr-ctl:disabled { opacity: .4; cursor: default; }
+.tmr-set { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tmr-presets, .tmr-adjust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tmr-presets[hidden], .tmr-adjust[hidden] { display: none; }
+.tmr-chip { border: 3px solid #fff; background: transparent; color: #fff; border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.tmr-chip.on { background: #fff; color: #0F172A; }
+.tmr-adj { border: 0; background: rgba(255, 255, 255, .12); color: #E2E8F0; border-radius: 12px; padding: 8px 14px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.tmr-opts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; color: #CBD5E1; font-size: 15px; }
+.tmr-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.tmr-check input { width: 20px; height: 20px; accent-color: #F43F5E; }
+.tmr-keys { color: #64748B; }
+@media (orientation: portrait) { .tmr-center { flex-direction: column; } .tmr-laps { max-height: 20vh; } }
+@media (max-height: 640px) { .tmr-opts { display: none; } }
+@keyframes tmrPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes tmrFlash { 0%, 100% { background: radial-gradient(circle at 50% 35%, #1E293B, #0F172A 70%); } 50% { background: radial-gradient(circle at 50% 35%, #DC2626, #7F1D1D 70%); } }
+
+/* La pastilla pequeña: sigue en cualquier pantalla mientras el reloj cuenta */
+#cq-timer-mini { position: fixed; z-index: 902; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 5px; border-radius: 999px;
+  background: rgba(15, 23, 42, .78); color: #fff; font-family: 'Lexend', sans-serif; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); opacity: .8;
+  transition: opacity .3s, transform .3s var(--ease); }
+#cq-timer-mini[hidden] { display: none; }
+#cq-timer-mini:hover, #cq-timer-mini.z-last, #cq-timer-mini.up { opacity: 1; }
+#cq-timer-mini.tmr-tr { right: 14px; top: 14px; }
+#cq-timer-mini.tmr-br { right: 14px; bottom: 14px; }
+#cq-timer-mini.tmr-bl { left: 14px; bottom: 14px; }
+#cq-timer-mini.tmr-tl { left: 14px; top: 14px; }
+.tmr-mini-ring { width: 40px; height: 40px; flex: none; display: block; }
+.tmr-mini-ring svg { width: 100%; height: 100%; display: block; max-width: none; }
+.tmr-mini-time { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2.6em; padding: 0 4px; white-space: nowrap; }
+#cq-timer-mini.z-soon .tmr-mini-time { color: #FCD34D; }
+#cq-timer-mini.z-last .tmr-mini-time { color: #FCA5A5; }
+#cq-timer-mini.up { background: #DC2626; }
+#cq-timer-mini.up .tmr-mini-time { color: #fff; font-size: 20px; }
+#cq-timer-mini.ring { animation: tmrPulse .8s ease-in-out infinite; }
+#cq-timer-mini.paused .tmr-mini-time { opacity: .6; }
+.tmr-mini-btn { width: 34px; height: 34px; flex: none; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 15px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.tmr-mini-btn:hover { background: rgba(255, 255, 255, .3); }
+
+@media print { #cq-noise-mini, #cq-noise-glow, #cq-noise-pop, #cq-timer-mini { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   .bb-emoji, .bb-hero, #cq-noise-mini.alert .nm-face, .nm-page.alert .nm-big-face, #cq-noise-glow.on { animation: none; }
+  .tmr-page.up, .up .tmr-dial, .z-last.run .tmr-digits, #cq-timer-mini.ring { animation: none; }
 }
 </style>
 
@@ -7145,6 +7216,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
      · Team maker   → equipos al azar con los números de lista.
      · Noise meter  → mide el ruido con el micrófono. Sigue activo (cara
                       pequeña en una esquina) aunque se vaya a la Pizarra.
+     · Timer        → cuenta atrás y cronómetro. También sigue en una esquina.
    ========================================================================== */
 (function () {
   'use strict';
@@ -8035,7 +8107,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="' + col + '" stroke="#fff" stroke-width="4"/>' + eyes + mouth + '</svg>';
     }
     var ZONE_WORD = { quiet: 'Nice and quiet', warn: 'A bit loud…', loud: 'Too loud!' };
-    var PAUSE_WORD = { brain: 'Brain break 💃', voice: 'Listening…', video: 'Video 🎬', music: 'Party time 🎉' };
+    var PAUSE_WORD = { brain: 'Brain break 💃', voice: 'Listening…', video: 'Video 🎬', music: 'Party time 🎉', timer: 'Time’s up! ⏰' };
 
     function ensureUi() {
       if (!glow) glow = h('div', { id: 'cq-noise-glow', aria: { hidden: 'true' } });
@@ -8209,19 +8281,293 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     draw(0, '', false);
   }
 
+  /* ═════════════════════════════ TIMER ═════════════════════════════
+     Cuenta atrás (con tiempos rápidos) y cronómetro con vueltas. Va por la
+     hora real (Date.now), así que no se desajusta aunque la pestaña se
+     ralentice. Si se sale de la herramienta con el reloj en marcha, queda una
+     pastilla pequeña en una esquina de cualquier pantalla (Pizarra, juegos,
+     presentaciones, pantalla completa) con pausa y cerrar. */
+  var Timer = (function () {
+    var MAX = (99 * 60 + 59) * 1000;
+    var cfg = (function () {
+      var c = store('cq_timer') || {};
+      return { sec: c.sec > 0 ? c.sec : 300, mini: c.mini !== false, sound: c.sound !== false, corner: c.corner || 'tr' };
+    })();
+    function saveCfg() { store('cq_timer', cfg); }
+    var mode = 'timer';             // 'timer' (cuenta atrás) | 'watch' (cronómetro)
+    var total = cfg.sec * 1000;     // duración de la cuenta atrás
+    var acc = 0, since = 0;         // ms acumulados antes del último Start · hora del último Start (0 = parado)
+    var done = false, doneAt = 0, warned = false, lastBeep = -1, laps = [];
+    var listeners = [], iv = null, mini = null;
+
+    function elapsed() { return acc + (since ? Date.now() - since : 0); }
+    function running() { return !!since; }
+    function left() { return Math.max(0, total - elapsed()); }
+    /** ¿Hay algo que enseñar fuera de la herramienta? */
+    function active() { return running() || elapsed() > 0 || done; }
+
+    function start() {
+      if (running()) return;
+      if (mode === 'timer' && (done || left() <= 0)) { acc = 0; done = false; }
+      if (mode === 'timer') warned = left() <= 60000;
+      lastBeep = -1;
+      since = Date.now();
+      loop();
+      emit();
+    }
+    function pause() { if (!running()) return; acc = elapsed(); since = 0; emit(); }
+    function toggle() { if (running()) pause(); else start(); }
+    function reset() {
+      acc = 0; since = 0; done = false; laps = []; warned = false; lastBeep = -1;
+      if (iv) { clearInterval(iv); iv = null; }
+      Noise.hold('timer', false);
+      if (mini) { mini.remove(); mini = null; }
+      emit();
+    }
+    function setMode(m) { if (m === mode) return; reset(); mode = m; emit(); }
+    function setTotal(ms) {
+      total = Math.max(1000, Math.min(MAX, Math.round(ms / 1000) * 1000));
+      cfg.sec = total / 1000; saveCfg();
+      emit();
+    }
+    /** Tiempo rápido: pone el reloj a cero con la nueva duración (sin arrancar). */
+    function preset(sec) { reset(); setTotal(sec * 1000); }
+    /** +/− mientras cuenta: se suma a lo que queda. */
+    function add(ms) {
+      if (done) { reset(); setTotal(Math.max(ms, 1000)); return; }
+      var t = Math.max(elapsed() + 1000, Math.min(MAX, total + ms));
+      total = t;
+      if (!running() && elapsed() === 0) { cfg.sec = total / 1000; saveCfg(); }
+      if (left() > 60000) warned = false;
+      emit();
+    }
+    function lap() { if (mode === 'watch' && running()) { laps.unshift(elapsed()); laps = laps.slice(0, 8); emit(); } }
+
+    function loop() {
+      if (iv) return;
+      iv = setInterval(function () {
+        if (mode === 'timer' && running()) {
+          var l = left(), s = Math.ceil(l / 1000);
+          if (!warned && l <= 60000) {
+            warned = true;
+            if (total >= 120000 && l > 55000) { say('One minute left!'); if (cfg.sound) CQ.Sound.ding(); }
+          }
+          if (s >= 1 && s <= 5 && s !== lastBeep) { lastBeep = s; if (cfg.sound) CQ.Sound.tick(); }
+          if (l <= 0) finish();
+        }
+        if (!running() && !done) { clearInterval(iv); iv = null; }
+        if (done && Date.now() - doneAt > 20000) { clearInterval(iv); iv = null; }
+        emit();
+      }, 100);
+    }
+    function finish() {
+      acc = total; since = 0; done = true; doneAt = Date.now();
+      // la alarma la hace la propia web: el medidor de ruido no debe contarla
+      Noise.hold('timer', true);
+      setTimeout(function () { Noise.hold('timer', false); }, 4500);
+      if (cfg.sound) {
+        CQ.Sound.ding();
+        setTimeout(function () { if (done) CQ.Sound.ding(); }, 650);
+        setTimeout(function () { if (done) CQ.Sound.fanfare(); }, 1300);
+      }
+      setTimeout(function () { if (done) say('Time’s up!'); }, cfg.sound ? 2200 : 0);
+    }
+
+    /** m:ss (cuenta atrás, redondeando hacia arriba) · m:ss.d o h:mm:ss (cronómetro) */
+    function fmt(ms, tenths) {
+      var t = tenths ? Math.floor(ms / 100) : Math.ceil(ms / 1000) * 10;
+      var s = Math.floor(t / 10), d = t % 10;
+      var hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+      var pad = function (n) { return ('0' + n).slice(-2); };
+      if (hh) return hh + ':' + pad(mm) + ':' + pad(ss);
+      return mm + ':' + pad(ss) + (tenths ? '.' + d : '');
+    }
+    /** 'go' · 'soon' (último 20 % o último minuto) · 'last' (últimos 10 s) · 'up' · 'watch' */
+    function zone() {
+      if (mode === 'watch') return 'watch';
+      if (done) return 'up';
+      var l = left();
+      if (l <= 10000 && elapsed() > 0) return 'last';
+      if (elapsed() > 0 && l <= Math.max(10000, Math.min(60000, total * 0.2))) return 'soon';
+      return 'go';
+    }
+    var COLOR = { go: '#22C55E', soon: '#F59E0B', last: '#EF4444', up: '#EF4444', watch: '#38BDF8' };
+    function fraction() {
+      if (mode === 'watch') return (elapsed() % 60000) / 60000;
+      return done ? 0 : left() / total;
+    }
+    function ring(size) {
+      var r = 44, c = 2 * Math.PI * r;
+      return { c: c, svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="' + size + '"/>' +
+        '<circle class="tmr-arc" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="' + size + '" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="' + c.toFixed(2) + '"/></svg>' };
+    }
+    function paintArc(svgEl, c) {
+      var arc = svgEl && svgEl.querySelector('.tmr-arc');
+      if (!arc) return;
+      var f = Math.max(0, Math.min(1, fraction()));
+      arc.setAttribute('stroke-dashoffset', (c * (1 - f)).toFixed(2));
+      arc.setAttribute('stroke', COLOR[zone()]);
+      arc.style.opacity = f > 0.002 ? 1 : 0;
+    }
+    function text() { return mode === 'watch' ? fmt(elapsed(), true) : (done ? '0:00' : fmt(left(), false)); }
+
+    /* ── pastilla pequeña: sigue en cualquier pantalla ── */
+    var miniRing = ring(14);
+    function isTimerPage() { return !!document.querySelector('.tmr-page'); }
+    function paintMini() {
+      var show = cfg.mini && active() && !isTimerPage();
+      if (!show) { if (mini) mini.hidden = true; return; }
+      if (!mini) {
+        mini = h('div', { id: 'cq-timer-mini', role: 'timer', aria: { live: 'off' } },
+          h('span', { class: 'tmr-mini-ring', svg: miniRing.svg }),
+          h('b', { class: 'tmr-mini-time' }),
+          h('button', { class: 'tmr-mini-btn tmr-mini-play', aria: { label: 'Pause or play the timer' }, onclick: function () { if (done) reset(); else toggle(); } }),
+          h('button', { class: 'tmr-mini-btn', aria: { label: 'Move the timer' }, title: 'Move', onclick: moveCorner }, '↔'),
+          h('button', { class: 'tmr-mini-btn', aria: { label: 'Stop the timer' }, title: 'Stop', onclick: reset }, '✕'));
+        lastDodge = 0;
+      }
+      var hst = CQ.UI.layer();
+      if (mini.parentNode !== hst) hst.appendChild(mini);
+      mini.hidden = false;
+      var z = zone();
+      mini.className = 'tmr-' + cfg.corner + ' z-' + z + (running() ? '' : (done ? ' up' : ' paused')) + (done && Date.now() - doneAt < 15000 ? ' ring' : '');
+      mini.querySelector('.tmr-mini-time').textContent = done ? 'Time’s up!' : text();
+      mini.querySelector('.tmr-mini-play').textContent = done ? '↺' : (running() ? '⏸' : '▶');
+      paintArc(mini.querySelector('svg'), miniRing.c);
+      dodge();
+    }
+    /** Como la carita del ruido: nunca tapa un botón; se desplaza hasta un hueco libre. */
+    var lastDodge = 0;
+    function dodge() {
+      if (!mini || mini.hidden || Date.now() - lastDodge < 600) return;
+      lastDodge = Date.now();
+      var side = cfg.corner.charAt(0) === 'b' ? 'bottom' : 'top', other = side === 'bottom' ? 'top' : 'bottom';
+      mini.style.visibility = 'hidden';
+      mini.style[other] = '';
+      var chosen = 14;
+      for (var off = 14; off <= 320; off += 35) {
+        mini.style[side] = off + 'px';
+        var r = mini.getBoundingClientRect(), hit = false;
+        var pts = [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+        for (var i = 0; i < pts.length && !hit; i++) {
+          var el = document.elementFromPoint(pts[i][0], pts[i][1]);
+          if (el && el.closest && el.closest('button, a[href], input, select, textarea, [role="button"], .tile, .board-row, #cq-noise-mini')) hit = true;
+        }
+        if (!hit) { chosen = off; break; }
+      }
+      mini.style[side] = chosen + 'px';
+      mini.style.visibility = '';
+    }
+    function moveCorner() {
+      var order = ['tr', 'br', 'bl', 'tl'];
+      cfg.corner = order[(order.indexOf(cfg.corner) + 1) % order.length];
+      saveCfg();
+      if (mini) { mini.style.top = ''; mini.style.bottom = ''; }
+      lastDodge = 0;
+      paintMini();
+    }
+
+    function emit() {
+      paintMini();
+      listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
+    }
+
+    return {
+      cfg: cfg, saveCfg: saveCfg, emit: emit,
+      start: start, pause: pause, toggle: toggle, reset: reset, setMode: setMode, preset: preset, add: add, lap: lap,
+      mode: function () { return mode; }, total: function () { return total; }, elapsed: elapsed, left: left,
+      running: running, done: function () { return done; }, active: active, laps: function () { return laps.slice(); },
+      fmt: fmt, zone: zone, ring: ring, paintArc: paintArc, text: text,
+      listen: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (x) { return x !== fn; }); }; }
+    };
+  })();
+
+  var PRESETS = [[30, '30 s'], [60, '1 min'], [120, '2 min'], [180, '3 min'], [300, '5 min'], [600, '10 min'], [900, '15 min'], [1200, '20 min']];
+
+  function openTimer() {
+    var root = stage('tmr-board');
+    var big = Timer.ring(6);
+    var digits = h('div', { class: 'tmr-digits' });
+    var word = h('div', { class: 'tmr-word' });
+    var dial = h('div', { class: 'tmr-dial', svg: big.svg }, digits, word);
+    var tabT = h('button', { class: 'tmr-tab', onclick: function () { Timer.setMode('timer'); } }, '⏳ Timer');
+    var tabW = h('button', { class: 'tmr-tab', onclick: function () { Timer.setMode('watch'); } }, '⏱️ Stopwatch');
+    var mainBtn = h('button', { class: 'tmr-main', onclick: function () { Timer.toggle(); } });
+    var resetBtn = h('button', { class: 'tmr-ctl', onclick: function () { Timer.reset(); } }, '↺ Reset');
+    var lapBtn = h('button', { class: 'tmr-ctl', onclick: function () { Timer.lap(); } }, '🏁 Lap');
+    var presets = h('div', { class: 'tmr-presets' }, PRESETS.map(function (p) {
+      return h('button', { class: 'tmr-chip', 'data-sec': String(p[0]), onclick: function () { Timer.preset(p[0]); } }, p[1]);
+    }));
+    var adjust = h('div', { class: 'tmr-adjust' }, [[-60000, '− 1 min'], [-10000, '− 10 s'], [10000, '+ 10 s'], [60000, '+ 1 min']].map(function (a) {
+      return h('button', { class: 'tmr-adj', onclick: function () { Timer.add(a[0]); } }, a[1]);
+    }));
+    var lapList = h('ol', { class: 'tmr-laps' });
+    function checkRow(label, key) {
+      var cb = h('input', { type: 'checkbox', checked: !!Timer.cfg[key] });
+      cb.addEventListener('change', function () { Timer.cfg[key] = cb.checked; Timer.saveCfg(); Timer.emit(); });
+      return h('label', { class: 'tmr-check' }, cb, h('span', {}, label));
+    }
+    var page = h('div', { class: 'tmr-page' },
+      exitBtn(),
+      h('div', { class: 'tmr-tabs' }, tabT, tabW),
+      h('div', { class: 'tmr-center' }, dial, lapList),
+      h('div', { class: 'tmr-ctls' }, resetBtn, mainBtn, lapBtn),
+      h('div', { class: 'tmr-set' }, presets, adjust),
+      h('div', { class: 'tmr-opts' },
+        checkRow('🔔 Sound', 'sound'),
+        checkRow('Keep a small timer on all screens', 'mini'),
+        h('span', { class: 'tmr-keys' }, 'Space = start / pause · R = reset')));
+    root.appendChild(page);
+
+    function draw() {
+      var m = Timer.mode(), z = Timer.zone(), run = Timer.running(), up = Timer.done();
+      page.className = 'tmr-page m-' + m + ' z-' + z + (run ? ' run' : '') + (up ? ' up' : '');
+      tabT.classList.toggle('on', m === 'timer');
+      tabW.classList.toggle('on', m === 'watch');
+      digits.textContent = Timer.text();
+      word.textContent = up ? 'Time’s up! ⏰' : (run ? (m === 'watch' ? 'Go!' : (z === 'last' ? 'Hurry up!' : 'Go!')) :
+        (Timer.elapsed() > 0 ? 'Paused' : (m === 'watch' ? 'Ready?' : 'Ready?')));
+      mainBtn.textContent = run ? '⏸ Pause' : (up ? '↺ Again' : (Timer.elapsed() > 0 ? '▶ Continue' : '▶ Start'));
+      lapBtn.hidden = m !== 'watch';
+      lapBtn.disabled = !run;
+      presets.hidden = adjust.hidden = m !== 'timer';
+      [].forEach.call(presets.children, function (b) {
+        b.classList.toggle('on', !Timer.active() && +b.getAttribute('data-sec') * 1000 === Timer.total());
+      });
+      var laps = Timer.laps();
+      U.clear(lapList);
+      lapList.hidden = m !== 'watch' || !laps.length;
+      laps.forEach(function (t, i) {
+        lapList.appendChild(h('li', {}, h('span', {}, 'Lap ' + (laps.length - i)), h('b', {}, Timer.fmt(t, true))));
+      });
+      Timer.paintArc(dial.querySelector('svg'), big.c);
+    }
+    var off = Timer.listen(function () { if (!alive(page)) { off(); return; } draw(); });
+    function onKey(e) {
+      if (!alive(page)) { document.removeEventListener('keydown', onKey); return; }
+      if (e.target && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName) && e.key === ' ') return;
+      if (e.key === ' ') { e.preventDefault(); if (Timer.done()) Timer.reset(); Timer.toggle(); }
+      else if (e.key === 'r' || e.key === 'R') Timer.reset();
+    }
+    document.addEventListener('keydown', onKey);
+    Timer.emit();   // dibuja y esconde la pastilla pequeña
+  }
+
   /* ═════════════════════════════ PÁGINA "TOOLS" ═════════════════════════════ */
   var TOOLS = [
     { id: 'assembly', title: 'Assembly', sub: 'Date, weather and feelings to start the day.', emoji: '🗓️', color: '#F08A5D', open: openAssembly },
     { id: 'brain', title: 'Brain break', sub: '1–3 minutes of moving, with “Simon says”.', emoji: '🤸', color: '#10B981', open: openBrainBreak },
     { id: 'teams', title: 'Team maker', sub: 'Random teams with the class list numbers.', emoji: '👫', color: '#3B82F6', open: openTeams },
-    { id: 'noise', title: 'Noise meter', sub: 'Shows the class when it’s too loud. It keeps working on the board.', emoji: '🔊', color: '#8B5CF6', open: openNoise }
+    { id: 'noise', title: 'Noise meter', sub: 'Shows the class when it’s too loud. It keeps working on the board.', emoji: '🔊', color: '#8B5CF6', open: openNoise },
+    { id: 'timer', title: 'Timer', sub: 'Countdown and stopwatch. It keeps counting on the board.', emoji: '⏱️', color: '#F43F5E', open: openTimer }
   ];
 
   function page(main, c) {
     ctx = c;
     var grid = h('div', { class: 'tools-grid' });
     TOOLS.forEach(function (t) {
-      var badge = t.id === 'noise' && Noise.isOn() ? h('span', { class: 'tool-on' }, '● ON') : null;
+      var badge = t.id === 'noise' && Noise.isOn() ? h('span', { class: 'tool-on' }, '● ON')
+        : (t.id === 'timer' && Timer.active() ? h('span', { class: 'tool-on' }, Timer.done() ? '● Time’s up' : '● ' + Timer.text()) : null);
       grid.appendChild(h('button', { class: 'tool-tile', style: { '--tool': t.color }, onclick: t.open },
         h('span', { class: 'tool-emoji' }, t.emoji),
         h('span', { class: 'tool-text' }, h('b', {}, t.title, badge ? ' ' : '', badge), h('small', {}, t.sub)),
@@ -8233,7 +8579,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       grid));
   }
 
-  CQ.Tools = { page: page, Noise: Noise };
+  CQ.Tools = { page: page, Noise: Noise, Timer: Timer };
 })();
 </script>
 
@@ -8282,7 +8628,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     if (!isTeacherMode()) return;
     CQ.Api.admin('logout').catch(function () {});
     closeBoard();
-    if (CQ.Tools) CQ.Tools.Noise.stop();
+    if (CQ.Tools) { CQ.Tools.Noise.stop(); CQ.Tools.Timer.reset(); }
     document.body.classList.remove('t-body');
     if (state.onLogout) state.onLogout();
   }
