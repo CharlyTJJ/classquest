@@ -2164,6 +2164,12 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .sc-big .sc-crate { width: 190px; font-size: 22px; }
 .sc-big .sc-body { font-size: 24px; min-height: 120px; }
 
+/* ── ✔ / ✘ encima del dibujo en tarjetas y cajas (Can or can't?, Space cargo de English 2º) ── */
+.art-wrap { position: relative; display: inline-flex; justify-content: center; align-items: center; }
+.art-mark { position: absolute; right: -10px; top: -8px; width: 42%; min-width: 24px; max-width: 46px; aspect-ratio: 1;
+  pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.art-mark svg { display: block; width: 100%; height: 100%; }
+
 /* ── Mystery picture (pizarra) ── */
 .mys-top { width: min(760px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mys-worth { font-weight: 800; color: #92400E; background: #FEF3C7; border: 2px solid #FCD34D; border-radius: 999px; padding: 6px 16px; font-size: 22px; }
@@ -3508,6 +3514,18 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     return box;
   }
 
+  /**
+   * Las tarjetas y miniaturas solo enseñan el primer dibujo. Si la pregunta lleva ✔ / ✘
+   * (art:can, art:cant) se pone encima, en una esquina: sin él no se sabe si es "I can" o "I can't".
+   */
+  function withMark(el, media) {
+    var parts = String(media || '').split('+').map(function (s) { return s.trim(); });
+    var k = parts.indexOf('art:can', 1) > 0 ? 'can' : (parts.indexOf('art:cant', 1) > 0 ? 'cant' : '');
+    if (!k || !el) return el;
+    return CQ.h('span', { class: 'art-wrap' }, el,
+      CQ.h('span', { class: 'art-mark', role: 'img', aria: { label: k === 'can' ? 'can' : 'can’t' }, svg: ART[k] }));
+  }
+
   /** Solo el SVG (para tarjetas y miniaturas). */
   function svg(key) {
     var k = String(key || '').replace(/^art:/, '');
@@ -3533,7 +3551,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     return svg(p);
   }
 
-  CQ.Art = { render: render, svg: svg, thumb: thumb, imgUrl: imgUrl, keys: Object.keys(ART), add: add, wrap: wrap };
+  CQ.Art = { render: render, svg: svg, thumb: thumb, imgUrl: imgUrl, keys: Object.keys(ART), add: add, wrap: wrap, withMark: withMark };
 })();
 </script>
 
@@ -4734,7 +4752,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       var cards = ctx.items.map(function (item) {
         var media = ctx.art.render(item.media);
         var card = h('button', { class: 'sort-card', aria: { label: item.prompt, pressed: 'false' } },
-          media ? media.firstChild : null, h('span', {}, item.prompt));
+          CQ.Art.withMark(media ? media.firstChild : null, item.media), h('span', {}, item.prompt));
         var c = { item: item, el: card };
         card.addEventListener('click', function () {
           if (card.dataset.dragged === '1') { card.dataset.dragged = ''; return; }
@@ -4761,7 +4779,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         }
         var box = boxes.filter(function (b) { return b.cat.id === catId; })[0];
         var media = ctx.art.render(c.item.media);
-        box.list.appendChild(h('div', { class: 'mini' }, media ? media.firstChild : null, c.item.prompt));
+        box.list.appendChild(h('div', { class: 'mini' }, CQ.Art.withMark(media ? media.firstChild : null, c.item.media), c.item.prompt));
         // Se oculta sin quitarla para que las demás tarjetas no cambien de sitio.
         c.el.disabled = true;
         c.el.style.visibility = 'hidden';
@@ -6267,7 +6285,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         roundLbl.textContent = 'Box ' + (r + 1) + ' of ' + rounds;
         ctx.say(fb, '', '');
         crate = h('div', { class: 'sc-crate', style: { '--run': ((lane.clientWidth || 600) + 20) + 'px', animationDuration: travel + 's' } },
-          cur.media ? h('span', { class: 'sc-pic', svg: CQ.Art.thumb(cur.media) }) : null,
+          cur.media ? CQ.Art.withMark(h('span', { class: 'sc-pic', svg: CQ.Art.thumb(cur.media) }), cur.media) : null,
           cur.prompt ? h('b', {}, cur.prompt) : null);
         crate.addEventListener('animationend', function (e) { if (e.target === crate) dropped(); });
         undrag = CQ.Engine.draggable(crate, {
