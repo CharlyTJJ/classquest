@@ -111,8 +111,12 @@ p { margin: 0; }
 .btn-good { background: var(--good); }
 .btn-lg { min-height: 66px; font-size: 22px; padding: 0 34px; }
 .btn-block { width: 100%; }
+/* Botón redondo de icono (X, salir, sonido…). Tamaño fijo en todos los navegadores: con zoom en
+   la tableta la barra se estrecha y, si el botón o su dibujo podían encogerse, la X y el icono
+   de salir se quedaban diminutos. */
 .icon-btn {
-  width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0;
+  border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center;
   background: var(--surface); box-shadow: var(--shadow); color: var(--ink); flex: none;
   transition: transform .15s var(--ease);
 }
@@ -128,7 +132,16 @@ p { margin: 0; }
 .pb.save-wait { background: #FFF4D6; color: #7A4B00; border-radius: 16px; text-align: center; max-width: 520px; }
 .pb.save-ok { background: #DCFCE7; color: #166534; }
 .voice-note { background: #FFF4D6; color: #7A4B00; border: 2px solid #F5C16C; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 16px; line-height: 1.4; }
-.icon-btn svg { width: 24px; height: 24px; }
+.icon-btn svg, .icon-btn > span > svg { width: 24px; height: 24px; min-width: 24px; min-height: 24px; max-width: none; flex: none; }
+/* lo mismo para la marca y el avatar de la barra: no se aplastan al estrecharse */
+.topbar .brand, .brand-mark, .avatar { flex: none; }
+.brand-mark svg { max-width: none; flex: none; }
+.chip-user { white-space: nowrap; }
+.chip-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+/* Si no cabe todo (pantalla estrecha o zoom), la barra pasa a dos líneas en vez de aplastar
+   los botones o empujar el de salir fuera de la pantalla. */
+.topbar { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; }
+@media (max-width: 520px) { .topbar { gap: 8px; } .topbar .spacer { min-width: 0; } }
 .icon-btn.on { background: var(--brand); color: #fff; }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--surface); box-shadow: var(--shadow); border-radius: 999px; min-height: 48px; padding: 0 18px 0 12px; font-weight: 600; }
 .back-btn svg { width: 22px; height: 22px; }
@@ -2460,6 +2473,15 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
      * (en móvil, al deslizar dentro del perfil se movía también lo de atrás).
      * Se cuenta cuántas ventanas hay abiertas para no desbloquear antes de tiempo.
      */
+    /**
+     * Dónde colgar ventanas, avisos y elementos flotantes. Con la pizarra a pantalla completa
+     * solo se ve lo que está dentro del elemento a pantalla completa: si se cuelgan de <body>
+     * quedan ocultos (p. ej. el "Stop playing?" de la X no aparecía hasta pulsar Escape).
+     */
+    layer: function () {
+      var f = document.fullscreenElement || document.webkitFullscreenElement;
+      return f && !/^(IFRAME|VIDEO)$/.test(f.tagName) ? f : document.body;
+    },
     lockScroll: function () {
       if (lockCount++ > 0) return;
       lockY = window.scrollY || 0;
@@ -2496,7 +2518,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
       var onKey = function (e) { if (e.key === 'Escape' && opts.dismissable !== false) close(); };
       var box = h('div', { class: 'modal ' + (opts.className || ''), role: 'dialog', aria: { modal: 'true' } }, opts.body);
       var ov = h('div', { class: 'overlay', onclick: function (e) { if (e.target === ov && opts.dismissable !== false) close(); } }, box);
-      document.body.appendChild(ov);
+      CQ.UI.layer().appendChild(ov);
       document.addEventListener('keydown', onKey);
       var first = box.querySelector('button');
       if (first) first.focus({ preventScroll: true });
@@ -2642,7 +2664,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     },
     toast: function (msg, ms) {
       var t = h('div', { class: 'toast', role: 'status' }, msg);
-      document.body.appendChild(t);
+      CQ.UI.layer().appendChild(t);
       setTimeout(function () { t.remove(); }, ms || 2800);
     },
     announce: function (msg) {
@@ -2663,7 +2685,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             h('div', { class: 'row-actions' },
               h('button', { class: 'btn btn-ghost', onclick: function () { close(false); } }, no || 'No'),
               yesBtn)));
-        document.body.appendChild(ov);
+        CQ.UI.layer().appendChild(ov);
         document.addEventListener('keydown', onKey);
         yesBtn.focus();
       });
@@ -3896,7 +3918,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     c.width = W * dpr; c.height = H * dpr;
     c.style.width = W + 'px'; c.style.height = H + 'px';
     c.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(c);
+    CQ.UI.layer().appendChild(c);
     var ctx = c.getContext('2d');
     ctx.scale(dpr, dpr);
     var parts = gen.init(W, H);
@@ -4170,7 +4192,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         drag.ghost = el.cloneNode(true);
         drag.ghost.classList.add('drag-ghost');
         drag.ghost.style.width = el.offsetWidth + 'px';
-        document.body.appendChild(drag.ghost);
+        CQ.UI.layer().appendChild(drag.ghost);
         el.style.opacity = '.3';
       }
       e.preventDefault();
@@ -4471,7 +4493,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
           drag.ghost = drag.c.el.cloneNode(true);
           drag.ghost.classList.add('drag-ghost');
           drag.ghost.style.width = drag.c.el.offsetWidth + 'px';
-          document.body.appendChild(drag.ghost);
+          CQ.UI.layer().appendChild(drag.ghost);
           drag.c.el.style.opacity = '.3';
         }
         e.preventDefault();
