@@ -1,0 +1,54 @@
+{
+  "id": "sci4-factors",
+  "title": "Is it alive? Biotic and abiotic factors",
+  "color": "#0D9488",
+  "slides": [
+    { "type": "cover", "title": "Is it alive?", "question": "What do we find in an **ecosystem**?", "image": "img:s4-pond-ducks.jpg",
+      "notes": "Ask: What can you see in the photo? Ducks, plants, water, sunlight… Which things are alive?" },
+    { "type": "ask", "question": "An ecosystem has living things and non-living things. Which ones can you see?", "image": "img:s4-deer.jpg",
+      "answer": "**Living**: the deer, the grass, the trees. **Non-living**: the water, the soil, the air and the light from the Sun.",
+      "notes": "Let several students point to the photo before revealing." },
+    { "type": "compare", "title": "Two kinds of factors",
+      "columns": [
+        { "title": "Biotic factors 🐾", "image": "img:s4-fox.jpg", "points": ["The **living things**", "animals, plants, fungi and bacteria"] },
+        { "title": "Abiotic factors ☀️", "image": "img:s4-rocks.jpg", "points": ["The **non-living things**", "light, water, air, temperature, soil and rocks"] }
+      ],
+      "notes": "Bio = life. A-biotic = without life. Write both words on the board." },
+    { "type": "sort", "title": "Biotic or abiotic? Let's sort them!",
+      "groups": [{ "title": "Biotic 🐾 (living)", "id": "bio" }, { "title": "Abiotic ☀️ (non-living)", "id": "abio" }],
+      "cards": [
+        { "text": "frog", "image": "img:s4-frog.jpg", "group": "bio" },
+        { "text": "sunlight", "image": "img:s4-sunlight.jpg", "group": "abio" },
+        { "text": "mushroom", "image": "img:s4-mushroom.jpg", "group": "bio" },
+        { "text": "water", "image": "img:s4-water-drop.jpg", "group": "abio" },
+        { "text": "soil", "image": "img:s4-soil.jpg", "group": "abio" },
+        { "text": "bee", "image": "img:s4-bee.jpg", "group": "bio" }
+      ],
+      "notes": "Before each click, the class says biotic or abiotic and why." },
+    { "type": "zoom", "title": "Find the factors in a pond", "image": "img:s4-pond-ducks.jpg",
+      "spots": [
+        { "x": 60, "y": 38, "title": "Ducks", "text": "**Biotic**: animals that live in the pond." },
+        { "x": 14, "y": 72, "title": "Plants", "text": "**Biotic**: plants make their own food with light." },
+        { "x": 80, "y": 55, "title": "Water", "text": "**Abiotic**: all living things need water." },
+        { "x": 50, "y": 18, "title": "Sunlight", "text": "**Abiotic**: light and heat from the Sun." }
+      ],
+      "notes": "Ask: what other factors are there? (air, temperature, mud, small fish…)" },
+    { "type": "compare", "title": "Abiotic factors affect living things",
+      "columns": [
+        { "title": "A lot of rain", "image": "img:s4-rainforest.jpg", "points": ["**Lots of** plants", "and animals"] },
+        { "title": "Very little rain", "image": "img:s4-desert.jpg", "points": ["**Few** plants", "and animals"] }
+      ],
+      "notes": "Rain, light, temperature and soil decide which living things can live in each place." },
+    { "type": "ask", "question": "What do plants need from the **abiotic** factors to grow?", "image": "img:s4-lettuce.jpg",
+      "answer": "**Light**, **water**, **air** and **soil** with nutrients. Without them, the plants die.",
+      "notes": "Link with the next block: an ecosystem is the living things + the non-living things where they live." },
+    { "type": "check", "question": "Which one is a biotic factor?", "image": "img:s4-mushroom.jpg",
+      "options": ["a mushroom", "a rock", "the temperature"], "answer": "a mushroom",
+      "why": "Mushrooms are **fungi**: they are alive, so they are **biotic**." },
+    { "type": "recap", "title": "Let's remember!",
+      "words": [{ "word": "biotic", "image": "img:s4-fox.jpg" }, { "word": "abiotic", "image": "img:s4-rocks.jpg" },
+        { "word": "sunlight", "image": "img:s4-sunlight.jpg" }, { "word": "water", "image": "img:s4-water-drop.jpg" },
+        { "word": "soil", "image": "img:s4-soil.jpg" }, { "word": "fungi", "image": "img:s4-mushroom.jpg" }],
+      "text": "Now let's practise!" }
+  ]
+}

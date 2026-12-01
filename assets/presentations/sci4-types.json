@@ -1,310 +1,232 @@
 {
-  "id": "sci4-types",
-  "title": "So many ecosystems!",
-  "color": "#16A34A",
-  "slides": [
-    {
-      "type": "cover",
-      "title": "So many ecosystems!",
-      "question": "Where do these living things live?",
-      "image": "img:s4-coral-reef.png",
-      "notes": "Ask: What can you see? Fish, coral… Where do they live? Introduce the word ecosystem."
-    },
-    {
-      "type": "ask",
-      "question": "What is an **ecosystem**?",
-      "image": "img:s4-deer.jpg",
-      "answer": "A place where **living things** (animals, plants) live together with **non-living things** like water, soil, light and air.",
-      "notes": "Let two or three students answer before revealing. Point to the deer, the grass, the trees and the sky."
-    },
-    {
-      "type": "compare",
-      "title": "An ecosystem has two kinds of factors",
-      "columns": [
-        {
-          "title": "Biotic factors 🐾",
-          "image": "img:s4-fox.jpg",
-          "points": [
-            "The **living things**",
-            "Animals, plants, fungi and bacteria"
-          ]
-        },
-        {
-          "title": "Abiotic factors ☀️",
-          "image": "img:s4-rocks.jpg",
-          "points": [
-            "The **non-living things**",
-            "Light, water, air, temperature, soil and rocks"
-          ]
-        }
-      ],
-      "notes": "Bio = life. A-biotic = without life. Ask: is the Sun alive? Is a mushroom alive? Living things need the abiotic factors to live."
-    },
-    {
-      "type": "sort",
-      "title": "Biotic or abiotic? Let's sort them!",
-      "groups": [
-        {
-          "title": "Biotic 🐾 (living)",
-          "id": "bio"
-        },
-        {
-          "title": "Abiotic ☀️ (non-living)",
-          "id": "abio"
-        }
-      ],
-      "cards": [
-        {
-          "text": "frog",
-          "image": "img:s4-frog.jpg",
-          "group": "bio"
-        },
-        {
-          "text": "sunlight",
-          "image": "img:s4-sunlight.jpg",
-          "group": "abio"
-        },
-        {
-          "text": "mushroom",
-          "image": "img:s4-mushroom.jpg",
-          "group": "bio"
-        },
-        {
-          "text": "water",
-          "image": "img:s4-water-drop.jpg",
-          "group": "abio"
-        },
-        {
-          "text": "soil",
-          "image": "img:s4-soil.jpg",
-          "group": "abio"
-        },
-        {
-          "text": "bee",
-          "image": "img:s4-bee.jpg",
-          "group": "bio"
-        }
-      ],
-      "notes": "Before each click, the class says biotic or abiotic and why. Then ask: what abiotic factors do plants need? (light, water, soil, air)"
-    },
-    {
-      "type": "sort",
-      "title": "Think together! Divide these ecosystems into two groups.",
-      "groups": [
-        {
-          "title": "On land 🌳",
-          "id": "g0"
-        },
-        {
-          "title": "In water 🌊",
-          "id": "g1"
-        }
-      ],
-      "cards": [
-        {
-          "text": "meadow",
-          "image": "img:s4-deer.jpg",
-          "group": "g0"
-        },
-        {
-          "text": "pond",
-          "image": "img:s4-pond-ducks.jpg",
-          "group": "g1"
-        },
-        {
-          "text": "forest",
-          "image": "img:s4-gorillas.jpg",
-          "group": "g0"
-        },
-        {
-          "text": "river",
-          "image": "img:s4-salmon.jpg",
-          "group": "g1"
-        },
-        {
-          "text": "coral reef",
-          "image": "img:s4-coral-reef.png",
-          "group": "g1"
-        },
-        {
-          "text": "park",
-          "image": "img:s4-park.jpg",
-          "group": "g0"
-        }
-      ],
-      "notes": "Before each click, the class says where the card goes. Ask: do you know the names of the animals?"
-    },
-    {
-      "type": "compare",
-      "title": "Ecosystems are classified in two ways",
-      "columns": [
-        {
-          "title": "Because of the environment",
-          "image": "img:s4-rainforest.jpg",
-          "points": [
-            "**Terrestrial**: on land",
-            "**Aquatic**: where water collects"
-          ]
-        },
-        {
-          "title": "Because of human intervention",
-          "image": "img:s4-city.jpg",
-          "points": [
-            "**Natural**: humans have not changed it",
-            "**Artificial**: humans created it"
-          ]
-        }
-      ],
-      "notes": "A city is an artificial ecosystem. Ask: is our school playground natural or artificial?"
-    },
-    {
-      "type": "compare",
-      "title": "Terrestrial ecosystems",
-      "columns": [
-        {
-          "title": "Tropical rainforest",
-          "image": "img:s4-rainforest.jpg",
-          "points": [
-            "Hot and **rainy**",
-            "Lots of plants and animals"
-          ]
-        },
-        {
-          "title": "Hot desert",
-          "image": "img:s4-desert.jpg",
-          "points": [
-            "Very **little rain**",
-            "Few plants"
-          ]
-        },
-        {
-          "title": "Savannah",
-          "image": "img:s4-savannah.jpg",
-          "points": [
-            "Hot **grassland**",
-            "A few trees"
-          ]
-        }
-      ],
-      "notes": "Ask: Which one would you like to visit? Why are there so many plants in the rainforest?"
-    },
-    {
-      "type": "zoom",
-      "title": "What influences an ecosystem on land?",
-      "image": "img:s4-savannah.jpg",
-      "spots": [
-        {
-          "x": 72,
-          "y": 12,
-          "title": "Light from the Sun",
-          "text": "Plants need **light** to grow.",
-          "image": "img:s4-sunlight.jpg"
-        },
-        {
-          "x": 30,
-          "y": 18,
-          "title": "Rainfall",
-          "text": "The amount of **rain** decides how many plants can live there.",
-          "image": "img:s4-rain.jpg"
-        },
-        {
-          "x": 85,
-          "y": 55,
-          "title": "Temperature",
-          "text": "Hot or cold? Living things are adapted to the **temperature**.",
-          "image": "img:s4-thermometer.jpg"
-        },
-        {
-          "x": 48,
-          "y": 85,
-          "title": "Type of soil",
-          "text": "Some **soils** are better for plants than others.",
-          "image": "img:s4-soil.jpg"
-        }
-      ],
-      "notes": "Book exercise 3: coral and fish do NOT influence terrestrial ecosystems. Ask: which factor is missing in a desert?"
-    },
-    {
-      "type": "compare",
-      "title": "Aquatic ecosystems",
-      "columns": [
-        {
-          "title": "Marine",
-          "image": "img:s4-sea.jpg",
-          "points": [
-            "Seas and oceans",
-            "A lot of **salt**"
-          ]
-        },
-        {
-          "title": "Freshwater",
-          "image": "img:s4-river.jpg",
-          "points": [
-            "Rivers, lakes, ponds",
-            "**Fresh** water"
-          ]
-        }
-      ],
-      "notes": "Book exercise 5: show the coral reef (marine), the river (freshwater) and the coast (marine)."
-    },
-    {
-      "type": "ask",
-      "question": "This is a vegetable garden. Is it a **natural** or an **artificial** ecosystem?",
-      "image": "img:s4-vegetable-garden.jpg",
-      "answer": "**Artificial**! People created it. An artificial **aquatic** ecosystem? A lake made with a dam, a fish farm or an aquarium.",
-      "answerImage": "img:s4-reservoir.jpg",
-      "notes": "Book exercise 6. Then ask: can you think of a natural and an artificial ecosystem near our school?"
-    },
-    {
-      "type": "check",
-      "question": "Which factor does NOT influence a terrestrial ecosystem?",
-      "options": [
-        "coral",
-        "temperature",
-        "amount of rainfall",
-        "type of soil"
-      ],
-      "answer": "coral",
-      "why": "Coral lives in the sea. On land, light, rain, temperature and soil are important."
-    },
-    {
-      "type": "recap",
-      "title": "Let's remember!",
-      "words": [
-        {
-          "word": "biotic",
-          "image": "img:s4-fox.jpg"
-        },
-        {
-          "word": "abiotic",
-          "image": "img:s4-sunlight.jpg"
-        },
-        {
-          "word": "terrestrial",
-          "image": "img:s4-savannah.jpg"
-        },
-        {
-          "word": "aquatic",
-          "image": "img:s4-pond-ducks.jpg"
-        },
-        {
-          "word": "marine",
-          "image": "img:s4-sea.jpg"
-        },
-        {
-          "word": "freshwater",
-          "image": "img:s4-river.jpg"
-        },
-        {
-          "word": "natural",
-          "image": "img:s4-rainforest.jpg"
-        },
-        {
-          "word": "artificial",
-          "image": "img:s4-city.jpg"
-        }
-      ],
-      "text": "Now let's practise!"
-    }
-  ]
+    "id":  "sci4-types",
+    "title":  "So many ecosystems!",
+    "color":  "#16A34A",
+    "slides":  [
+                   {
+                       "type":  "cover",
+                       "title":  "So many ecosystems!",
+                       "question":  "Where do these living things live?",
+                       "image":  "img:s4-coral-reef.png",
+                       "notes":  "Ask: What can you see? Fish, coral… Where do they live? Introduce the word ecosystem."
+                   },
+                   {
+                       "type":  "ask",
+                       "question":  "What is an **ecosystem**?",
+                       "image":  "img:s4-deer.jpg",
+                       "answer":  "A place where **living things** (animals, plants) live together with **non-living things** like water, soil, light and air.",
+                       "notes":  "Let two or three students answer before revealing. Point to the deer, the grass, the trees and the sky."
+                   },
+                   {
+                       "type":  "sort",
+                       "title":  "Think together! Divide these ecosystems into two groups.",
+                       "groups":  [
+                                      {
+                                          "title":  "On land 🌳",
+                                          "id":  "g0"
+                                      },
+                                      {
+                                          "title":  "In water 🌊",
+                                          "id":  "g1"
+                                      }
+                                  ],
+                       "cards":  [
+                                     {
+                                         "text":  "meadow",
+                                         "image":  "img:s4-deer.jpg",
+                                         "group":  "g0"
+                                     },
+                                     {
+                                         "text":  "pond",
+                                         "image":  "img:s4-pond-ducks.jpg",
+                                         "group":  "g1"
+                                     },
+                                     {
+                                         "text":  "forest",
+                                         "image":  "img:s4-gorillas.jpg",
+                                         "group":  "g0"
+                                     },
+                                     {
+                                         "text":  "river",
+                                         "image":  "img:s4-salmon.jpg",
+                                         "group":  "g1"
+                                     },
+                                     {
+                                         "text":  "coral reef",
+                                         "image":  "img:s4-coral-reef.png",
+                                         "group":  "g1"
+                                     },
+                                     {
+                                         "text":  "park",
+                                         "image":  "img:s4-park.jpg",
+                                         "group":  "g0"
+                                     }
+                                 ],
+                       "notes":  "Before each click, the class says where the card goes. Ask: do you know the names of the animals?"
+                   },
+                   {
+                       "type":  "compare",
+                       "title":  "Ecosystems are classified in two ways",
+                       "columns":  [
+                                       {
+                                           "title":  "Because of the environment",
+                                           "image":  "img:s4-rainforest.jpg",
+                                           "points":  [
+                                                          "**Terrestrial**: on land",
+                                                          "**Aquatic**: where water collects"
+                                                      ]
+                                       },
+                                       {
+                                           "title":  "Because of human intervention",
+                                           "image":  "img:s4-city.jpg",
+                                           "points":  [
+                                                          "**Natural**: humans have not changed it",
+                                                          "**Artificial**: humans created it"
+                                                      ]
+                                       }
+                                   ],
+                       "notes":  "A city is an artificial ecosystem. Ask: is our school playground natural or artificial?"
+                   },
+                   {
+                       "type":  "compare",
+                       "title":  "Terrestrial ecosystems",
+                       "columns":  [
+                                       {
+                                           "title":  "Tropical rainforest",
+                                           "image":  "img:s4-rainforest.jpg",
+                                           "points":  [
+                                                          "Hot and **rainy**",
+                                                          "Lots of plants and animals"
+                                                      ]
+                                       },
+                                       {
+                                           "title":  "Hot desert",
+                                           "image":  "img:s4-desert.jpg",
+                                           "points":  [
+                                                          "Very **little rain**",
+                                                          "Few plants"
+                                                      ]
+                                       },
+                                       {
+                                           "title":  "Savannah",
+                                           "image":  "img:s4-savannah.jpg",
+                                           "points":  [
+                                                          "Hot **grassland**",
+                                                          "A few trees"
+                                                      ]
+                                       }
+                                   ],
+                       "notes":  "Ask: Which one would you like to visit? Why are there so many plants in the rainforest?"
+                   },
+                   {
+                       "type":  "zoom",
+                       "title":  "What influences an ecosystem on land?",
+                       "image":  "img:s4-savannah.jpg",
+                       "spots":  [
+                                     {
+                                         "x":  72,
+                                         "y":  12,
+                                         "title":  "Light from the Sun",
+                                         "text":  "Plants need **light** to grow.",
+                                         "image":  "img:s4-sunlight.jpg"
+                                     },
+                                     {
+                                         "x":  30,
+                                         "y":  18,
+                                         "title":  "Rainfall",
+                                         "text":  "The amount of **rain** decides how many plants can live there.",
+                                         "image":  "img:s4-rain.jpg"
+                                     },
+                                     {
+                                         "x":  85,
+                                         "y":  55,
+                                         "title":  "Temperature",
+                                         "text":  "Hot or cold? Living things are adapted to the **temperature**.",
+                                         "image":  "img:s4-thermometer.jpg"
+                                     },
+                                     {
+                                         "x":  48,
+                                         "y":  85,
+                                         "title":  "Type of soil",
+                                         "text":  "Some **soils** are better for plants than others.",
+                                         "image":  "img:s4-soil.jpg"
+                                     }
+                                 ],
+                       "notes":  "Book exercise 3: coral and fish do NOT influence terrestrial ecosystems. Ask: which factor is missing in a desert?"
+                   },
+                   {
+                       "type":  "compare",
+                       "title":  "Aquatic ecosystems",
+                       "columns":  [
+                                       {
+                                           "title":  "Marine",
+                                           "image":  "img:s4-sea.jpg",
+                                           "points":  [
+                                                          "Seas and oceans",
+                                                          "A lot of **salt**"
+                                                      ]
+                                       },
+                                       {
+                                           "title":  "Freshwater",
+                                           "image":  "img:s4-river.jpg",
+                                           "points":  [
+                                                          "Rivers, lakes, ponds",
+                                                          "**Fresh** water"
+                                                      ]
+                                       }
+                                   ],
+                       "notes":  "Book exercise 5: show the coral reef (marine), the river (freshwater) and the coast (marine)."
+                   },
+                   {
+                       "type":  "ask",
+                       "question":  "This is a vegetable garden. Is it a **natural** or an **artificial** ecosystem?",
+                       "image":  "img:s4-vegetable-garden.jpg",
+                       "answer":  "**Artificial**! People created it. An artificial **aquatic** ecosystem? A lake made with a dam, a fish farm or an aquarium.",
+                       "answerImage":  "img:s4-reservoir.jpg",
+                       "notes":  "Book exercise 6. Then ask: can you think of a natural and an artificial ecosystem near our school?"
+                   },
+                   {
+                       "type":  "check",
+                       "question":  "Which factor does NOT influence a terrestrial ecosystem?",
+                       "options":  [
+                                       "coral",
+                                       "temperature",
+                                       "amount of rainfall",
+                                       "type of soil"
+                                   ],
+                       "answer":  "coral",
+                       "why":  "Coral lives in the sea. On land, light, rain, temperature and soil are important."
+                   },
+                   {
+                       "type":  "recap",
+                       "title":  "Let\u0027s remember!",
+                       "words":  [
+                                     {
+                                         "word":  "terrestrial",
+                                         "image":  "img:s4-savannah.jpg"
+                                     },
+                                     {
+                                         "word":  "aquatic",
+                                         "image":  "img:s4-pond-ducks.jpg"
+                                     },
+                                     {
+                                         "word":  "marine",
+                                         "image":  "img:s4-sea.jpg"
+                                     },
+                                     {
+                                         "word":  "freshwater",
+                                         "image":  "img:s4-river.jpg"
+                                     },
+                                     {
+                                         "word":  "natural",
+                                         "image":  "img:s4-rainforest.jpg"
+                                     },
+                                     {
+                                         "word":  "artificial",
+                                         "image":  "img:s4-city.jpg"
+                                     }
+                                 ],
+                       "text":  "Now let\u0027s practise!"
+                   }
+               ]
 }
