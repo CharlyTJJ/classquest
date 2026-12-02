@@ -1544,6 +1544,39 @@ button.tile-act:hover .tpl-icon { transform: rotate(-6deg); }
 .results .score { background: #F4F2FF; color: #4329B8; font-weight: 700; padding: 6px 20px; border-radius: 999px; }
 
 @media print { .bg-deco, body::before, .topbar::after, .hero::before, .hero::after { display: none !important; } }
+
+/* ==========================================================================
+   v5 — MÁS VISTOSO (2/12): respuestas con letra de color y aviso en pastilla
+   ========================================================================== */
+/* Opciones con letra (A, B, C, D) como en un concurso: también sirve en la pizarra ("Team 1, A or B?") */
+.opt[data-key] { position: relative; display: flex; align-items: center; justify-content: flex-start; text-align: left; padding-left: 70px; padding-right: 20px; }
+.opt[data-key]::before { content: attr(data-key); position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #fff;
+  background: var(--key, #7C5CFC); box-shadow: 0 3px 0 rgba(0, 0, 0, .18); transition: background .2s, transform .2s; }
+.opt[data-key="B"] { --key: #F97316; }
+.opt[data-key="C"] { --key: #0EA5E9; }
+.opt[data-key="D"] { --key: #16A34A; }
+.opt[data-key="E"] { --key: #DB2777; }
+.opt[data-key]:hover:not(:disabled)::before { transform: translateY(-50%) rotate(-6deg) scale(1.08); }
+.opt.is-correct[data-key]::before { content: '✔'; background: #22C55E; }
+.opt.is-wrong[data-key]::before { content: '✘'; background: #F43F5E; }
+.board-mode .opt[data-key] { padding-left: 84px; }
+.board-mode .opt[data-key]::before { width: 52px; height: 52px; font-size: 26px; border-radius: 16px; }
+
+/* "Excellent!" / "Try again!": en una pastilla de color que se ve bien también desde el fondo de la clase */
+.feedback { min-height: 46px; }
+.feedback.good:not(:empty), .feedback.bad:not(:empty) { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto;
+  display: flex; align-items: center; gap: 10px; padding: 6px 22px 6px 8px; border-radius: 999px; animation: fbPop .35s var(--ease); }
+.feedback.good:not(:empty) { background: #DCFCE7; color: #15803D; box-shadow: 0 4px 0 #A7E8BF; }
+.feedback.bad:not(:empty) { background: #FFE4E6; color: #BE123C; box-shadow: 0 4px 0 #FBC4CC; }
+.feedback.good:not(:empty)::before, .feedback.bad:not(:empty)::before { flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-size: 18px; }
+.feedback.good:not(:empty)::before { content: '✔'; background: #22C55E; }
+.feedback.bad:not(:empty)::before { content: '↺'; background: #F43F5E; font-weight: 800; }
+@keyframes fbPop { 0% { transform: scale(.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+.board-mode .feedback.good:not(:empty), .board-mode .feedback.bad:not(:empty) { font-size: 30px; padding: 8px 28px 8px 10px; }
+.board-mode .feedback.good:not(:empty)::before, .board-mode .feedback.bad:not(:empty)::before { width: 44px; height: 44px; font-size: 24px; }
+@media (prefers-reduced-motion: reduce) { .feedback.good:not(:empty), .feedback.bad:not(:empty) { animation: none; } }
 </style>
 
   <!-- client/styles_teacher -->
@@ -1657,6 +1690,46 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .bsec-divider::after { content: ''; flex: 1; height: 2px; background: var(--sec-line, #E2E8F0); }
 .bsec.flash { animation: bsecFlash 1.6s ease; }
 @keyframes bsecFlash { 0%, 100% { box-shadow: 0 4px 0 var(--sec-line, #E2E8F0); } 30% { box-shadow: 0 0 0 6px var(--sec, #0E9F87); } }
+
+/* ==========================================================================
+   v5 — PANEL MÁS VISTOSO (2/12)
+   ========================================================================== */
+/* Pestañas con icono */
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; transition: background .2s, color .2s, transform .15s; }
+.tab:hover:not([aria-selected="true"]) { background: #F1EEFF; color: var(--brand); }
+.tab[aria-selected="true"] { background: linear-gradient(135deg, #8B6CFF, #5B3FD9); box-shadow: 0 3px 0 #4329B8; }
+.tab-ico { font-size: 18px; line-height: 1; }
+@media (max-width: 900px) { .tab-ico { display: none; } }
+
+/* Tarjetas: franja de colores arriba (como la barra superior) y borde suave */
+.t-card { background: #fff linear-gradient(90deg, #8B5CF6, #EC4899, #F59E0B, #14B8A6) top / 100% 6px no-repeat;
+  border: 2px solid var(--card-line, #E4E7F2); box-shadow: 0 6px 0 #DCE1F2, 0 18px 40px rgba(35, 38, 74, .08); padding-top: 26px; }
+.t-card h2 { color: #2A1F6B; }
+
+/* Avisos con bombilla */
+.t-note { position: relative; padding-left: 46px; border: 2px solid #FCE7A6; }
+.t-note::before { content: '💡'; position: absolute; left: 14px; top: 10px; font-size: 19px; }
+
+/* Tablas: cabecera de color, filas alternas y la fila bajo el ratón resaltada */
+table.t-table { border-collapse: separate; border-spacing: 0; }
+.t-table th { background: #F3F0FF; color: #5B4BA8; border-bottom: 0; }
+.t-table thead th:first-child { border-radius: 12px 0 0 12px; }
+.t-table thead th:last-child { border-radius: 0 12px 12px 0; }
+.t-table td { border-bottom: 1px solid #EEF0F7; transition: background .15s; }
+.t-table tbody tr:nth-child(even) td { background: #FAFAFF; }
+.t-table tbody tr:hover td { background: #F3F0FF; }
+
+/* Resultados: nota en una pastilla de color (verde ≥ 80 %, ámbar ≥ 50 %, rojo por debajo) */
+.score-chip { display: inline-block; min-width: 58px; padding: 3px 10px; border-radius: 999px; font-weight: 800; text-align: center; }
+.score-chip.hi { background: #DCFCE7; color: #15803D; }
+.score-chip.mid { background: #FEF3C7; color: #B45309; }
+.score-chip.lo { background: #FFE4E6; color: #BE123C; }
+
+/* Pizarra: filas que se levantan al pasar el ratón */
+.board-row { border: 2px solid transparent; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.board-row:hover { transform: translateY(-2px); border-color: #DDD6FE; box-shadow: 0 10px 22px rgba(76, 52, 200, .12); }
+.bsec-body .board-row:hover { border-color: var(--sec, #0E9F87); }
+@media (prefers-reduced-motion: reduce) { .board-row, .board-row:hover { transition: none; transform: none; } }
 </style>
 
   <!-- client/styles_tools -->
@@ -4556,6 +4629,25 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 (function () {
   'use strict';
   var CQ = window.CQ;
+  var KEYS = 'ABCDEF';
+
+  /**
+   * Datos entre paréntesis con números ("Mount Teide (3,715 m)") delatan la respuesta buena:
+   * no se ven hasta acertar. Si al quitarlos dos opciones quedaran iguales, se enseñan enteras.
+   * Los datos del enunciado (comparaciones: "Kilimanjaro… 5,895 metres") no se tocan.
+   */
+  function shownLabels(opts) {
+    var re = /\s*\([^()]*\d[^()]*\)\s*$/;
+    var map = {}, seen = {}, clash = false;
+    opts.forEach(function (o) {
+      var l = String(o).replace(re, '') || String(o);
+      if (seen[l]) clash = true;
+      seen[l] = true;
+      map[o] = l;
+    });
+    if (clash) opts.forEach(function (o) { map[o] = String(o); });
+    return map;
+  }
 
   CQ.Engine.register('multiple_choice', {
     mount: function (ctx) {
@@ -4576,12 +4668,14 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         var next = h('button', { class: 'btn btn-lg', hidden: true, onclick: function () { i++; show(); } },
           'Next', h('span', { svg: CQ.Icons.play, style: { display: 'flex' } }));
         var options = ctx.config.shuffleOptions === false ? item.options.slice() : ctx.shuffle(item.options);
-        var longest = options.reduce(function (m, o) { return Math.max(m, o.length); }, 0);
-        var grid = h('div', { class: 'options' + (longest > 18 ? ' one-col' : ''), role: 'group', aria: { label: 'Answers' } });
+        var labels = shownLabels(item.options);
+        var longest = options.reduce(function (m, o) { return Math.max(m, labels[o].length); }, 0);
+        // En la pizarra la letra es más grande: antes a una columna para que no se partan las respuestas
+        var grid = h('div', { class: 'options' + (longest > (ctx.mode === 'board' ? 12 : 18) ? ' one-col' : ''), role: 'group', aria: { label: 'Answers' } });
         var buttons = [];
 
-        options.forEach(function (opt) {
-          var b = h('button', { class: 'opt', onclick: function () { choose(b, opt); } }, opt);
+        options.forEach(function (opt, k) {
+          var b = h('button', { class: 'opt', data: { key: KEYS.charAt(k) }, onclick: function () { choose(b, opt); } }, labels[opt]);
           buttons.push(b);
           grid.appendChild(b);
         });
@@ -4591,6 +4685,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
         function choose(btn, opt) {
           var res = ctx.attempt(item.itemId, opt);
           if (res.correct === true) {
+            if (btn.textContent !== opt) btn.textContent = opt;   // ahora sí: "Mount Teide (3,715 m)"
             btn.classList.add('is-correct', 'pop');
             lockAll();
             if (pr.blank) { pr.blank.textContent = opt; pr.blank.classList.add('filled'); }
@@ -9253,9 +9348,11 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
     var tabs = teacher
       ? [['students', 'Alumnos'], ['homework', 'Deberes'], ['board', 'Pizarra'], ['tools', 'Tools'], ['results', 'Resultados']]
       : [['students', 'Alumnos'], ['teachers', 'Profesores'], ['homework', 'Deberes'], ['board', 'Pizarra'], ['tools', 'Tools'], ['results', 'Resultados']];
+    var TAB_ICON = { students: '🧒', teachers: '🍎', homework: '📚', board: '🖥️', tools: '🧰', results: '📊' };
     var tabBar = h('div', { class: 'tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'tab', role: 'tab', aria: { selected: String(state.tab === t[0]) },
-        onclick: function () { state.tab = t[0]; shell(); } }, t[1]);
+        onclick: function () { state.tab = t[0]; shell(); } },
+        h('span', { class: 'tab-ico', aria: { hidden: 'true' } }, TAB_ICON[t[0]] || ''), t[1]);
     }));
     var myGroups = teacher ? ((state.overview && state.overview.me && state.overview.me.groups) || (state.me && state.me.groups) || []) : [];
     app.appendChild(h('header', { class: 'topbar t-topbar' },
@@ -9948,7 +10045,7 @@ table.t-table { width: 100%; border-collapse: collapse; font-size: 15px; }
             h('td', {}, a.activityTitle),
             h('td', {}, '#' + a.attemptNumber),
             h('td', {}, a.correct + '/' + a.total),
-            h('td', {}, a.score + '%'),
+            h('td', {}, h('span', { class: 'score-chip ' + (a.score >= 80 ? 'hi' : (a.score >= 50 ? 'mid' : 'lo')) }, a.score + '%')),
             h('td', {}, UI.stars(a.stars)),
             h('td', { class: 'muted' }, U.fmtDuration(a.durationSec)),
             h('td', { class: 'muted' }, (a.status === 'partial' ? 'incompleto ' : '') + a.flags.replace('too_fast', 'muy rápido').replace('late', 'enviado tarde')));
