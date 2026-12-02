@@ -1730,6 +1730,36 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
 .board-row:hover { transform: translateY(-2px); border-color: #DDD6FE; box-shadow: 0 10px 22px rgba(76, 52, 200, .12); }
 .bsec-body .board-row:hover { border-color: var(--sec, #0E9F87); }
 @media (prefers-reduced-motion: reduce) { .board-row, .board-row:hover { transition: none; transform: none; } }
+
+/* ── Códigos en tres trozos: [3A] JM 07 (la clase en un color por curso: 1º rojo, 2º naranja, 3º verde…) ── */
+.code-split { display: inline-flex; align-items: center; gap: 6px; font-family: ui-monospace, Consolas, monospace; font-weight: 800;
+  letter-spacing: .04em; white-space: nowrap; }
+.code-grp { --yc: #6C4BEF; padding: 0 7px; border-radius: 8px; color: var(--yc); background: #fff; border: 2px solid var(--yc);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.code-grp.y1 { --yc: #E11D48; }
+.code-grp.y2 { --yc: #EA580C; }
+.code-grp.y3 { --yc: #16A34A; }
+.code-grp.y4 { --yc: #0284C7; }
+.code-grp.y5 { --yc: #7C3AED; }
+.code-grp.y6 { --yc: #DB2777; }
+.code-ini { color: #23264A; }
+.code-num { color: #64748B; }
+.code-moved { margin-top: 4px; font-size: 12px; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.t-search { width: min(300px, 100%); padding: 8px 12px; }
+.t-found { font-size: 13px; }
+
+/* Crear alumnos: vista previa de lo que se va a crear */
+.cs-preview { margin: -4px 0 12px; }
+.cs-head { font-weight: 800; color: #2A1F6B; margin-bottom: 6px; }
+.cs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.cs-list li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 10px; background: #F7F5FF; font-size: 14px; }
+.cs-list li.bad { background: #FFF1F2; color: #BE123C; font-weight: 600; }
+.cs-ico { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #F43F5E; font-size: 13px; }
+.cs-ico.ok { background: #22C55E; }
+
+/* Tarjetas de acceso: la clase bien visible */
+.login-card-p .card-class { text-transform: none; letter-spacing: 0; font-weight: 700; color: #475569; margin-bottom: 2px; }
+.login-card-p .v .code-split { font-size: 20px; }
 </style>
 
   <!-- client/styles_tools -->
@@ -9496,6 +9526,47 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
     return c ? (c.subjectId === 'SCI' ? 'Sci' : 'Eng') + ' Y' + c.year : id;
   }
 
+  /* ── Códigos legibles: "3AJM07" se ve como [3A] JM 07, con el grupo de un color por curso ── */
+  /** Partes del código: grp (la clase con la que se creó), ini y num. */
+  function codeParts(s) {
+    var code = String(s.loginCode || '').toUpperCase();
+    var tail = String(s.displayName || '').toUpperCase().replace(/[^A-Z0-9]/g, '');   // "JM 07" → "JM07"
+    var m = tail && code.length > tail.length && code.slice(-tail.length) === tail
+      ? [code, code.slice(0, -tail.length), tail.replace(/\d+$/, ''), (tail.match(/\d+$/) || [''])[0]]
+      : code.match(/^(\d+[A-Z]?)([A-Z]{1,4})(\d{2})$/);
+    return m ? { grp: m[1], ini: m[2], num: m[3] } : { grp: '', ini: code, num: '' };
+  }
+  /** Código en tres trozos (al copiarlo sale entero, "3AJM07"; el login acepta también "3A-JM-07"). */
+  function codeChip(s) {
+    var c = codeParts(s);
+    if (!c.grp) return h('span', { class: 'code' }, s.loginCode);
+    return h('span', { class: 'code code-split', title: 'Clase ' + c.grp + ' · iniciales ' + c.ini + ' · nº ' + c.num },
+      h('b', { class: 'code-grp y' + c.grp.charAt(0) }, c.grp), h('span', { class: 'code-ini' }, c.ini), h('span', { class: 'code-num' }, c.num));
+  }
+  /** El código se hizo en otra clase (se le cambió de grupo después): conviene darle uno nuevo. */
+  function codeMoved(s) { var g = codeParts(s).grp; return !!g && g !== String(s.group || '').toUpperCase(); }
+
+  /** Código nuevo con su clase actual (+ PIN nuevo) para uno o varios alumnos; enseña las tarjetas. */
+  function renewCodes(list) {
+    var names = list.map(function (s) {
+      var c = codeParts(s);
+      return s.loginCode + ' → ' + String(s.group).toUpperCase() + c.ini + c.num;
+    });
+    UI.confirm(list.length === 1 ? '¿Código nuevo para ' + list[0].displayName + '?' : '¿Código nuevo para ' + list.length + ' alumnos?',
+      names.slice(0, 6).join(' · ') + (names.length > 6 ? ' …' : '') + '. También tendrán PIN nuevo: las tarjetas antiguas dejarán de servir.',
+      'Cambiar', 'Cancelar').then(function (ok) {
+      if (!ok) return;
+      CQ.Api.admin('renewCode', { studentIds: list.map(function (s) { return s.studentId; }) }).then(function (res) {
+        state.overview = null;
+        state.selected = {};
+        shell();
+        var dup = res.errors.filter(function (x) { return x.code === 'DUPLICATE'; });
+        if (dup.length) UI.toast('No cambiado: ya existe ' + dup.map(function (x) { return x.loginCode; }).join(', ') + '.');
+        if (res.cards.length) showCards(res.cards, 'Código nuevo');
+      }).catch(function (e) { UI.toast(errMsg(e)); });
+    });
+  }
+
   /* ───────────────────────── ALUMNOS ───────────────────────── */
   function renderStudents(main) {
     main.appendChild(UI.loading());
@@ -9545,6 +9616,63 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
     return out;
   }
 
+  /* ── Alta cómoda: la lista se puede pegar de cualquier forma ──
+     "JM 7", "7 JM", "JM7", "7. Juan Martínez", "Juan Martínez, 7", "Lucía Gómez" (sin número)…
+     De los nombres solo se sacan las INICIALES aquí, en el navegador: el nombre no se envía ni se guarda.
+     Sin número → el siguiente libre de la clase. */
+  var PARTICLES = ['DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'E', 'DA', 'DO', 'DOS', 'VAN', 'VON'];
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function plainUpper(w) {
+    var s = String(w || '');
+    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+    return s.toUpperCase().replace(/Ñ/g, 'N').replace(/[^A-Z]/g, '');
+  }
+  function toInitials(t) {
+    var words = String(t || '').trim().split(/[\s,;.]+/).filter(Boolean);
+    if (words.length === 1) {
+      var w = words[0], up = plainUpper(w);
+      if ((w === w.toUpperCase() && up.length <= 4) || up.length <= 2) return up;   // ya son iniciales: "JM", "ALR"
+      return up.charAt(0);                                                         // un nombre suelto: "Lucía" → "L"
+    }
+    var keep = words.filter(function (x) { return PARTICLES.indexOf(plainUpper(x)) < 0; });
+    return (keep.length ? keep : words).map(function (x) { return plainUpper(x).charAt(0); }).join('').slice(0, 4);
+  }
+  /** used: { nº: "JM 07" } ya ocupados en la clase · codes: códigos que ya existen · gid: la clase. */
+  function parseStudentLines(text, used, codes, gid) {
+    var nums = {}, seen = {}, rows = [];
+    Object.keys(used).forEach(function (n) { nums[n] = used[n]; });
+    String(text || '').split(/\r?\n/).forEach(function (raw, i) {
+      var l = raw.trim();
+      if (!l) return;
+      var m1 = l.match(/^(\d{1,2})[\s.)\-:,;]+(.+)$/);
+      var m3 = l.match(/^([A-Za-zÀ-ÿ]{1,4})(\d{1,2})$/);
+      var m2 = l.match(/^(.+?)[\s,;]+(\d{1,2})\.?$/);
+      var txt = l, num = null;
+      if (m1) { num = +m1[1]; txt = m1[2]; } else if (m3) { txt = m3[1]; num = +m3[2]; } else if (m2) { txt = m2[1]; num = +m2[2]; }
+      var r = { line: i + 1, initials: toInitials(txt), listNumber: num, auto: num === null };
+      if (!r.initials) r.error = '«' + l.slice(0, 30) + '» no se entiende';
+      else if ((num !== null && (num < 1 || num > 99)) || (num === null && /\d/.test(txt))) r.error = 'el número tiene que ir del 1 al 99';
+      else if (num !== null && nums[num]) r.error = 'el nº ' + num + ' ya lo tiene ' + nums[num];
+      if (!r.error && num !== null) nums[num] = r.initials + ' ' + pad2(num);
+      rows.push(r);
+    });
+    var next = 1;
+    rows.forEach(function (r) {
+      if (r.error || !r.auto) return;
+      while (nums[next]) next++;
+      if (next > 99) { r.error = 'no quedan números libres'; return; }
+      r.listNumber = next;
+      nums[next] = r.initials + ' ' + pad2(next);
+    });
+    rows.forEach(function (r) {
+      if (r.error) return;
+      var code = String(gid).toUpperCase() + r.initials + pad2(r.listNumber);
+      if (codes[code] || seen[code]) r.error = 'el código ' + code + ' ya existe';
+      seen[code] = true;
+    });
+    return rows;
+  }
+
   function createForm(ov) {
     var groups = homeGroups(ov);
     var ok = function (id) { return groups.some(function (g) { return g.groupId === id; }); };
@@ -9553,9 +9681,34 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
       return h('option', { value: g.groupId, selected: g.groupId === first }, g.groupId + ' · ' + g.name);
     }));
     var checks = h('div', {}, courseChecks(ov.courses, homeCourses(first), 'newc'));
-    var lines = h('textarea', { class: 't-textarea', id: 'lines', placeholder: 'JM 1\nAL 2\nPR 3' });
+    var lines = h('textarea', { class: 't-textarea', id: 'lines', placeholder: 'JM 1\nAL 2\n3 Pablo Ruiz\nLucía Gómez' });
+    var preview = h('div', { class: 'cs-preview', aria: { live: 'polite' } });
     var msg = h('div', { class: 't-help', aria: { live: 'polite' } });
     var btn = h('button', { class: 'btn t-btn', type: 'submit' }, 'Crear y generar PIN');
+    var parsed = [];
+
+    /** Vista previa en directo: qué códigos se van a crear y qué líneas hay que revisar. */
+    function update() {
+      var gid = group.value, used = {}, codes = {};
+      ov.students.forEach(function (s) {
+        codes[String(s.loginCode).toUpperCase()] = true;
+        if (String(s.group).toUpperCase() === String(gid).toUpperCase()) used[s.listNumber] = s.displayName;
+      });
+      parsed = parseStudentLines(lines.value, used, codes, gid);
+      var good = parsed.filter(function (r) { return !r.error; });
+      U.clear(preview);
+      if (parsed.length) {
+        preview.appendChild(h('div', { class: 'cs-head' }, good.length + (good.length === 1 ? ' alumno nuevo' : ' alumnos nuevos') +
+          (parsed.length > good.length ? ' · ' + (parsed.length - good.length) + ' por revisar' : '')));
+        preview.appendChild(h('ul', { class: 'cs-list' }, parsed.map(function (r) {
+          if (r.error) return h('li', { class: 'bad' }, h('span', { class: 'cs-ico' }, '✗'), 'Línea ' + r.line + ': ' + r.error);
+          return h('li', {}, h('span', { class: 'cs-ico ok' }, '✓'),
+            codeChip({ loginCode: String(gid).toUpperCase() + r.initials + pad2(r.listNumber), displayName: r.initials + ' ' + pad2(r.listNumber) }),
+            r.auto ? h('span', { class: 'muted' }, 'nº automático') : null);
+        })));
+      }
+      btn.textContent = good.length ? 'Crear ' + good.length + (good.length === 1 ? ' alumno' : ' alumnos') + ' y generar PIN' : 'Crear y generar PIN';
+    }
 
     group.addEventListener('change', function () {
       state.newGroup = group.value;
@@ -9563,29 +9716,28 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
       Array.prototype.forEach.call(checks.querySelectorAll('input'), function (i) {
         i.checked = cs.indexOf(i.value) >= 0;
       });
+      update();
     });
+    lines.addEventListener('input', update);
 
     var form = h('form', { class: 'card t-card' },
       h('h2', {}, 'Crear alumnos'),
-      h('div', { class: 't-note' }, 'Solo iniciales y número de lista. El código de acceso será grupo + iniciales + número (ej. 3AJM07). Los PIN se muestran UNA vez: imprime las tarjetas.'),
+      h('div', { class: 't-note' }, 'El código de acceso es clase + iniciales + nº de lista: 3A·JM·07 = 3ºA, JM, nº 7 (se puede escribir con o sin guiones). Los PIN se muestran UNA vez: imprime las tarjetas.'),
       h('div', { class: 't-field' }, h('label', { for: 'grp' }, 'Grupo'), group,
         h('span', { class: 't-help' }, 'Las clases del grupo se marcan solas (5A → Science 5º, que junta 5A y 5B). Para añadir grupos, edita la pestaña Groups de la hoja.')),
       h('div', { class: 't-field' }, h('span', { class: 't-label' }, 'Clases asignadas'), checks),
-      h('div', { class: 't-field' }, h('label', { for: 'lines' }, 'Alumnos (uno por línea: iniciales y número)'), lines),
-      msg, btn);
+      h('div', { class: 't-field' }, h('label', { for: 'lines' }, 'Alumnos (uno por línea)'), lines,
+        h('span', { class: 't-help' }, 'Escribe o pega la lista como la tengas: "JM 7", "7 JM" o "7 Juan Martínez". Si pegas nombres, aquí solo se sacan las iniciales: el nombre no se envía ni se guarda. Sin número, se pone el siguiente libre.')),
+      preview, msg, btn);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var rows = [], bad = [];
-      lines.value.split(/\r?\n/).forEach(function (l, i) {
-        if (!l.trim()) return;
-        var m = l.match(LINE_RE);
-        var n = m ? parseInt(m[2], 10) : 0;
-        if (m && n >= 1 && n <= 99) rows.push({ initials: m[1], listNumber: n });
-        else bad.push(i + 1);
-      });
-      if (bad.length) { setMsg('Revisa las líneas: ' + bad.join(', ') + '. Formato: iniciales (1–4 letras) y número de lista del 1 al 99, por ejemplo "JM 7".', true); return; }
+      update();
+      var bad = parsed.filter(function (r) { return r.error; });
+      var rows = parsed.filter(function (r) { return !r.error; }).map(function (r) { return { initials: r.initials, listNumber: r.listNumber }; });
+      if (bad.length) { setMsg('Revisa las líneas marcadas en rojo (' + bad.map(function (r) { return r.line; }).join(', ') + ').', true); return; }
       if (!rows.length) { setMsg('Escribe al menos un alumno.', true); return; }
+      if (rows.length > 60) { setMsg('Como mucho 60 alumnos de una vez.', true); return; }
       var courseIds = checkedValues(checks, 'newc');
       if (!courseIds.length) { setMsg('Selecciona al menos una clase.', true); return; }
       btn.disabled = true;
@@ -9612,6 +9764,7 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
       msg.style.fontWeight = bad ? '600' : '';
     }
     if (state.createMsg) { setMsg(state.createMsg.text, state.createMsg.bad); state.createMsg = null; }
+    update();
     return form;
   }
 
@@ -9674,6 +9827,10 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
       bulk.appendChild(h('span', {}, '→ Mover al grupo'));
       bulk.appendChild(dest);
       bulk.appendChild(go);
+      // Los marcados que se crearon en otra clase: código nuevo de una vez
+      var moved = ov.students.filter(function (s) { return state.selected[s.studentId] && codeMoved(s); });
+      if (moved.length) bulk.appendChild(h('button', { class: 'btn t-btn btn-ghost', title: 'Código con su clase actual (y PIN nuevo)',
+        onclick: function () { renewCodes(moved); } }, 'Código nuevo (' + moved.length + ')'));
       bulk.appendChild(h('button', { class: 'btn btn-ghost t-btn', onclick: function () {
         state.selected = {};
         Array.prototype.forEach.call(tbody.querySelectorAll('input.sel'), function (c) { c.checked = false; });
@@ -9689,8 +9846,29 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
         drawBulk();
       });
       tr.insertBefore(h('td', { class: 'sel-cell' }, box), tr.firstChild);
+      // Texto para el buscador: código (también sin separadores), nombre, clase y cursos
+      tr.dataset.q = [s.loginCode, s.displayName, String(s.displayName).replace(/\s+/g, ''), s.group, 'G' + s.group]
+        .concat(s.courses.map(courseName)).join(' ').toUpperCase();
       return tr;
     }));
+    /* Buscador: "3AJM07", "3A-JM-07", "JM 07", "3B", "Sci Y5"… (cada palabra tiene que aparecer) */
+    var search = h('input', { class: 't-input t-search', type: 'search', value: state.studentQuery || '',
+      placeholder: '🔎 Buscar: código, iniciales, nº, clase…', aria: { label: 'Buscar alumno' } });
+    var found = h('span', { class: 'muted t-found' });
+    function applySearch() {
+      state.studentQuery = search.value;
+      var q = search.value.toUpperCase().replace(/[-_.·]/g, '').trim();
+      var words = q ? q.split(/\s+/) : [];
+      var shown = 0;
+      Array.prototype.forEach.call(tbody.children, function (tr) {
+        if (!tr.dataset.q) return;
+        var ok = words.every(function (w) { return tr.dataset.q.indexOf(w) >= 0; });
+        tr.hidden = !ok;
+        if (ok) shown++;
+      });
+      found.textContent = words.length ? shown + ' de ' + list.length : '';
+    }
+    search.addEventListener('input', applySearch);
     var table = h('table', { class: 't-table' },
       h('thead', {}, h('tr', {}, h('th', { class: 'sel-cell' }, allBox),
         ['Alumno', 'Código', 'Grupo', 'Clases', 'Super 🌟', 'Último acceso', 'Estado', ''].map(function (t) {
@@ -9698,10 +9876,11 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
         }))),
       tbody);
     drawBulk();
+    applySearch();
 
     return h('div', { class: 'card t-card' },
       h('div', { class: 't-toolbar' }, h('h2', { class: 'grow', style: { margin: 0 } },
-        (state.filterGroup ? (isJoined(groupInfo(state.filterGroup)) ? gLabel(state.filterGroup) + ' (' + groupInfo(state.filterGroup).members.join(' + ') + ')' : 'Grupo ' + state.filterGroup) : 'Alumnos') + ' (' + list.length + ')'), printAll),
+        (state.filterGroup ? (isJoined(groupInfo(state.filterGroup)) ? gLabel(state.filterGroup) + ' (' + groupInfo(state.filterGroup).members.join(' + ') + ')' : 'Grupo ' + state.filterGroup) : 'Alumnos') + ' (' + list.length + ')'), search, found, printAll),
       tabs,
       legacyCount ? h('div', { class: 't-note' }, '⚠ ' + legacyCount + ' alumno' + (legacyCount > 1 ? 's' : '') +
         ' sin grupo con letra. Márcalos y usa "Mover al grupo" (su código de acceso no cambia).') : null,
@@ -9745,7 +9924,7 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
         return h('tr', {},
           h('td', { class: 'muted' }, (joined ? s.group + '-' : '') + String(s.listNumber)),
           h('td', { style: { fontWeight: 700 } }, s.displayName, s.isTest ? h('span', { class: 'pill pill-test' }, 'prueba') : null),
-          h('td', { class: 'code' }, s.loginCode),
+          h('td', {}, codeChip(s)),
           superCell(s),
           h('td', { class: 'muted' }, U.fmtDate(s.lastLoginAt)));
       })));
@@ -9832,7 +10011,8 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
     var active = s.status === 'active';
     var tr = h('tr', { class: active ? '' : 'off' },
       h('td', { style: { fontWeight: 700 } }, s.displayName, s.isTest ? h('span', { class: 'pill pill-test' }, 'prueba') : null),
-      h('td', { class: 'code' }, s.loginCode),
+      h('td', {}, codeChip(s), codeMoved(s) ? h('div', { class: 'code-moved' }, '⚠ Hecho en ' + codeParts(s).grp + ' ',
+        h('button', { class: 't-mini', title: 'Código con su clase actual (y PIN nuevo)', onclick: function () { renewCodes([s]); } }, 'Código nuevo')) : null),
       groupCell(s, ov),
       h('td', {}, s.courses.map(function (c) { return h('span', { class: 'pill' }, courseName(c)); })),
       superCell(s),
@@ -9896,7 +10076,9 @@ table.t-table { border-collapse: separate; border-spacing: 0; }
         h('div', { class: 'm', svg: CQ.Art.svg('mascot') }),
         h('div', {},
           h('div', { class: 'n' }, s.displayName + (isT ? ' · Teacher' : '')),
-          h('div', { class: 'l' }, 'Code'), h('div', { class: 'v' }, s.loginCode),
+          !isT && s.group ? h('div', { class: 'l card-class' }, 'Class ' + s.group +
+            (s.courses && s.courses.length ? ' · ' + s.courses.map(courseName).join(' · ') : '')) : null,
+          h('div', { class: 'l' }, 'Code'), h('div', { class: 'v' }, isT ? s.loginCode : codeChip(s)),
           h('div', { class: 'l' }, isT ? 'Password' : 'PIN'), h('div', { class: 'v' }, isT ? s.password : s.pin),
           isT ? h('div', { class: 'l' }, 'Teacher login · Groups: ' + (s.groups || []).join(', ')) : null));
     }));
